@@ -38,22 +38,22 @@ R_node_out                                 |R_node_out
 ---------------------------------------------------------------------------------------
 Cell pin lists for dac_sub_r2r and dac_sub_r2r altered to match.
 Device classes dac_sub_r2r and dac_sub_r2r are equivalent.
-Flattening unmatched subcell ppolyf_u_1k_93PAWZ in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell ppolyf_u_1k_LP5GLD in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell dac_therm_3_bits in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell dac_sub_therm1 in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell ppolyf_u_1k_932AWZ in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell dac_sub_therm2 in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell ppolyf_u_1k_9KEAWZ in circuit dac_5_3 (0)(1 instance)
-Flattening unmatched subcell dac_r2r_5_bits in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_93PAWZ in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_LP5GLD in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell dac_therm_3_bits in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell dac_sub_therm1 in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_932AWZ in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell dac_sub_therm2 in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_9KEAWZ in circuit dac_5_3_no_parax (0)(1 instance)
+Flattening unmatched subcell dac_r2r_5_bits in circuit dac_5_3_no_parax (0)(1 instance)
 Flattening unmatched subcell dac_sub_therm in circuit dac_5_3 (1)(7 instances)
 
-Class dac_5_3 (0):  Merged 2 parallel devices.
-Class dac_5_3 (0):  Merged 8 series devices.
+Class dac_5_3_no_parax (0):  Merged 2 parallel devices.
+Class dac_5_3_no_parax (0):  Merged 8 series devices.
 Class dac_5_3 (1):  Merged 2 parallel devices.
 Class dac_5_3 (1):  Merged 8 series devices.
 Subcircuit summary:
-Circuit 1: dac_5_3                         |Circuit 2: dac_5_3                         
+Circuit 1: dac_5_3_no_parax                |Circuit 2: dac_5_3                         
 -------------------------------------------|-------------------------------------------
 ppolyf_u_1k (19->9)                        |ppolyf_u_1k (19->9)                        
 dac_sub_r2r (5)                            |dac_sub_r2r (5)                            
@@ -65,7 +65,7 @@ Resolving symmetries by pin name.
 Netlists match uniquely.
 
 Subcircuit pins:
-Circuit 1: dac_5_3                         |Circuit 2: dac_5_3                         
+Circuit 1: dac_5_3_no_parax                |Circuit 2: dac_5_3                         
 -------------------------------------------|-------------------------------------------
 DAC_OUT                                    |DAC_OUT                                    
 B[0]                                       |B[0]                                       
@@ -83,7 +83,7 @@ T[5]                                       |T[5]
 VGND                                       |VGND                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
-Device classes dac_5_3 and dac_5_3 are equivalent.
+Device classes dac_5_3_no_parax and dac_5_3 are equivalent.
 
 Final result: Circuits match uniquely.
 .
