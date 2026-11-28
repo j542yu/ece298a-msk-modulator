@@ -1,24 +1,12 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_mixed_layout_parax.sch
-**.subckt tb_mixed_layout_parax data_in enable clk rst_n dac_parax_out
+**.subckt tb_mixed_layout_parax data_in enable clk rst_n
 *.ipin data_in
 *.ipin enable
 *.ipin clk
 *.ipin rst_n
-*.opin dac_parax_out
 V1 net1 GND 3.3
-x1 clk net1 rst_n dac_parax_out GND GND GND GND GND GND GND data_in enable GND GND GND GND GND GND
-+ GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND GND
-+ GND GND GND GND GND GND net1 t6 t5 t4 t3 t2 t1 t0 b4 b3 b2 b1 b0 tt_um_ece298a_msk_modulator_parax
+x1 clk rst_n dac_parax_out data_in enable net1 GND tt_um_ece298a_msk_modulator_parax
 **** begin user architecture code
-
-.option wnflag=1
-
-.control
-    tran 10n 500ns
-    write tb_mixed_layout_parax.raw
-.endc
-
-
 
 .include ./stimuli/modulator_5_3_stimuli.spice
 
@@ -31,10 +19,19 @@ x1 clk net1 rst_n dac_parax_out GND GND GND GND GND GND GND data_in enable GND G
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
 
+
+.option wnflag=1
+
+.control
+    tran 10n 850ns
+    write tb_mixed_layout_parax.raw
+.endc
+
+
 **** end user architecture code
 **.ends
 
-* expanding   symbol:  tt_um_ece298a_msk_modulator_parax.sym # of pins=64
+* expanding   symbol:  tt_um_ece298a_msk_modulator_parax.sym # of pins=7
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_ece298a_msk_modulator_parax.sym
 .include ../../mag/spice/tt_um_ece298a_msk_modulator_parax.spice
 .GLOBAL GND
