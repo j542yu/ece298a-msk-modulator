@@ -2900,16 +2900,11 @@ Xdac_r2r_5_bits_0 B[2] B[4] 2R_01|2R_02|2R_11|2R_12|2R_1 B[1] 2R_21|2R22|2R_31|2
 + VGND dac_r2r_5_bits
 .ends
 
-.subckt tt_um_ece298a_msk_modulator clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4] ua[5]
-+ ua[6] ua[7] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7]
-+ uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7]
-+ uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7]
-+ uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7]
-+ uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7]
+.subckt tt_um_ece298a_msk_modulator_no_parax clk rst_n ua[0] ui_in[0] ui_in[1]
 + VDPWR VGND
 Xtt_um_modulator_0 dac_5_3_0/B[0] dac_5_3_0/B[1] dac_5_3_0/B[2] dac_5_3_0/B[3] dac_5_3_0/B[4]
 + dac_5_3_0/T[0] dac_5_3_0/T[1] dac_5_3_0/T[2] dac_5_3_0/T[3] dac_5_3_0/T[4] dac_5_3_0/T[5]
-+ dac_5_3_0/T[6] rst_n ui_in[1] tt_um_modulator_0/enable ui_in[0] VDPWR VGND tt_um_modulator
++ dac_5_3_0/T[6] clk ui_in[0] ui_in[1] rst_n VDPWR VGND tt_um_modulator
 Xdac_5_3_0 dac_5_3_0/B[0] dac_5_3_0/B[1] dac_5_3_0/B[2] dac_5_3_0/B[3] dac_5_3_0/B[4]
 + dac_5_3_0/T[0] dac_5_3_0/T[1] dac_5_3_0/T[2] dac_5_3_0/T[3] dac_5_3_0/T[4] dac_5_3_0/T[5]
 + dac_5_3_0/T[6] ua[0] VGND dac_5_3

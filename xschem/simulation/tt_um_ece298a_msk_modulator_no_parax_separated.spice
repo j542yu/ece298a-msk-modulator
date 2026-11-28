@@ -1,0 +1,16 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_ece298a_msk_modulator_no_parax_separated.sch
+.subckt tt_um_ece298a_msk_modulator_no_parax_separated ui_in[0] ui_in[1] clk rst_n VGND ua[0] VDPWR
+*.PININFO ui_in[0]:I ui_in[1]:I clk:I rst_n:I VGND:B ua[0]:O VDPWR:B
+x1 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 ua[0] VGND dac_5_3_no_parax
+x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 VGND VDPWR clk ui_in[0] ui_in[1] rst_n
++ tt_um_modulator_no_parax
+.ends
+
+* expanding   symbol:  dac_5_3_no_parax.sym # of pins=14
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_no_parax.sym
+.include ../../mag/spice/dac_5_3.lvs.spice
+
+* expanding   symbol:  tt_um_modulator_no_parax.sym # of pins=18
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_modulator_no_parax.sym
+.include ../../mag/spice/tt_um_modulator.lvs.spice
+.end

@@ -2156,7 +2156,7 @@ X23 ZN A1 a_224_497# VNW pfet_05v0 ad=0.2847p pd=1.65051u as=0.51465p ps=2.035u 
 **devattr s=20586,407 d=11388,323
 .ends
 
-.subckt tt_um_modulator B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6]
+.subckt tt_um_modulator_no_parax B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6]
 + VGND VPWR clk data_in enable rst_n
 X_363_ _406_/B _406_/C _437_/A1 _364_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
 XFILLER_26_74 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8

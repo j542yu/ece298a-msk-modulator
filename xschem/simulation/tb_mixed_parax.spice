@@ -1,20 +1,19 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_mixed_parax.sch
-**.subckt tb_mixed_parax in enable clk rst_n dac_parax_out
-*.ipin in
+**.subckt tb_mixed_parax data_in enable clk rst_n dac_no_parax_out
+*.ipin data_in
 *.ipin enable
 *.ipin clk
 *.ipin rst_n
-*.opin dac_parax_out
-x1 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 GND net1 clk enable in rst_n tt_um_transmit_5_3_parax
+*.opin dac_no_parax_out
 V1 net1 GND 3.3
-x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 dac_parax_out GND dac_5_3_parax
+x1 dac_no_parax_out data_in enable clk rst_n GND net1 tt_um_ece298a_msk_modulator_no_parax_separated
 **** begin user architecture code
 
 .option wnflag=1
 
 .control
-    tran 5n 850ns
-    write tb_mixed_parax.raw
+    tran 10n 850ns
+    write tb_mixed_no_parax.raw
 .endc
 
 
@@ -26,19 +25,32 @@ x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 dac_parax_out GND dac_5_3_parax
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
 
-
-Bideal dac_ideal_out 0 V = (32*(V(t0)+V(t1)+V(t2)+V(t3)+V(t4)+V(t5)+V(t6)) +
-+  V(b0)+2*V(b1)+4*V(b2)+8*V(b3)+16*V(b4))/256
-
 **** end user architecture code
 **.ends
 
-* expanding   symbol:  tt_um_transmit_5_3_parax.sym # of pins=18
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_transmit_5_3_parax.sym
-.include ../../mag/spice/tt_um_transmit_5_3_parax.spice
+* expanding   symbol:  tt_um_ece298a_msk_modulator_no_parax_separated.sym # of pins=7
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_ece298a_msk_modulator_no_parax_separated.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_ece298a_msk_modulator_no_parax_separated.sch
+.subckt tt_um_ece298a_msk_modulator_no_parax_separated ua[0] ui_in[0] ui_in[1] clk rst_n VGND VDPWR
+*.ipin ui_in[0]
+*.ipin ui_in[1]
+*.ipin clk
+*.ipin rst_n
+*.iopin VGND
+*.opin ua[0]
+*.iopin VDPWR
+x1 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 ua[0] VGND dac_5_3_no_parax
+x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 VGND VDPWR clk ui_in[0] ui_in[1] rst_n
++ tt_um_modulator_no_parax
+.ends
 
-* expanding   symbol:  dac_5_3_parax.sym # of pins=14
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_parax.sym
-.include ../../mag/spice/dac_5_3_parax.spice
+
+* expanding   symbol:  dac_5_3_no_parax.sym # of pins=14
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_no_parax.sym
+.include ../../mag/spice/dac_5_3.lvs.spice
+
+* expanding   symbol:  tt_um_modulator_no_parax.sym # of pins=18
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_modulator_no_parax.sym
+.include ../../mag/spice/tt_um_modulator.lvs.spice
 .GLOBAL GND
 .end
