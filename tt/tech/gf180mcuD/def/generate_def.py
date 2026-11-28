@@ -49,19 +49,19 @@ DEFAULT_PIN_SIZE = {
 # Pins are placed in the order specified here.
 
 PINS = {
-    "top": [],
-
-    "bottom": [
+    "top": [
         {"name": "clk",     "direction": "INPUT"},
         {"name": "rst_n",   "direction": "INPUT"},
         {"name": "data_in", "direction": "INPUT"},
         {"name": "enable",  "direction": "INPUT"},
     ],
 
-    "left": [
+    "bottom": [
         {"name": "T[6:0]", "direction": "OUTPUT", "spacing": 4.5},
         {"name": "B[4:0]", "direction": "OUTPUT", "spacing": 14.5},
     ],
+
+    "left": [],
 
     "right": [],
 }
