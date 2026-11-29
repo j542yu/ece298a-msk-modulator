@@ -2908,5 +2908,29 @@ Xtt_um_modulator_0 dac_5_3_0/B[0] dac_5_3_0/B[1] dac_5_3_0/B[2] dac_5_3_0/B[3] d
 Xdac_5_3_0 dac_5_3_0/B[0] dac_5_3_0/B[1] dac_5_3_0/B[2] dac_5_3_0/B[3] dac_5_3_0/B[4]
 + dac_5_3_0/T[0] dac_5_3_0/T[1] dac_5_3_0/T[2] dac_5_3_0/T[3] dac_5_3_0/T[4] dac_5_3_0/T[5]
 + dac_5_3_0/T[6] ua[0] VGND dac_5_3
+R0 VGND uio_oe[1] 0.000000
+R1 VGND uio_out[4] 0.000000
+R2 VGND uo_out[7] 0.000000
+R3 VGND uio_oe[0] 0.000000
+R4 VGND uio_out[3] 0.000000
+R5 VGND uo_out[6] 0.000000
+R6 VGND uio_out[2] 0.000000
+R7 VGND uo_out[5] 0.000000
+R8 VGND uio_out[1] 0.000000
+R9 VGND uo_out[4] 0.000000
+R10 VGND uio_out[0] 0.000000
+R11 VGND uo_out[3] 0.000000
+R12 VGND uio_oe[6] 0.000000
+R13 VGND uio_oe[7] 0.000000
+R14 VGND uo_out[1] 0.000000
+R15 VGND uo_out[2] 0.000000
+R16 VGND uo_out[0] 0.000000
+R17 VGND uio_oe[4] 0.000000
+R18 VGND uio_oe[5] 0.000000
+R19 VGND uio_out[7] 0.000000
+R20 VGND uio_oe[3] 0.000000
+R21 VGND uio_out[6] 0.000000
+R22 VGND uio_oe[2] 0.000000
+R23 VGND uio_out[5] 0.000000
 .ends
 

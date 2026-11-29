@@ -2250,6 +2250,32 @@ Flattening unmatched subcell dac_5_3 in circuit tt_um_ece298a_msk_modulator_no_p
 Flattening unmatched subcell dac_5_3_no_parax in circuit tt_um_ece298a_msk_modulator_no_parax_separated (1)(1 instance)
 Flattening unmatched subcell tt_um_modulator_no_parax in circuit tt_um_ece298a_msk_modulator_no_parax_separated (1)(1 instance)
 
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Removing zero-valued device r from cell tt_um_ece298a_msk_modulator_no_parax (0) makes a better match
+Making another compare attempt.
+
 Class tt_um_ece298a_msk_modulator_no_parax (0):  Merged 214 parallel devices.
 Class tt_um_ece298a_msk_modulator_no_parax_separated (1):  Merged 214 parallel devices.
 Subcircuit summary:

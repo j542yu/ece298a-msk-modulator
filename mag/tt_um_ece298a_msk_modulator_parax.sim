@@ -5844,57 +5844,10 @@ x tt_um_modulator_0._376_.A1 a_56082_47528# tt_um_modulator_0._518_.A2 VDPWR s=1
 x a_47234_52188# a_47146_52232# VDPWR VDPWR s=21472,664 d=21472,664 l=200 w=244 x=47234 y=52232 pfet_06v0
 x clk VDPWR a_55118_43128# VDPWR s=17120,404 d=10168,288 l=100 w=164 x=58758 y=42824 pfet_05v0
 x a_63810_38076# a_63722_38120# VDPWR VDPWR s=21472,664 d=21472,664 l=200 w=244 x=63810 y=38120 pfet_06v0
-C tt_um_modulator_0._544_.B tt_um_modulator_0._500_.B 2.1
-C tt_um_modulator_0._601_.A1 VDPWR 2.0
-C tt_um_modulator_0._558_.ZN tt_um_modulator_0._617_.Q 2.0
-C tt_um_modulator_0.fanout84.I VDPWR 2.4
-C tt_um_modulator_0._347_.A1 tt_um_modulator_0._347_.A2 3.1
-C tt_um_modulator_0._401_.A1 a_59958_46744# 3.1
-C tt_um_modulator_0._347_.A1 tt_um_modulator_0._518_.A1 2.1
-C tt_um_modulator_0._549_.ZN tt_um_modulator_0._362_.C 2.3
-C tt_um_modulator_0._460_.B2 VDPWR 3.1
-C tt_um_modulator_0._389_.A2 tt_um_modulator_0._441_.A1 3.3
-C tt_um_modulator_0._401_.A2 VDPWR 3.6
-C tt_um_modulator_0._347_.A2 tt_um_modulator_0._376_.A1 3.2
-C tt_um_modulator_0._436_.B2 tt_um_modulator_0._528_.A2 5.0
-C tt_um_modulator_0.load_slew78.I VDPWR 2.4
-C a_55135_42464# VDPWR 2.2
-C tt_um_modulator_0._552_.A2 VDPWR 5.1
-C tt_um_modulator_0.load_slew41.I VDPWR 2.8
-C tt_um_modulator_0._418_.A2 VDPWR 4.1
-C tt_um_modulator_0._328_.A2 VDPWR 2.7
-C tt_um_modulator_0._547_.A2 VDPWR 6.5
-C tt_um_modulator_0._389_.A3 VDPWR 3.4
-C tt_um_modulator_0._410_.A1 VDPWR 2.3
-C tt_um_modulator_0._401_.A1 VDPWR 2.9
-C a_55770_29900# VDPWR 2.0
-C tt_um_modulator_0.fanout30.I tt_um_modulator_0._446_.A1 7.7
-C tt_um_modulator_0._461_.A1 tt_um_modulator_0._529_.A1 3.6
-C tt_um_modulator_0._361_.A1 VDPWR 2.8
-C tt_um_modulator_0.load_slew9.Z tt_um_modulator_0.load_slew11.Z 2.3
-C tt_um_modulator_0._399_.A2 tt_um_modulator_0._441_.A1 2.0
-C tt_um_modulator_0._362_.B2 VDPWR 2.2
-C tt_um_modulator_0._423_.A1 tt_um_modulator_0._541_.A2 2.6
-C tt_um_modulator_0._501_.A1 VDPWR 2.4
-C tt_um_modulator_0._403_.A1 tt_um_modulator_0._403_.A2 3.9
-C VDPWR clk 3.7
-C a_57562_53800# VDPWR 2.0
-C tt_um_modulator_0._518_.A1 tt_um_modulator_0._387_.A1 4.9
-C tt_um_modulator_0._533_.B tt_um_modulator_0.fanout30.I 2.2
-C tt_um_modulator_0._641_.CLK a_56630_33416# 6.0
-C tt_um_modulator_0._350_.A2 VDPWR 4.3
-C tt_um_modulator_0._617_.RN VDPWR 2.7
-C tt_um_modulator_0._570_.A2 tt_um_modulator_0._499_.A1 2.1
-C tt_um_modulator_0._331_.A3 tt_um_modulator_0._403_.A1 3.8
-C a_59878_44092# VDPWR 3.7
-C tt_um_modulator_0.clkbuf_2_0__f_clk.I a_55118_43128# 6.1
-C tt_um_modulator_0.T[5] tt_um_modulator_0.T[4] 2.3
-C tt_um_modulator_0._533_.B tt_um_modulator_0._461_.A2 2.6
-C tt_um_modulator_0._331_.A1 VDPWR 3.4
-C tt_um_modulator_0._549_.A1 VDPWR 3.5
 C tt_um_modulator_0._521_.A4 tt_um_modulator_0.load_slew39.Z 2.4
 C tt_um_modulator_0._452_.A2 VDPWR 2.3
 C a_51648_59692# VDPWR 3.0
+C VDPWR ua[0] 2.4
 C tt_um_modulator_0._387_.A1 tt_um_modulator_0._513_.A3 3.6
 C tt_um_modulator_0.load_slew37.Z tt_um_modulator_0._543_.A1 2.9
 C tt_um_modulator_0._548_.A1 tt_um_modulator_0._543_.A4 4.1
@@ -5966,8 +5919,8 @@ C tt_um_modulator_0.load_slew29.Z tt_um_modulator_0._372_.A1 2.9
 C a_56772_34985# VDPWR 3.0
 C tt_um_modulator_0._403_.A2 VDPWR 3.7
 C tt_um_modulator_0._533_.B tt_um_modulator_0._449_.A1 2.7
-C tt_um_modulator_0._347_.A2 VDPWR 7.5
 C tt_um_modulator_0._433_.A1 tt_um_modulator_0._458_.A1 3.7
+C tt_um_modulator_0._347_.A2 VDPWR 7.5
 C tt_um_modulator_0._409_.A2 VDPWR 2.1
 C tt_um_modulator_0._355_.C tt_um_modulator_0._460_.B2 5.4
 C tt_um_modulator_0._347_.A1 tt_um_modulator_0.fanout74.Z 2.3
@@ -6104,7 +6057,55 @@ C tt_um_modulator_0.wire32.Z VDPWR 2.2
 C tt_um_modulator_0._632_.CLK a_53214_32653# 6.0
 C tt_um_modulator_0.clkbuf_2_0__f_clk.I a_56630_33416# 3.0
 C tt_um_modulator_0._415_.A3 VDPWR 3.0
-C ua[0]0 36.8
+C tt_um_modulator_0._544_.B tt_um_modulator_0._500_.B 2.1
+C tt_um_modulator_0._601_.A1 VDPWR 2.0
+C tt_um_modulator_0._558_.ZN tt_um_modulator_0._617_.Q 2.0
+C tt_um_modulator_0.fanout84.I VDPWR 2.4
+C tt_um_modulator_0._347_.A1 tt_um_modulator_0._347_.A2 3.1
+C tt_um_modulator_0._401_.A1 a_59958_46744# 3.1
+C tt_um_modulator_0._347_.A1 tt_um_modulator_0._518_.A1 2.1
+C tt_um_modulator_0._549_.ZN tt_um_modulator_0._362_.C 2.3
+C tt_um_modulator_0._460_.B2 VDPWR 3.1
+C tt_um_modulator_0._389_.A2 tt_um_modulator_0._441_.A1 3.3
+C tt_um_modulator_0._401_.A2 VDPWR 3.6
+C tt_um_modulator_0._347_.A2 tt_um_modulator_0._376_.A1 3.2
+C tt_um_modulator_0._436_.B2 tt_um_modulator_0._528_.A2 5.0
+C tt_um_modulator_0.load_slew78.I VDPWR 2.4
+C a_55135_42464# VDPWR 2.2
+C tt_um_modulator_0._552_.A2 VDPWR 5.1
+C tt_um_modulator_0.load_slew41.I VDPWR 2.8
+C tt_um_modulator_0._418_.A2 VDPWR 4.1
+C tt_um_modulator_0._328_.A2 VDPWR 2.7
+C tt_um_modulator_0._547_.A2 VDPWR 6.5
+C tt_um_modulator_0._389_.A3 VDPWR 3.4
+C tt_um_modulator_0._410_.A1 VDPWR 2.3
+C tt_um_modulator_0._401_.A1 VDPWR 2.9
+C a_55770_29900# VDPWR 2.0
+C tt_um_modulator_0.fanout30.I tt_um_modulator_0._446_.A1 7.7
+C tt_um_modulator_0._461_.A1 tt_um_modulator_0._529_.A1 3.6
+C tt_um_modulator_0._361_.A1 VDPWR 2.8
+C tt_um_modulator_0.load_slew9.Z tt_um_modulator_0.load_slew11.Z 2.3
+C tt_um_modulator_0._399_.A2 tt_um_modulator_0._441_.A1 2.0
+C tt_um_modulator_0._362_.B2 VDPWR 2.2
+C tt_um_modulator_0._423_.A1 tt_um_modulator_0._541_.A2 2.6
+C tt_um_modulator_0._501_.A1 VDPWR 2.4
+C tt_um_modulator_0._403_.A1 tt_um_modulator_0._403_.A2 3.9
+C VDPWR clk 3.7
+C a_57562_53800# VDPWR 2.0
+C tt_um_modulator_0._518_.A1 tt_um_modulator_0._387_.A1 4.9
+C tt_um_modulator_0._533_.B tt_um_modulator_0.fanout30.I 2.2
+C tt_um_modulator_0._641_.CLK a_56630_33416# 6.0
+C tt_um_modulator_0._350_.A2 VDPWR 4.3
+C tt_um_modulator_0._617_.RN VDPWR 2.7
+C tt_um_modulator_0._570_.A2 tt_um_modulator_0._499_.A1 2.1
+C tt_um_modulator_0._331_.A3 tt_um_modulator_0._403_.A1 3.8
+C a_59878_44092# VDPWR 3.7
+C tt_um_modulator_0.clkbuf_2_0__f_clk.I a_55118_43128# 6.1
+C tt_um_modulator_0.T[5] tt_um_modulator_0.T[4] 2.3
+C tt_um_modulator_0._533_.B tt_um_modulator_0._461_.A2 2.6
+C tt_um_modulator_0._331_.A1 VDPWR 3.4
+C tt_um_modulator_0._549_.A1 VDPWR 3.5
+C ua[0]0 37.5
 R ua[0] 367
 = ua[0] dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.R_node_out
 = ua[0] dac_5_3_0.dac_therm_3_bits_0/dac_sub_therm1_0.DAC_5_3_OUT
@@ -6123,8 +6124,8 @@ R ui_in[0] 65
 R ui_in[1] 62
 = ui_in[1] tt_um_modulator_0.input2.I
 = ui_in[1] tt_um_modulator_0.enable
-C VDPWR0 1471.7
-R VDPWR 700506
+C VDPWR0 5153.8
+R VDPWR 700520
 = VDPWR tt_um_modulator_0.TAP_TAPCELL_ROW_48_201.VDD
 = VDPWR tt_um_modulator_0.PHY_EDGE_ROW_48_Right_48.VDD
 = VDPWR tt_um_modulator_0.FILLER_48_172.VNW
@@ -8310,6 +8311,7 @@ R dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net1 68
 R a_52156_13053# 20000
 R dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net2 68
 R a_51676_13053# 20000
+C dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net30 2.0
 R dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 68
 R a_51196_13053# 20000
 R a_50716_13053# 20000
@@ -8323,7 +8325,7 @@ R a_47836_12931# 67
 R a_47836_13053# 20000
 R a_47356_12931# 68
 R a_47356_13053# 20000
-C a_46876_12931#0 2.7
+C a_46876_12931#0 2.8
 R a_46876_12931# 69
 R a_46876_13053# 20000
 R a_46396_13053# 20000
@@ -8765,7 +8767,7 @@ R a_52798_29955# 86
 R a_52293_29955# 17
 R a_52990_29842# 96
 R a_52397_29911# 172
-C tt_um_modulator_0.T[3]0 2.0
+C tt_um_modulator_0.T[3]0 2.1
 R tt_um_modulator_0.T[3] 70
 = tt_um_modulator_0.T[3] dac_5_3_0.dac_therm_3_bits_0/dac_sub_therm2_0.T[3]
 = tt_um_modulator_0.T[3] dac_5_3_0.T[3]
@@ -10675,7 +10677,7 @@ R a_65005_49580# 16
 R a_61690_49096# 16
 R tt_um_modulator_0._601_.ZN 120
 = tt_um_modulator_0._601_.ZN tt_um_modulator_0._602_.B
-C tt_um_modulator_0._592_.A10 2.1
+C tt_um_modulator_0._592_.A10 2.2
 R tt_um_modulator_0._592_.A1 164
 = tt_um_modulator_0._592_.A1 tt_um_modulator_0._602_.A1
 = tt_um_modulator_0._592_.A1 tt_um_modulator_0._309_.ZN
@@ -11096,7 +11098,7 @@ R a_47594_52232# 32
 R a_47146_52232# 32
 R a_65169_53016# 16
 R a_65514_53420# 32
-C tt_um_modulator_0._591_.A20 4.7
+C tt_um_modulator_0._591_.A20 5.7
 R tt_um_modulator_0._591_.A2 110
 = tt_um_modulator_0._591_.A2 tt_um_modulator_0._590_.ZN
 R a_65602_53323# 27
@@ -11462,7 +11464,7 @@ R a_60693_56611# 17
 R a_61390_56498# 96
 R a_60797_56567# 172
 R a_60902_56196# 552
-C tt_um_modulator_0.fanout84.I0 7.6
+C tt_um_modulator_0.fanout84.I0 9.1
 R tt_um_modulator_0.fanout84.I 782
 = tt_um_modulator_0.fanout84.I tt_um_modulator_0.load_slew88.Z
 = tt_um_modulator_0.fanout84.I tt_um_modulator_0._626_.RN
@@ -12265,12 +12267,12 @@ R tt_um_modulator_0.load_slew71.Z 341
 R a_58734_62380# 68
 R a_57786_62828# 32
 R a_57392_62828# 14
-C tt_um_modulator_0._380_.A30 2.4
+C tt_um_modulator_0._380_.A30 2.5
 R tt_um_modulator_0._380_.A3 473
 = tt_um_modulator_0._380_.A3 tt_um_modulator_0._343_.ZN
 = tt_um_modulator_0._380_.A3 tt_um_modulator_0._346_.A3
 R a_56944_62828# 13
-C tt_um_modulator_0._389_.A30 5.0
+C tt_um_modulator_0._389_.A30 5.1
 R tt_um_modulator_0._389_.A3 914
 = tt_um_modulator_0._389_.A3 tt_um_modulator_0._344_.ZN
 = tt_um_modulator_0._389_.A3 tt_um_modulator_0._406_.A1
@@ -12278,7 +12280,7 @@ R tt_um_modulator_0._389_.A3 914
 = tt_um_modulator_0._389_.A3 tt_um_modulator_0._345_.A2
 = tt_um_modulator_0._389_.A3 tt_um_modulator_0._379_.A1
 R a_57874_62731# 27
-C tt_um_modulator_0._341_.B0 3.0
+C tt_um_modulator_0._341_.B0 3.1
 R tt_um_modulator_0._341_.B 495
 = tt_um_modulator_0._341_.B tt_um_modulator_0._343_.A2
 = tt_um_modulator_0._341_.B tt_um_modulator_0._357_.A2
@@ -12311,7 +12313,7 @@ R tt_um_modulator_0._437_.A2 287
 = tt_um_modulator_0._437_.A2 tt_um_modulator_0._367_.ZN
 = tt_um_modulator_0._437_.A2 tt_um_modulator_0._383_.A2
 R a_54850_62731# 27
-C tt_um_modulator_0._312_.A10 6.9
+C tt_um_modulator_0._312_.A10 7.0
 R tt_um_modulator_0._312_.A1 1232
 = tt_um_modulator_0._312_.A1 tt_um_modulator_0._343_.A1
 = tt_um_modulator_0._312_.A1 tt_um_modulator_0._313_.A1
@@ -12379,7 +12381,7 @@ R a_48578_62731# 27
 R a_48130_62731# 27
 R a_47682_62731# 27
 R a_47234_62731# 27
-R VGND 55567
+R VGND 59369
 = VGND dac_5_3_0.VGND
 = VGND tt_um_modulator_0.TAP_TAPCELL_ROW_48_201.VSS
 = VGND tt_um_modulator_0.PHY_EDGE_ROW_48_Right_48.VSS
