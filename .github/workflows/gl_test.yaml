@@ -98,16 +98,3 @@ jobs:
           path: |
             src/*
             runs/wokwi/*
-
-      - name: Prepare tt_submission
-        run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
-
-      - name: Publish tt_submission artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: tt_submission
-          path: |
-            verilog/rtl/*
-            tt_submission/*
-            tt_um_modulator_info.yaml
-            LICENSE
