@@ -1,0 +1,32 @@
+v {xschem version=3.4.4 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+
+* assuming current dir is xschem/simulation
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/9t5v0__buf_8.spice"}
+V {}
+S {}
+E {}
+L 4 20 0 40 0 {}
+L 4 -20 -30 20 0 {}
+L 4 -20 30 20 0 {}
+L 4 -20 -30 -20 30 {}
+L 4 -40 0 -20 0 {}
+L 4 0 40 20 40 {}
+L 4 0 60 20 60 {}
+L 4 0 20 0 60 {}
+B 5 -42.5 -2.5 -37.5 2.5 {name=in dir=in
+sim_pinnumber=1}
+B 5 37.5 -2.5 42.5 2.5 {name=out dir=out
+sim_pinnumber=2}
+B 5 17.5 37.5 22.5 42.5 {name=vdd dir=inout
+sim_pinnumber=3}
+B 5 17.5 57.5 22.5 62.5 {name=vss dir=inout
+sim_pinnumber=4}
+T {VDD} -25 36 0 0 0.2 0.2 {}
+T {VSS} -25 56 0 0 0.2 0.2 {}
+T {@name} 5 -32 0 0 0.2 0.2 {}
+T {@symname} -117.5 14 0 0 0.3 0.3 {}

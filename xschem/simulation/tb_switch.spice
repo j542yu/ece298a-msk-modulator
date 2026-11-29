@@ -1,0 +1,73 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_switch.sch
+**.subckt tb_switch
+Vdd VDD GND 3.3
+Vg G GND 0
+Iload GND Q 0
+x1 VDD G Q GND dac_switch_inv
+**** begin user architecture code
+
+.include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+* .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+
+
+.param W_pfet=4u W_nfet=2u
+
+
+.control
+  echo "W  chord_ohm  incremental_ohm" > dac_switch_inv_ron_sweep.txt
+
+  * ---- PMOS: gate low -> Q high, DAC pulls current out of Q ----
+  echo "--- PMOS (Q high), chord Ron at 70 uA ---"
+  foreach wp 1u 2u 4u 8u 16u 24u 32u 36u 40u 44u 48u 52u
+    alterparam W_pfet = $wp
+    reset
+    alter Vg dc = 0
+    dc Iload 0 -100u -5u
+    let rch  = abs(v(q)[14] - v(q)[0]) / 70u
+    let rinc = abs(deriv(v(q)))
+    let ri14 = rinc[14]
+    echo "Wp = $wp   chord = $&rch ohm   incremental = $&ri14 ohm" >> dac_switch_inv_ron_sweep.txt
+    destroy all
+  end
+
+  * ---- NMOS: gate high -> Q low, DAC pushes current into Q ----
+  echo "--- NMOS (Q low), chord Ron at 70 uA ---"
+  foreach wn 0.5u 1u 2u 4u 8u 16u 20u
+    alterparam W_nfet = $wn
+    reset
+    alter Vg dc = 3.3
+    dc Iload 0 100u 5u
+    let rch  = abs(v(q)[14] - v(q)[0]) / 70u
+    let rinc = abs(deriv(v(q)))
+    let ri14 = rinc[14]
+    echo "Wn = $wn   chord = $&rch ohm   incremental = $&ri14 ohm" >> dac_switch_inv_ron_sweep.txt
+    destroy all
+  end
+.endc
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  dac_switch_inv.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv.sch
+.subckt dac_switch_inv VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XM1 NOT_IN IN VDD VDD pfet_03v3 L=0.28u W=24u nf=6 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XM2 NOT_IN IN VSS VSS nfet_03v3 L=0.28u W=8u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.GLOBAL GND
+.end

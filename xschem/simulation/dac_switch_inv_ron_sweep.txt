@@ -1,0 +1,20 @@
+W  chord_ohm  incremental_ohm
+Wp = 1u   chord = 4821.96 ohm   incremental = 5328.04 ohm
+Wp = 2u   chord = 3159.01 ohm   incremental = 3347.32 ohm
+Wp = 4u   chord = 1246.45 ohm   incremental = 1277 ohm
+Wp = 8u   chord = 579.778 ohm   incremental = 586.547 ohm
+Wp = 16u   chord = 276.166 ohm   incremental = 277.741 ohm
+Wp = 24u   chord = 184.169 ohm   incremental = 184.868 ohm
+Wp = 32u   chord = 138.149 ohm   incremental = 138.542 ohm
+Wp = 36u   chord = 122.806 ohm   incremental = 123.116 ohm
+Wp = 40u   chord = 110.53 ohm   incremental = 110.781 ohm
+Wp = 44u   chord = 100.485 ohm   incremental = 100.693 ohm
+Wp = 48u   chord = 92.1143 ohm   incremental = 92.2888 ohm
+Wp = 52u   chord = 85.0307 ohm   incremental = 85.1794 ohm
+Wn = 0.5u   chord = 3006.11 ohm   incremental = 3338.66 ohm
+Wn = 1u   chord = 1593.63 ohm   incremental = 1679.35 ohm
+Wn = 2u   chord = 818.171 ohm   incremental = 839.769 ohm
+Wn = 4u   chord = 399.424 ohm   incremental = 404.617 ohm
+Wn = 8u   chord = 197.361 ohm   incremental = 198.635 ohm
+Wn = 16u   chord = 98.0785 ohm   incremental = 98.3943 ohm
+Wn = 20u   chord = 78.3878 ohm   incremental = 78.5893 ohm
