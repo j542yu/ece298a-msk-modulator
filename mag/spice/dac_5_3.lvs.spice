@@ -76,8 +76,7 @@ Xdac_sub_r2r_4 dac_sub_r2r_4/in dac_sub_r2r_4/R_node_out dac_sub_r2r_4/R_node_in
 + dac_sub_r2r
 .ends
 
-.subckt dac_5_3_no_parax B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] DAC_OUT
-+ VGND
+.subckt dac_5_3_no_parax B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] VGND DAC_OUT
 Xppolyf_u_1k_93PAWZ_0 2R_0G|2R_0G VGND 2R_0G|2R_0G 2R_0G|2R_01|2R_02|2R_0 VGND ppolyf_u_1k_93PAWZ
 Xppolyf_u_1k_LP5GLD_0 VGND VGND VGND VGND VGND VGND VGND ppolyf_u_1k_LP5GLD
 Xdac_therm_3_bits_0 T[5] T[6] T[4] DAC_OUT T[0] T[1] T[2] T[3] VGND dac_therm_3_bits

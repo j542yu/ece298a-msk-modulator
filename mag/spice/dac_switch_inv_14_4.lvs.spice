@@ -27,7 +27,7 @@ X6 a_802_n200# a_662_n292# a_558_n200# w_n1052_n410# pfet_03v3 ad=0.88p pd=4.88u
 **devattr s=20800,504 d=35200,976
 .ends
 
-.subckt dac_switch_inv_14_4 NOT_IN IN VSS VDD
+.subckt dac_switch_inv_14_4_no_parax NOT_IN VSS VDD IN
 Xnfet_03v3_8PLMMP_0 NOT_IN VSS IN IN VSS VSS nfet_03v3_8PLMMP
 Xpfet_03v3_LVWE58_0 IN IN NOT_IN VDD NOT_IN IN IN IN IN VDD NOT_IN VDD VDD IN NOT_IN
 + VDD pfet_03v3_LVWE58
