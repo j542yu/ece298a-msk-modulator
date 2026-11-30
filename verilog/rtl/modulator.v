@@ -86,16 +86,16 @@ reg [4:0] B_r;
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
-    T_r <= 7'b0;
-    B_r <= 5'b0;
+    T_r <= 7'b1111111;
+    B_r <= 5'b11111;
   end else begin
-    T_r <= {
+    T_r <= ~{
       (cos_out[7:5] >= 3'd7), (cos_out[7:5] >= 3'd6),
       (cos_out[7:5] >= 3'd5), (cos_out[7:5] >= 3'd4),
       (cos_out[7:5] >= 3'd3), (cos_out[7:5] >= 3'd2),
       (cos_out[7:5] >= 3'd1)
     };
-    B_r <= cos_out[4:0];
+    B_r <= ~cos_out[4:0];
   end
 end
 

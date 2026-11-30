@@ -55,7 +55,7 @@ async def step(dut, model, enable, sample, rst_n=1):
     # Get actual output
     actual = get_dut_output(dut)
 
-    assert actual == expected, (
+    assert actual == (~expected) & 0b111111111111, (
         f"Mismatch!\n"
         f"Input: {sample}\n"
         f"Enable: {enable}\n"

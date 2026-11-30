@@ -9,7 +9,8 @@ harden-and-gl-test: setup generate_def harden warnings gl-test
 
 # Activate the virtual environment and check PDK variables
 setup:
-	@source venv/bin/activate && \
+	@python3 -m venv venv/ && \
+	source venv/bin/activate && \
 	echo "PDK_ROOT=$$PDK_ROOT" && \
 	echo "PDK=$$PDK" && \
 	if [[ -z "$$PDK_ROOT" || -z "$$PDK" ]]; then \
@@ -21,7 +22,8 @@ setup:
 	pip install librelane==$$LIBRELANE_TAG
 
 generate_def:
-	@source venv/bin/activate && \
+	@python3 -m venv venv/ && \
+	source venv/bin/activate && \
 	cd tech/$$PDK/def && \
 	python3 generate_def.py
 
@@ -29,13 +31,16 @@ SUB_BLOCK ?= tt_um_modulator
 TT_ARGS    = --pdk "$$PDK" --sub-block $(SUB_BLOCK)
 
 harden-config:
-	@source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --create-user-config
+	@python3 -m venv venv/ && \
+	source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --create-user-config
 
 harden: setup harden-config
-	@source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --harden
+	@python3 -m venv venv/ && \
+	source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --harden
 
 print-warnings:
-	@source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --print-warnings
+	@python3 -m venv venv/ && \
+	source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --print-warnings
 
 # Copy final layout outputs
 copy:
@@ -48,11 +53,12 @@ copy:
 	@cp -av ../runs/wokwi/final/pnl/tt_um_modulator.pnl.v ../verilog/gl/tt_um_modulator.pnl.v
 
 gl-test:
-	@source venv/bin/activate && \
-	test -f ../runs/wokwi/final/pnl/tt_um_modulator.pnl.v || { echo "hardened netlist missing"; exit 1; } && \
+	@test -f ../runs/wokwi/final/pnl/tt_um_modulator.pnl.v || { echo "hardened netlist missing"; exit 1; } && \
 	cp -av ../runs/wokwi/final/pnl/tt_um_modulator.pnl.v ../verilog/test/gate_level_netlist.v && \
 	cd ../verilog/test && \
+	python3 -m venv venv/ && \
 	source venv/bin/activate && \
+	pip install -r requirements.txt && \
 	$(MAKE) -B GATES=yes
 clean:
 	rm -rf ../mag/* ../gds/* ../lef/*
