@@ -13,8 +13,8 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=2.6856e-06
-x2=4.88074e-06
+x1=2.84234e-06
+x2=4.42588e-06
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -33,10 +33,10 @@ C {code_shown.sym} 80 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
   set wr_singlescale
   set wr_vecnames
   dc Vcode 0 255 1
-  * wrdata dac_dc_parax_switch.txt v(dac_parax_out)
+  wrdata tb_dac_5_3_switch_no_parax.txt v(dac_no_parax_out)
 
-  tran 0.1n 5.2u
-  write tb_dac_5_3_switch_no_parax.raw
+  * tran 0.1n 5.2u
+  * write tb_dac_5_3_switch_no_parax.raw
 .endc
 "}
 C {devices/code_shown.sym} 70 -670 0 0 {name=MODELS only_toplevel=true
