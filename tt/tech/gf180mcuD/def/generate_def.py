@@ -57,8 +57,8 @@ PINS = {
     ],
 
     "bottom": [
-        {"name": "T[6:0]", "direction": "OUTPUT", "spacing": 4.5},
-        {"name": "B[4:0]", "direction": "OUTPUT", "spacing": 14.5},
+        {"name": "T[6:0]", "direction": "OUTPUT"},
+        {"name": "B[4:0]", "direction": "OUTPUT"},
     ],
 
     "left": [],
@@ -88,7 +88,7 @@ SIDE_CONFIG = {
 
     "bottom": {
         "alignment": "left",
-        "spacing": 7.35,
+        "spacing": 15.3,
         "clearance": 14,
         "size": (0.3, 1.0),
     },
