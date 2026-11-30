@@ -1,4 +1,4 @@
-* NGSPICE file created from dac_switch_inv.ext - technology: gf180mcuD
+* NGSPICE file created from dac_switch_inv_56_16.ext - technology: gf180mcuD
 
 .subckt pfet_03v3_GG55YP a_436_n400# a_192_n400# a_1516_n492# a_1272_n492# a_n924_n492#
 + a_n680_n492# a_n296_n400# a_n1656_n492# a_1168_n400# a_n52_n400# a_924_n400# a_296_n492#
@@ -47,7 +47,7 @@ X3 a_n296_n400# a_n436_n492# a_n524_n400# a_n662_n586# nfet_03v3 ad=1.04p pd=4.5
 **devattr s=70400,1776 d=41600,904
 .ends
 
-.subckt dac_switch_inv IN NOT_IN VDD VSS
+.subckt dac_switch_inv_56_16 IN NOT_IN VDD VSS
 Xpfet_03v3_GG55YP_0 NOT_IN VDD IN IN IN IN VDD IN VDD NOT_IN NOT_IN IN IN VDD VDD
 + NOT_IN IN VDD NOT_IN VDD VDD IN IN NOT_IN IN IN NOT_IN IN VDD IN pfet_03v3_GG55YP
 Xnfet_03v3_8BL9PP_0 VSS NOT_IN VSS NOT_IN VSS IN IN IN IN VSS nfet_03v3_8BL9PP

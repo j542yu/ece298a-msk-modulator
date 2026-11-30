@@ -77,39 +77,39 @@ rect 1580 -2330 2140 -2270
 << metal3 >>
 rect 90 60 3610 160
 rect 1330 -2460 2380 -2390
-use drain_conn  drain_conn_0
+use drain_conn_4u  drain_conn_4u_0
 timestamp 1796005411
 transform 1 0 -1464 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_1
+use drain_conn_4u  drain_conn_4u_1
 timestamp 1796005411
 transform 1 0 -975 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_2
+use drain_conn_4u  drain_conn_4u_2
 timestamp 1796005411
 transform 1 0 -492 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_3
+use drain_conn_4u  drain_conn_4u_3
 timestamp 1796005411
 transform 1 0 -2 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_4
+use drain_conn_4u  drain_conn_4u_4
 timestamp 1796005411
 transform 1 0 488 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_5
+use drain_conn_4u  drain_conn_4u_5
 timestamp 1796005411
 transform 1 0 976 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_6
+use drain_conn_4u  drain_conn_4u_6
 timestamp 1796005411
 transform 1 0 1466 0 1 0
 box 1822 -930 1898 20
-use drain_conn  drain_conn_7
+use drain_conn_4u  drain_conn_4u_7
 timestamp 1796005411
 transform -1 0 3968 0 -1 -2310
 box 1822 -930 1898 20
-use drain_conn  drain_conn_8
+use drain_conn_4u  drain_conn_4u_8
 timestamp 1796005411
 transform -1 0 3478 0 -1 -2310
 box 1822 -930 1898 20
@@ -121,47 +121,47 @@ use pfet_03v3_GG55YP  pfet_03v3_GG55YP_0
 timestamp 1796004811
 transform 1 0 1860 0 1 -540
 box -1906 -610 1906 610
-use source_conn  source_conn_0
+use source_conn_4u  source_conn_4u_0
 timestamp 1796005171
 transform 1 0 -1 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_1
+use source_conn_4u  source_conn_4u_1
 timestamp 1796005171
 transform 1 0 -490 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_2
+use source_conn_4u  source_conn_4u_2
 timestamp 1796005171
 transform 1 0 -978 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_3
+use source_conn_4u  source_conn_4u_3
 timestamp 1796005171
 transform 1 0 482 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_4
+use source_conn_4u  source_conn_4u_4
 timestamp 1796005171
 transform 1 0 972 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_5
+use source_conn_4u  source_conn_4u_5
 timestamp 1796005171
 transform 1 0 1462 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_6
+use source_conn_4u  source_conn_4u_6
 timestamp 1796005171
 transform 1 0 1962 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_7
+use source_conn_4u  source_conn_4u_7
 timestamp 1796005171
 transform 1 0 -1488 0 1 0
 box 1578 -940 1654 160
-use source_conn  source_conn_8
+use source_conn_4u  source_conn_4u_8
 timestamp 1796005171
 transform -1 0 3964 0 -1 -2300
 box 1578 -940 1654 160
-use source_conn  source_conn_9
+use source_conn_4u  source_conn_4u_9
 timestamp 1796005171
 transform -1 0 3474 0 -1 -2300
 box 1578 -940 1654 160
-use source_conn  source_conn_10
+use source_conn_4u  source_conn_4u_10
 timestamp 1796005171
 transform -1 0 2984 0 -1 -2300
 box 1578 -940 1654 160

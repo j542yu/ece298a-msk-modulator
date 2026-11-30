@@ -17,7 +17,7 @@ C {title.sym} 160 -50 0 0 {name=l1 author="Judy Yu, Gracia Xia"}
 C {symbols/pfet_03v3.sym} 110 -280 0 0 {name=XM1
 L=0.7u
 W=56u
-nf=6
+nf=14
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
 pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
@@ -31,7 +31,7 @@ spiceprefix=X
 C {symbols/nfet_03v3.sym} 110 -190 0 0 {name=XM2
 L=0.7u
 W=16u
-nf=2
+nf=4
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
 pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"

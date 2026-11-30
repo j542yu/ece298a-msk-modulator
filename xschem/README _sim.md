@@ -138,8 +138,6 @@ Wn = 16u   chord = 175.941 ohm
 Wn = 20u   chord = 140.557 ohm
 ```
 
-Choosing W_pfet = 24 um and W_nfet = 8 um gives ~350-400 Ohm of resistance.
-
 For W_pfet = 24 um and W_nfet = 8 um, running `python3 dnl_inl.py dac_dc_parax_switch.txt` in `./simulation/` gives:
 
 ```
@@ -155,4 +153,9 @@ file                          LSB mV  off LSB  gain %  |DNL| @code |INL|ep |INL|
 dac_dc_parax_switch.txt       12.890    0.000  -0.009  0.178   191   0.158   0.102 yes
 ```
 
-Since this is considerably larger in size and the 24u / 8u version already has < 0.5 DNL, that is chosen to be the switch size.
+To account for each leg being weighted differently in the R-2R section, b4 uses 56u / 16u, b3 uses 28u / 8u, and b2-b0 use 14u / 4u. All of the thermometer bit sections use 56u / 16u. (The sizes refer to W_pfet / W_nfet, not W / L).
+
+```
+file                          LSB mV  off LSB  gain %  |DNL| @code |INL|ep |INL|bf mono
+dac_dc_parax_switch.txt       12.888    0.000  -0.021  0.112   191   0.118   0.083 yes
+```

@@ -247,40 +247,40 @@ C {launcher.sym} 2280 -250 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_dac_tran_parax_switch.raw tran"
 }
-C {dac_switch_inv.sym} 1250 -1380 0 0 {name=x19}
+C {dac_switch_inv_14_4.sym} 1250 -1380 0 0 {name=x19}
 C {gnd.sym} 1270 -1320 0 0 {name=l14 lab=GND}
 C {lab_pin.sym} 1270 -1340 0 1 {name=p1 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1250 -1260 0 0 {name=x20}
+C {dac_switch_inv_14_4.sym} 1250 -1260 0 0 {name=x20}
 C {gnd.sym} 1270 -1200 0 0 {name=l17 lab=GND}
 C {lab_pin.sym} 1270 -1220 0 1 {name=p2 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1250 -1130 0 0 {name=x21}
+C {dac_switch_inv_14_4.sym} 1250 -1130 0 0 {name=x21}
 C {gnd.sym} 1270 -1070 0 0 {name=l41 lab=GND}
 C {lab_pin.sym} 1270 -1090 0 1 {name=p3 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1250 -1010 0 0 {name=x22}
+C {dac_switch_inv_28_8.sym} 1250 -1010 0 0 {name=x22}
 C {gnd.sym} 1270 -950 0 0 {name=l42 lab=GND}
 C {lab_pin.sym} 1270 -970 0 1 {name=p7 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1250 -880 0 0 {name=x23}
+C {dac_switch_inv_56_16.sym} 1250 -880 0 0 {name=x23}
 C {gnd.sym} 1270 -820 0 0 {name=l43 lab=GND}
 C {lab_pin.sym} 1270 -840 0 1 {name=p9 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -1620 0 0 {name=x24}
+C {dac_switch_inv_56_16.sym} 1900 -1620 0 0 {name=x24}
 C {gnd.sym} 1920 -1560 0 0 {name=l44 lab=GND}
 C {lab_pin.sym} 1920 -1580 0 1 {name=p33 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -1500 0 0 {name=x25}
+C {dac_switch_inv_56_16.sym} 1900 -1500 0 0 {name=x25}
 C {gnd.sym} 1920 -1440 0 0 {name=l45 lab=GND}
 C {lab_pin.sym} 1920 -1460 0 1 {name=p34 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -1370 0 0 {name=x26}
+C {dac_switch_inv_56_16.sym} 1900 -1370 0 0 {name=x26}
 C {gnd.sym} 1920 -1310 0 0 {name=l46 lab=GND}
 C {lab_pin.sym} 1920 -1330 0 1 {name=p35 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -1250 0 0 {name=x27}
+C {dac_switch_inv_56_16.sym} 1900 -1250 0 0 {name=x27}
 C {gnd.sym} 1920 -1190 0 0 {name=l47 lab=GND}
 C {lab_pin.sym} 1920 -1210 0 1 {name=p36 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -1120 0 0 {name=x28}
+C {dac_switch_inv_56_16.sym} 1900 -1120 0 0 {name=x28}
 C {gnd.sym} 1920 -1060 0 0 {name=l48 lab=GND}
 C {lab_pin.sym} 1920 -1080 0 1 {name=p37 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -990 0 0 {name=x29}
+C {dac_switch_inv_56_16.sym} 1900 -990 0 0 {name=x29}
 C {gnd.sym} 1920 -930 0 0 {name=l49 lab=GND}
 C {lab_pin.sym} 1920 -950 0 1 {name=p38 sig_type=std_logic lab=vhi}
-C {dac_switch_inv.sym} 1900 -860 0 0 {name=x30}
+C {dac_switch_inv_56_16.sym} 1900 -860 0 0 {name=x30}
 C {gnd.sym} 1920 -800 0 0 {name=l50 lab=GND}
 C {lab_pin.sym} 1920 -820 0 1 {name=p39 sig_type=std_logic lab=vhi}
 C {dac_5_3.sym} 330 -970 0 0 {name=x1

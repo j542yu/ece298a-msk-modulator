@@ -50,18 +50,18 @@ x11 nt3 net9 vhi GND dff_outstage
 x12 nt4 net8 vhi GND dff_outstage
 x13 nt5 net7 vhi GND dff_outstage
 x14 nt6 net6 vhi GND dff_outstage
-x19 vhi net5 B_5_3[0] GND dac_switch_inv
-x20 vhi net4 B_5_3[1] GND dac_switch_inv
-x21 vhi net3 B_5_3[2] GND dac_switch_inv
-x22 vhi net2 B_5_3[3] GND dac_switch_inv
-x23 vhi net1 B_5_3[4] GND dac_switch_inv
-x24 vhi net12 T_5_3[0] GND dac_switch_inv
-x25 vhi net11 T_5_3[1] GND dac_switch_inv
-x26 vhi net10 T_5_3[2] GND dac_switch_inv
-x27 vhi net9 T_5_3[3] GND dac_switch_inv
-x28 vhi net8 T_5_3[4] GND dac_switch_inv
-x29 vhi net7 T_5_3[5] GND dac_switch_inv
-x30 vhi net6 T_5_3[6] GND dac_switch_inv
+x19 vhi net5 B_5_3[0] GND dac_switch_inv_14_4
+x20 vhi net4 B_5_3[1] GND dac_switch_inv_14_4
+x21 vhi net3 B_5_3[2] GND dac_switch_inv_14_4
+x22 vhi net2 B_5_3[3] GND dac_switch_inv_28_8
+x23 vhi net1 B_5_3[4] GND dac_switch_inv_56_16
+x24 vhi net12 T_5_3[0] GND dac_switch_inv_56_16
+x25 vhi net11 T_5_3[1] GND dac_switch_inv_56_16
+x26 vhi net10 T_5_3[2] GND dac_switch_inv_56_16
+x27 vhi net9 T_5_3[3] GND dac_switch_inv_56_16
+x28 vhi net8 T_5_3[4] GND dac_switch_inv_56_16
+x29 vhi net7 T_5_3[5] GND dac_switch_inv_56_16
+x30 vhi net6 T_5_3[6] GND dac_switch_inv_56_16
 x1 DAC_SCH_OUT B_5_3[4] B_5_3[3] B_5_3[2] B_5_3[1] B_5_3[0] T_5_3[6] T_5_3[5] T_5_3[4] T_5_3[3]
 + T_5_3[2] T_5_3[1] T_5_3[0] GND dac_5_3
 **** begin user architecture code
@@ -134,18 +134,52 @@ BT6 T_ideal[6] 0 V = v(code) > 223.5 ? v(vhi) : 0
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dff_outstage.sym
 .include /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/dff_outstage.spice
 
-* expanding   symbol:  dac_switch_inv.sym # of pins=4
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv.sym
-** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv.sch
-.subckt dac_switch_inv VDD IN NOT_IN VSS
+* expanding   symbol:  dac_switch_inv_14_4.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_14_4.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_14_4.sch
+.subckt dac_switch_inv_14_4 VDD IN NOT_IN VSS
 *.iopin VDD
 *.iopin VSS
 *.ipin IN
 *.opin NOT_IN
-XM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=56u nf=6 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=14u nf=7 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=16u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  dac_switch_inv_28_8.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_28_8.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_28_8.sch
+.subckt dac_switch_inv_28_8 VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XXM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=28u nf=7 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=8u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  dac_switch_inv_56_16.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_56_16.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_56_16.sch
+.subckt dac_switch_inv_56_16 VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XXM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=56u nf=14 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=16u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
 .ends
