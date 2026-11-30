@@ -1,8 +1,5 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_dac_ron.sch
-**.subckt tb_dac_ron B_ideal[4],B_ideal[3],B_ideal[2],B_ideal[1],B_ideal[0]
-*+ T_ideal[6],T_ideal[5],T_ideal[4],T_ideal[3],T_ideal[2],T_ideal[1],T_ideal[0] nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6
-*.ipin B_ideal[4],B_ideal[3],B_ideal[2],B_ideal[1],B_ideal[0]
-*.ipin T_ideal[6],T_ideal[5],T_ideal[4],T_ideal[3],T_ideal[2],T_ideal[1],T_ideal[0]
+**.subckt tb_dac_ron nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6
 *.ipin nb0
 *.ipin nb1
 *.ipin nb2
@@ -15,46 +12,58 @@
 *.ipin nt4
 *.ipin nt5
 *.ipin nt6
-x2 B_parax[0] B_parax[1] B_parax[2] B_parax[3] B_parax[4] T_parax[0] T_parax[1] T_parax[2]
-+ T_parax[3] T_parax[4] T_parax[5] T_parax[6] DAC_PARAX_OUT GND dac_5_3_parax
-* tap: B_parax[4:0] --> B_parax[0]
-* tap: B_parax[4:0] --> B_parax[1]
-* tap: B_parax[4:0] --> B_parax[2]
-* tap: B_parax[4:0] --> B_parax[3]
-* tap: B_parax[4:0] --> B_parax[4]
-* tap: T_parax[6:0] --> T_parax[0]
-* tap: T_parax[6:0] --> T_parax[1]
-* tap: T_parax[6:0] --> T_parax[2]
-* tap: T_parax[6:0] --> T_parax[3]
-* tap: T_parax[6:0] --> T_parax[4]
-* tap: T_parax[6:0] --> T_parax[5]
-* tap: T_parax[6:0] --> T_parax[6]
-x1 DAC_SCH_OUT B_ideal[4] B_ideal[3] B_ideal[2] B_ideal[1] B_ideal[0] T_ideal[6] T_ideal[5]
-+ T_ideal[4] T_ideal[3] T_ideal[2] T_ideal[1] T_ideal[0] GND dac_5_3
-* tap: B_parax[4:0] --> B_parax[0]
-* tap: B_parax[4:0] --> B_parax[1]
-* tap: B_parax[4:0] --> B_parax[2]
-* tap: B_parax[4:0] --> B_parax[3]
-* tap: B_parax[4:0] --> B_parax[4]
-* tap: T_parax[6:0] --> T_parax[0]
-* tap: T_parax[6:0] --> T_parax[1]
-* tap: T_parax[6:0] --> T_parax[2]
-* tap: T_parax[6:0] --> T_parax[3]
-* tap: T_parax[6:0] --> T_parax[4]
-* tap: T_parax[6:0] --> T_parax[5]
-* tap: T_parax[6:0] --> T_parax[6]
-x3 nb0 B_parax[0] vhi GND dff_outstage
-x4 nb1 B_parax[1] vhi GND dff_outstage
-x5 nb2 B_parax[2] vhi GND dff_outstage
-x6 nb3 B_parax[3] vhi GND dff_outstage
-x7 nb4 B_parax[4] vhi GND dff_outstage
-x8 nt0 T_parax[0] vhi GND dff_outstage
-x9 nt1 T_parax[1] vhi GND dff_outstage
-x10 nt2 T_parax[2] vhi GND dff_outstage
-x11 nt3 T_parax[3] vhi GND dff_outstage
-x12 nt4 T_parax[4] vhi GND dff_outstage
-x13 nt5 T_parax[5] vhi GND dff_outstage
-x14 nt6 T_parax[6] vhi GND dff_outstage
+x2 B_5_3[0] B_5_3[1] B_5_3[2] B_5_3[3] B_5_3[4] T_5_3[0] T_5_3[1] T_5_3[2] T_5_3[3] T_5_3[4]
++ T_5_3[5] T_5_3[6] DAC_PARAX_OUT GND dac_5_3_parax
+* tap: B_5_3[4:0] --> B_5_3[0]
+* tap: B_5_3[4:0] --> B_5_3[1]
+* tap: B_5_3[4:0] --> B_5_3[2]
+* tap: B_5_3[4:0] --> B_5_3[3]
+* tap: B_5_3[4:0] --> B_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[0]
+* tap: T_5_3[6:0] --> T_5_3[1]
+* tap: T_5_3[6:0] --> T_5_3[2]
+* tap: T_5_3[6:0] --> T_5_3[3]
+* tap: T_5_3[6:0] --> T_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[5]
+* tap: T_5_3[6:0] --> T_5_3[6]
+x1 DAC_SCH_OUT B_5_3[4] B_5_3[3] B_5_3[2] B_5_3[1] B_5_3[0] T_5_3[6] T_5_3[5] T_5_3[4] T_5_3[3]
++ T_5_3[2] T_5_3[1] T_5_3[0] GND dac_5_3
+* tap: B_5_3[4:0] --> B_5_3[0]
+* tap: B_5_3[4:0] --> B_5_3[1]
+* tap: B_5_3[4:0] --> B_5_3[2]
+* tap: B_5_3[4:0] --> B_5_3[3]
+* tap: B_5_3[4:0] --> B_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[0]
+* tap: T_5_3[6:0] --> T_5_3[1]
+* tap: T_5_3[6:0] --> T_5_3[2]
+* tap: T_5_3[6:0] --> T_5_3[3]
+* tap: T_5_3[6:0] --> T_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[5]
+* tap: T_5_3[6:0] --> T_5_3[6]
+x3 nb0 net5 vhi GND dff_outstage
+x4 nb1 net4 vhi GND dff_outstage
+x5 nb2 net3 vhi GND dff_outstage
+x6 nb3 net2 vhi GND dff_outstage
+x7 nb4 net1 vhi GND dff_outstage
+x8 nt0 net12 vhi GND dff_outstage
+x9 nt1 net11 vhi GND dff_outstage
+x10 nt2 net10 vhi GND dff_outstage
+x11 nt3 net9 vhi GND dff_outstage
+x12 nt4 net8 vhi GND dff_outstage
+x13 nt5 net7 vhi GND dff_outstage
+x14 nt6 net6 vhi GND dff_outstage
+x19 vhi net5 B_5_3[0] GND dac_switch_inv
+x20 vhi net4 B_5_3[1] GND dac_switch_inv
+x21 vhi net3 B_5_3[2] GND dac_switch_inv
+x22 vhi net2 B_5_3[3] GND dac_switch_inv
+x23 vhi net1 B_5_3[4] GND dac_switch_inv
+x24 vhi net12 T_5_3[0] GND dac_switch_inv
+x25 vhi net11 T_5_3[1] GND dac_switch_inv
+x26 vhi net10 T_5_3[2] GND dac_switch_inv
+x27 vhi net9 T_5_3[3] GND dac_switch_inv
+x28 vhi net8 T_5_3[4] GND dac_switch_inv
+x29 vhi net7 T_5_3[5] GND dac_switch_inv
+x30 vhi net6 T_5_3[6] GND dac_switch_inv
 **** begin user architecture code
 
 .option wnflag=1
@@ -65,8 +74,9 @@ x14 nt6 T_parax[6] vhi GND dff_outstage
   dc Vcode 0 255 1
   wrdata dac_dc_parax.txt v(dac_parax_out)
 
+  write tb_dac_dc_parax_switch.raw
   tran 0.1n 5.2u
-  write tb_dac_tran_parax.raw
+  write tb_dac_tran_parax_switch.raw
 .endc
 
 
@@ -85,35 +95,19 @@ x14 nt6 T_parax[6] vhi GND dff_outstage
 Vcode code 0 dc 0 PWL(0 -0.5 5.12u 255.5)
 Vhi   vhi  0 dc 3.3
 
-* parax sources (active low)
-BN0 nb0 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
-BN1 nb1 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
-BN2 nb2 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
-BN3 nb3 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
-BN4 nb4 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
+BN0 nb0 0 V = v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
+BN1 nb1 0 V = v(vhi)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
+BN2 nb2 0 V = v(vhi)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
+BN3 nb3 0 V = v(vhi)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
+BN4 nb4 0 V = v(vhi)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
 
-BTN0 nt0 0 V = v(code) > 31.5  ? 0 : v(vhi)
-BTN1 nt1 0 V = v(code) > 63.5  ? 0 : v(vhi)
-BTN2 nt2 0 V = v(code) > 95.5  ? 0 : v(vhi)
-BTN3 nt3 0 V = v(code) > 127.5 ? 0 : v(vhi)
-BTN4 nt4 0 V = v(code) > 159.5 ? 0 : v(vhi)
-BTN5 nt5 0 V = v(code) > 191.5 ? 0 : v(vhi)
-BTN6 nt6 0 V = v(code) > 223.5 ? 0 : v(vhi)
-
-* ideal sources
-B0 B_ideal[0] 0 V = v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
-B1 B_ideal[1] 0 V = v(vhi)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
-B2 B_ideal[2] 0 V = v(vhi)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
-B3 B_ideal[3] 0 V = v(vhi)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
-B4 B_ideal[4] 0 V = v(vhi)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
-
-BT0 T_ideal[0] 0 V = v(code) > 31.5  ? v(vhi) : 0
-BT1 T_ideal[1] 0 V = v(code) > 63.5  ? v(vhi) : 0
-BT2 T_ideal[2] 0 V = v(code) > 95.5  ? v(vhi) : 0
-BT3 T_ideal[3] 0 V = v(code) > 127.5 ? v(vhi) : 0
-BT4 T_ideal[4] 0 V = v(code) > 159.5 ? v(vhi) : 0
-BT5 T_ideal[5] 0 V = v(code) > 191.5 ? v(vhi) : 0
-BT6 T_ideal[6] 0 V = v(code) > 223.5 ? v(vhi) : 0
+BTN0 nt0 0 V = v(code) > 31.5  ? v(vhi) : 0
+BTN1 nt1 0 V = v(code) > 63.5  ? v(vhi) : 0
+BTN2 nt2 0 V = v(code) > 95.5  ? v(vhi) : 0
+BTN3 nt3 0 V = v(code) > 127.5 ? v(vhi) : 0
+BTN4 nt4 0 V = v(code) > 159.5 ? v(vhi) : 0
+BTN5 nt5 0 V = v(code) > 191.5 ? v(vhi) : 0
+BTN6 nt6 0 V = v(code) > 223.5 ? v(vhi) : 0
 
 **** end user architecture code
 **.ends
@@ -165,6 +159,23 @@ XR7 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 * expanding   symbol:  dff_outstage.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dff_outstage.sym
 .include /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/dff_outstage.spice
+
+* expanding   symbol:  dac_switch_inv.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv.sch
+.subckt dac_switch_inv VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=24u nf=6 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=8u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
 
 * expanding   symbol:  dac_sub_r2r.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sym

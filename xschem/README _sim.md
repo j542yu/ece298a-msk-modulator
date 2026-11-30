@@ -1,7 +1,37 @@
-## Simulating Ron
-Since the DAC is directly driven by the digital logic, we can simulate the Ron of the transistors. From the extracted spice of the .mag file of the hardened digital logic, we can see that the DAC bits are being driven by [`gf180mcu_fd_sc_mcu7t5v0__dffrnq_2`](https://gf180mcu-pdk.readthedocs.io/en/latest/digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/cells/dffrnq/gf180mcu_fd_sc_mcu7t5v0__dffrnq_2.html).
+# Simulating Ron
 
-See embedded link above for the schematic. The SPICE is copied below from gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0.spice
+## Test Bench
+To obtain the value of Ron, an ideal current source is placed at the output of the switch (inverter).
+
+Ron increases as current through the MOSFET increases since it moves from triode towards saturation, where the slope (I/V) decreases thus resistance (V/I) increases.
+
+T0 sets the worst-case PMOS current since there is a scenario where only T0 is high and all other bits are low (decimal 32 == 0b00100000). Thus, Vout = 32/256 * 3.3 = 0.41 V => current = (3.3 - 0.41) / 40k = 72 uA. We subtract Vout from 3.3V since this is a PMOS so VDS = VDD - Vout.
+
+T6 sets the worst-case NMOS current since there is a scenario where only T6 is low and all other bits are high (decimal 223 == 0b11011111). Thus, Vout = 223/256 * 3.3 = 2.87 V => current = 2.87 V / 40k = 72 uA.
+
+Therefore, the value of the current source is swept from 0 uA to 80 uA in 5 uA steps.
+
+The resistance is then Vout / 80 uA.
+
+## Calculating INL and DNL
+
+See comments in `./simulation/dnl_inl.py` for usage. The outputs are:
+
+| Column	| Meaning | 
+|-----|-------------------|
+| LSB mV	| Measured step size. Ideal is 3.3/256 = 12.89 mV |
+| off LSB	| Output at code 0, in LSB. Ideal is 0 |
+| gain %	| Measured LSB vs ideal. Ideal is 0% |
+| abs DNL	| Largest step error, in LSB |
+| @code	| Lower code of that worst step, so 31 means the 31->32 step |
+| abs INL ep	| Largest deviation from the endpoint line |
+| abs INL bf	| Largest deviation from the best-fit line, which is the usual quoted INL |
+| mono	| yes if the output never steps down |
+
+## Directly driving DAC with digital logic
+If the DAC is directly driven by the digital logic, we can simulate the Ron of the transistors. From the extracted spice of the .mag file of the hardened digital logic, we can see that the DAC bits are being driven by [`gf180mcu_fd_sc_mcu7t5v0__dffrnq_2`](https://gf180mcu-pdk.readthedocs.io/en/latest/digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/cells/dffrnq/gf180mcu_fd_sc_mcu7t5v0__dffrnq_2.html).
+
+See embedded link above for the schematic. The SPICE is copied below from `gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0.spice`
 
 ```
 * Copyright 2022 GlobalFoundries PDK Authors
@@ -64,8 +94,65 @@ X_p2 out in vdd vdd pfet_05v0 W=1.215e-06 L=5e-07
 .ends
 ```
 
-### Test Bench
-To obtain the value of Ron, an ideal current source is placed at the output
-
 ### Result
-From `tb_dff_outstage_ron.sch`
+See `./simulation/tb_dff_outstage_ron.sch` (assuming `.` refers to the xschem folder since that's where this md file is placed). Running this writes the results into `./simulation/dac_dff_outstage_ron_sweep.txt`.
+
+The Ron is way too high :( Cannot directly drive DAC with digital logic!
+```
+Gate low (PMOS): 4005.06 ohm
+Gate high (NMOS): 1505.18 ohm
+```
+
+Can also run simulation in `tb_dac_ron.sch` then feed the output to `./simulation/dnl_inl.py` by running `python3 dnl_inl.py dac_dc_parax.txt` in `./simulation/`. This yields:
+
+```
+file                          LSB mV  off LSB  gain %  |DNL| @code |INL|ep |INL|bf mono
+dac_dc_parax.txt              12.878    0.000  -0.097  1.735    31   3.939   2.746 NO
+```
+
+Clearly, the DNL of 1.735 LSB is too large.
+
+## Driving DAC with Analog Switches (CMOS Inverter)
+Due to time constraints (I may or may not be implementing this one week before the TT deadline due to blindly believing Ron would be sufficiently low from Matt Venn's GF R2R DAC README.md only to actually simulate Ron out of curiosity and realize it's too high...), a simple CMOS inverter is used as an analog switch to drive the DAC. The digital logic is therefore modified to output inverted logic.
+
+### Sizing the switches
+`./tb_switch.sch` is the testbench used to sweep a range of widths while keeping length at 0.7 um to determine what transistor sizes yield low enough Ron. As an estimate, since each leg of the DAC is 40 kOhm, the goal is for Ron to be less than 1% * 40k = 400 Ohm.
+
+Length is fixed at 0.7 um because that was the lowest I could make length without Magic complaining that the metal1 gate contacts are too close together.
+
+### Results
+See `./simulation/tb_switch.sch` which outputs the sweep results into `./simulation/dac_switch_inv_ron_sweep.txt`. 
+
+This gives: 
+```
+W  Ron(chord)
+Wp = 16u   chord = 595.181 ohm
+Wp = 24u   chord = 396.01 ohm
+Wp = 32u   chord = 296.72 ohm
+Wp = 48u   chord = 197.624 ohm
+Wp = 56u   chord = 169.346 ohm
+Wp = 64u   chord = 148.148 ohm
+Wn = 4u   chord = 728.685 ohm
+Wn = 8u   chord = 356.028 ohm
+Wn = 16u   chord = 175.941 ohm
+Wn = 20u   chord = 140.557 ohm
+```
+
+Choosing W_pfet = 24 um and W_nfet = 8 um gives ~350-400 Ohm of resistance.
+
+For W_pfet = 24 um and W_nfet = 8 um, running `python3 dnl_inl.py dac_dc_parax_switch.txt` in `./simulation/` gives:
+
+```
+file                          LSB mV  off LSB  gain %  |DNL| @code |INL|ep |INL|bf mono
+dac_dc_parax_switch.txt       12.888    0.000  -0.021  0.397    31   0.367   0.254 yes
+```
+
+DNL of 0.4 LSB is much more acceptable.
+
+If we choose W_pfet = 56 um and W_nfet = 16 um, this gives:
+```
+file                          LSB mV  off LSB  gain %  |DNL| @code |INL|ep |INL|bf mono
+dac_dc_parax_switch.txt       12.890    0.000  -0.009  0.178   191   0.158   0.102 yes
+```
+
+Since this is considerably larger in size and the 24u / 8u version already has < 0.5 DNL, that is chosen to be the switch size.

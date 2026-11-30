@@ -15,8 +15,8 @@ N 90 -280 90 -190 {
 lab=IN}
 C {title.sym} 160 -50 0 0 {name=l1 author="Judy Yu, Gracia Xia"}
 C {symbols/pfet_03v3.sym} 110 -280 0 0 {name=M1
-L=0.28u
-W=24u
+L=0.7u
+W=56u
 nf=6
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
@@ -29,8 +29,8 @@ model=pfet_03v3
 spiceprefix=X
 }
 C {symbols/nfet_03v3.sym} 110 -190 0 0 {name=M2
-L=0.28u
-W=8u
+L=0.7u
+W=16u
 nf=2
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"

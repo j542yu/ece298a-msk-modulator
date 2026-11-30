@@ -5,13 +5,6 @@ K {}
 V {}
 S {}
 E {}
-T {Choose W_pfet = 48u and W_nfet = 16u for largest switch
-
-This gives 92 Ohm for PFET and 98 Ohm for NFET
-
-That way, since there are 5 binary bits, the smallest 
-switch would be 48/2^4 / 16/2^4 = 3u / 1u and so can 
-use 2um fingers for each switch for better matching} 300 -500 0 0 0.3 0.3 {}
 N 90 -240 90 -220 {
 lab=G}
 N 180 -240 180 -220 {
@@ -44,37 +37,33 @@ C {isource.sym} 270 -190 2 0 {name=Iload value=0}
 C {gnd.sym} 270 -160 0 0 {name=l5 lab=GND}
 C {lab_pin.sym} 270 -240 0 0 {name=p6 sig_type=std_logic lab=Q}
 C {dac_switch_inv.sym} 180 -450 0 0 {name=x1}
-C {code.sym} 740 -760 0 0 {name=sweep only_toplevel=false value=".param W_pfet=4u W_nfet=2u
+C {code.sym} 330 -450 0 0 {name=SWEEP only_toplevel=false value=".param W_pfet=4u W_nfet=2u
 
 
 .control
-  echo \\"W  chord_ohm  incremental_ohm\\" > dac_switch_inv_ron_sweep.txt
+  echo \\"W  Ron(chord)\\" > dac_switch_inv_ron_sweep.txt
 
   * ---- PMOS: gate low -> Q high, DAC pulls current out of Q ----
-  echo \\"--- PMOS (Q high), chord Ron at 70 uA ---\\"
-  foreach wp 1u 2u 4u 8u 16u 24u 32u 36u 40u 44u 48u 52u
+  echo \\"--- PMOS (Q high), chord Ron at 80 uA ---\\"
+  foreach wp 16u 24u 32u 48u 56u 64u
     alterparam W_pfet = $wp
     reset
     alter Vg dc = 0
-    dc Iload 0 -100u -5u
-    let rch  = abs(v(q)[14] - v(q)[0]) / 70u
-    let rinc = abs(deriv(v(q)))
-    let ri14 = rinc[14]
-    echo \\"Wp = $wp   chord = $&rch ohm   incremental = $&ri14 ohm\\" >> dac_switch_inv_ron_sweep.txt
+    dc Iload 0 -80u -5u
+    let rch  = abs(v(q)[15] - v(q)[0]) / 80u
+    echo \\"Wp = $wp   chord = $&rch ohm\\" >> dac_switch_inv_ron_sweep.txt
     destroy all
   end
 
   * ---- NMOS: gate high -> Q low, DAC pushes current into Q ----
-  echo \\"--- NMOS (Q low), chord Ron at 70 uA ---\\"
-  foreach wn 0.5u 1u 2u 4u 8u 16u 20u
+  echo \\"--- NMOS (Q low), chord Ron at 80 uA ---\\"
+  foreach wn 4u 8u 16u 20u
     alterparam W_nfet = $wn
     reset
     alter Vg dc = 3.3
-    dc Iload 0 100u 5u
-    let rch  = abs(v(q)[14] - v(q)[0]) / 70u
-    let rinc = abs(deriv(v(q)))
-    let ri14 = rinc[14]
-    echo \\"Wn = $wn   chord = $&rch ohm   incremental = $&ri14 ohm\\" >> dac_switch_inv_ron_sweep.txt
+    dc Iload 0 80u 5u
+    let rch  = abs(v(q)[15] - v(q)[0]) / 80u
+    echo \\"Wn = $wn   chord = $&rch ohm\\" >> dac_switch_inv_ron_sweep.txt
     destroy all
   end
 .endc"}

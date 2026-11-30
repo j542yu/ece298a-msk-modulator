@@ -142,10 +142,10 @@ BT6 T_ideal[6] 0 V = v(code) > 223.5 ? v(vhi) : 0
 *.iopin VSS
 *.ipin IN
 *.opin NOT_IN
-XM1 NOT_IN IN VDD VDD pfet_03v3 L=0.28u W=24u nf=6 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=56u nf=6 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM2 NOT_IN IN VSS VSS nfet_03v3 L=0.28u W=8u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=16u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
 .ends

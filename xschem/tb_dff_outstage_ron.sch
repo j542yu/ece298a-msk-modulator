@@ -29,24 +29,6 @@ value="
 .lib $::180MCU_MODELS/sm141064.ngspice mimcap_typical
 * .lib $::180MCU_MODELS/sm141064.ngspice res_statistical
 "}
-C {code_shown.sym} 350 -450 0 0 {name=s1 only_toplevel=false value=".control
-  * gate low (by default) -> Q high (PMOS on)
-  * DAC pulls current out of Q
-  dc Iload 0 -100u -5u
-  let ron_hi = deriv(v(Q))
-  print ron_hi[0] ron_hi[14]
-  let rch_hi = (3.3 - v(Q)[14]) / 70u
-  print rch_hi
-
-  * gate high -> Q low (NMOS on)
-  * DAC pushes current into Q
-  alter Vg dc = 3.3
-  dc Iload 0 100u 5u
-  let ron_lo = deriv(v(Q))
-  print ron_lo[0] ron_lo[14]
-  let rch_lo = v(Q)[14] / 70u
-  print rch_lo
-.endc"}
 C {vsource.sym} 80 -170 0 0 {name=Vg value=0 savecurrent=false}
 C {gnd.sym} 80 -140 0 0 {name=l4 lab=GND}
 C {lab_pin.sym} 80 -220 0 0 {name=p3 sig_type=std_logic lab=G}
@@ -55,3 +37,23 @@ C {lab_pin.sym} 190 -390 0 1 {name=p5 sig_type=std_logic lab=VDD}
 C {isource.sym} 260 -170 2 0 {name=Iload value=0}
 C {gnd.sym} 260 -140 0 0 {name=l5 lab=GND}
 C {lab_pin.sym} 260 -220 0 0 {name=p6 sig_type=std_logic lab=Q}
+C {code.sym} 330 -450 0 0 {name=SWEEP only_toplevel=false value=".param W_pfet=4u W_nfet=2u
+
+
+.control
+  echo \\"dff_outstage Ron\\" > dac_dff_outstage_ron_sweep.txt
+
+  * ---- PMOS: gate low -> Q high, DAC pulls current out of Q ----
+
+  alter Vg dc = 0
+  dc Iload 0 -80u -5u
+  let rch  = abs(v(q)[15] - v(q)[0]) / 80u
+  echo \\"Gate low (PMOS): $&rch ohm\\" >> dac_dff_outstage_ron_sweep.txt
+  
+  * ---- NMOS: gate high -> Q low, DAC pushes current into Q ----
+  echo \\"--- NMOS (Q low), chord Ron at 80 uA ---\\"
+  alter Vg dc = 3.3
+  dc Iload 0 80u 5u
+  let rch  = abs(v(q)[15] - v(q)[0]) / 80u
+  echo \\"Gate high (NMOS): $&rch ohm\\" >> dac_dff_outstage_ron_sweep.txt
+.endc"}
