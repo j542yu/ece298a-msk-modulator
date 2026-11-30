@@ -1,0 +1,179 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796007781
+<< metal1 >>
+rect 90 -150 150 -140
+rect -10 -930 180 -150
+rect 240 -1080 310 -76
+rect 480 -1080 550 -66
+rect 730 -1080 800 -96
+rect 970 -1080 1040 -66
+rect 1210 -970 1280 -60
+rect 1460 -970 1530 -170
+rect 1700 -970 1770 -60
+rect 1190 -1080 1310 -970
+rect 1430 -1080 1550 -970
+rect 1680 -1080 1800 -970
+rect 1950 -974 2010 -60
+rect 2190 -970 2260 -60
+rect 2440 -970 2500 -60
+rect 1950 -1010 2040 -974
+rect 1920 -1080 2040 -1010
+rect 2170 -1080 2290 -970
+rect 2410 -990 2530 -970
+rect 2410 -1000 2420 -990
+rect 2440 -1000 2530 -990
+rect 2410 -1080 2530 -1000
+rect 2680 -1080 2750 -76
+rect 2920 -1080 2990 -76
+rect 3170 -1080 3240 -86
+rect 3410 -1080 3480 -76
+rect 3545 -927 3730 -150
+rect 210 -1104 3520 -1080
+rect 210 -1160 1220 -1104
+rect 1276 -1160 1420 -1104
+rect 1476 -1160 1620 -1104
+rect 1676 -1160 1820 -1104
+rect 1876 -1160 2020 -1104
+rect 2076 -1160 2220 -1104
+rect 2276 -1160 2420 -1104
+rect 2476 -1160 3520 -1104
+rect 210 -1180 3520 -1160
+rect 1450 -1310 1540 -1180
+rect 1680 -1310 1800 -1180
+rect 1920 -1310 2040 -1180
+rect 2180 -1310 2270 -1180
+rect 1210 -2160 1400 -1380
+rect 1460 -2240 1520 -1310
+rect 1710 -2240 1770 -1310
+rect 1950 -2240 2010 -1310
+rect 2200 -2250 2260 -1310
+rect 2320 -2160 2510 -1380
+<< via1 >>
+rect 1220 -1160 1276 -1104
+rect 1420 -1160 1476 -1104
+rect 1620 -1160 1676 -1104
+rect 1820 -1160 1876 -1104
+rect 2020 -1160 2076 -1104
+rect 2220 -1160 2276 -1104
+rect 2420 -1160 2476 -1104
+<< metal2 >>
+rect 366 -40 3850 20
+rect 210 -1104 3520 -1080
+rect 210 -1160 1220 -1104
+rect 1276 -1160 1420 -1104
+rect 1476 -1160 1620 -1104
+rect 1676 -1160 1820 -1104
+rect 1876 -1160 2020 -1104
+rect 2076 -1160 2220 -1104
+rect 2276 -1160 2420 -1104
+rect 2476 -1160 3520 -1104
+rect 210 -1180 3520 -1160
+rect 3780 -1240 3850 -40
+rect 2078 -1310 3850 -1240
+rect 2078 -1405 2140 -1310
+rect 1580 -2330 2140 -2270
+<< metal3 >>
+rect 90 60 3610 160
+rect 1330 -2460 2380 -2390
+use drain_conn  drain_conn_0
+timestamp 1796005411
+transform 1 0 -1464 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_1
+timestamp 1796005411
+transform 1 0 -975 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_2
+timestamp 1796005411
+transform 1 0 -492 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_3
+timestamp 1796005411
+transform 1 0 -2 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_4
+timestamp 1796005411
+transform 1 0 488 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_5
+timestamp 1796005411
+transform 1 0 976 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_6
+timestamp 1796005411
+transform 1 0 1466 0 1 0
+box 1822 -930 1898 20
+use drain_conn  drain_conn_7
+timestamp 1796005411
+transform -1 0 3968 0 -1 -2310
+box 1822 -930 1898 20
+use drain_conn  drain_conn_8
+timestamp 1796005411
+transform -1 0 3478 0 -1 -2310
+box 1822 -930 1898 20
+use nfet_03v3_8BL9PP  nfet_03v3_8BL9PP_0
+timestamp 1796005755
+transform 1 0 1859 0 1 -1769
+box -686 -610 686 610
+use pfet_03v3_GG55YP  pfet_03v3_GG55YP_0
+timestamp 1796004811
+transform 1 0 1860 0 1 -540
+box -1906 -610 1906 610
+use source_conn  source_conn_0
+timestamp 1796005171
+transform 1 0 -1 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_1
+timestamp 1796005171
+transform 1 0 -490 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_2
+timestamp 1796005171
+transform 1 0 -978 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_3
+timestamp 1796005171
+transform 1 0 482 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_4
+timestamp 1796005171
+transform 1 0 972 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_5
+timestamp 1796005171
+transform 1 0 1462 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_6
+timestamp 1796005171
+transform 1 0 1962 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_7
+timestamp 1796005171
+transform 1 0 -1488 0 1 0
+box 1578 -940 1654 160
+use source_conn  source_conn_8
+timestamp 1796005171
+transform -1 0 3964 0 -1 -2300
+box 1578 -940 1654 160
+use source_conn  source_conn_9
+timestamp 1796005171
+transform -1 0 3474 0 -1 -2300
+box 1578 -940 1654 160
+use source_conn  source_conn_10
+timestamp 1796005171
+transform -1 0 2984 0 -1 -2300
+box 1578 -940 1654 160
+<< labels >>
+flabel metal2 210 -1180 1220 -1080 0 FreeSans 1600 0 0 0 IN
+port 3 nsew signal input
+flabel metal2 2078 -1310 3850 -1240 0 FreeSans 1600 0 0 0 NOT_IN
+port 5 nsew signal input
+flabel metal1 -10 -930 180 -150 0 FreeSans 1600 0 0 0 VDD
+port 7 nsew
+flabel metal1 1210 -2130 1400 -1380 0 FreeSans 1600 0 0 0 VSS
+port 14 nsew
+flabel metal1 1210 -2130 1400 -1380 0 FreeSans 1600 0 0 0 VSS
+port 15 nsew
+<< end >>

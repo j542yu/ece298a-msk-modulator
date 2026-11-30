@@ -1,6 +1,5 @@
 # Load the cell
 set project [file rootname [lindex $argv end]]
-
 load $project
 
 # Preserve all labels attached to extracted nets

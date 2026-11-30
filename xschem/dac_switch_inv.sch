@@ -14,7 +14,7 @@ lab=VDD}
 N 90 -280 90 -190 {
 lab=IN}
 C {title.sym} 160 -50 0 0 {name=l1 author="Judy Yu, Gracia Xia"}
-C {symbols/pfet_03v3.sym} 110 -280 0 0 {name=M1
+C {symbols/pfet_03v3.sym} 110 -280 0 0 {name=XM1
 L=0.7u
 W=56u
 nf=6
@@ -28,7 +28,7 @@ sa=0 sb=0 sd=0
 model=pfet_03v3
 spiceprefix=X
 }
-C {symbols/nfet_03v3.sym} 110 -190 0 0 {name=M2
+C {symbols/nfet_03v3.sym} 110 -190 0 0 {name=XM2
 L=0.7u
 W=16u
 nf=2

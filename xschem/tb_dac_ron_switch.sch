@@ -6,15 +6,15 @@ V {}
 S {}
 E {}
 B 2 1620 -710 2420 -310 {flags=graph
-y1=1.67991
-y2=4.1322
+y1=1.8535
+y2=2.87726
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=2.24462e-06
-x2=7.73741e-06
+x1=2.6856e-06
+x2=4.88074e-06
 divx=5
 subdivx=1
 xlabmag=1.0
