@@ -27,6 +27,10 @@ unitx=1
 logx=0
 logy=0
 hilight_wave=0}
+N 120 -850 120 -830 {
+lab=Vhi}
+N 230 -850 230 -830 {
+lab=code}
 C {title.sym} 160 -50 0 0 {name=l1 author="Judy Yu, Gracia Xia"}
 C {code_shown.sym} 80 -460 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
@@ -55,26 +59,22 @@ C {launcher.sym} 1440 -190 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_dac_5_3_switch_parax.raw tran"
 }
-C {dac_5_3_switch_parax.sym} 290 -900 0 0 {name=x1}
-C {ipin.sym} 360 -760 3 0 {name=p1 lab=Vhi}
-C {gnd.sym} 320 -760 0 1 {name=l2 lab=GND}
-C {ipin.sym} 140 -1010 0 0 {name=p50 sig_type=std_logic lab=nb0}
-C {ipin.sym} 140 -990 0 0 {name=p51 sig_type=std_logic lab=nb1}
-C {ipin.sym} 140 -970 0 0 {name=p52 sig_type=std_logic lab=nb2}
-C {ipin.sym} 140 -950 0 0 {name=p53 sig_type=std_logic lab=nb3}
-C {ipin.sym} 140 -930 0 0 {name=p54 sig_type=std_logic lab=nb4}
-C {ipin.sym} 140 -910 0 0 {name=p66 sig_type=std_logic lab=nt0}
-C {ipin.sym} 140 -890 0 0 {name=p73 sig_type=std_logic lab=nt1}
-C {ipin.sym} 140 -870 0 0 {name=p77 sig_type=std_logic lab=nt2}
-C {ipin.sym} 140 -850 0 0 {name=p78 sig_type=std_logic lab=nt3}
-C {ipin.sym} 140 -830 0 0 {name=p79 sig_type=std_logic lab=nt4}
-C {ipin.sym} 140 -810 0 0 {name=p80 sig_type=std_logic lab=nt5}
-C {ipin.sym} 140 -790 0 0 {name=p81 sig_type=std_logic lab=nt6}
-C {lab_pin.sym} 440 -1010 0 1 {name=p2 sig_type=std_logic lab=DAC_PARAX_OUT}
+C {dac_5_3_switch_parax.sym} 290 -1010 0 0 {name=x1}
+C {gnd.sym} 320 -870 0 1 {name=l2 lab=GND}
+C {ipin.sym} 140 -1120 0 0 {name=p50 sig_type=std_logic lab=nb0}
+C {ipin.sym} 140 -1100 0 0 {name=p51 sig_type=std_logic lab=nb1}
+C {ipin.sym} 140 -1080 0 0 {name=p52 sig_type=std_logic lab=nb2}
+C {ipin.sym} 140 -1060 0 0 {name=p53 sig_type=std_logic lab=nb3}
+C {ipin.sym} 140 -1040 0 0 {name=p54 sig_type=std_logic lab=nb4}
+C {ipin.sym} 140 -1020 0 0 {name=p66 sig_type=std_logic lab=nt0}
+C {ipin.sym} 140 -1000 0 0 {name=p73 sig_type=std_logic lab=nt1}
+C {ipin.sym} 140 -980 0 0 {name=p77 sig_type=std_logic lab=nt2}
+C {ipin.sym} 140 -960 0 0 {name=p78 sig_type=std_logic lab=nt3}
+C {ipin.sym} 140 -940 0 0 {name=p79 sig_type=std_logic lab=nt4}
+C {ipin.sym} 140 -920 0 0 {name=p80 sig_type=std_logic lab=nt5}
+C {ipin.sym} 140 -900 0 0 {name=p81 sig_type=std_logic lab=nt6}
+C {lab_pin.sym} 440 -1120 0 1 {name=p2 sig_type=std_logic lab=DAC_PARAX_OUT}
 C {code.sym} 650 -660 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----
-
-Vcode code 0 dc 0 PWL(0 -0.5 5.12u 255.5)
-Vhi   vhi  0 dc 3.3
 
 * parax sources (active low)
 BN0 nb0 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
@@ -115,3 +115,10 @@ C {lab_pin.sym} 870 -810 0 1 {name=x17 lab="DAC_IDEAL_OUT"
 spice_ignore=false}
 C {gnd.sym} 760 -760 0 0 {name=x18
 spice_ignore=false}
+C {lab_pin.sym} 360 -870 3 0 {name=p1 lab=Vhi}
+C {vsource.sym} 120 -800 0 0 {name=Vhi value=3.3 savecurrent=false}
+C {gnd.sym} 120 -770 0 1 {name=l4 lab=GND}
+C {lab_pin.sym} 120 -850 0 0 {name=p3 lab=Vhi}
+C {vsource.sym} 230 -800 0 0 {name=Vcode value="dc 0 PWL(0 -0.5 5.12u 255.5)" savecurrent=false}
+C {gnd.sym} 230 -770 0 1 {name=l5 lab=GND}
+C {lab_pin.sym} 230 -850 0 0 {name=p4 lab=code}

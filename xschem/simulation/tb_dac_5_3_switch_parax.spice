@@ -1,7 +1,6 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_dac_5_3_switch_parax.sch
-**.subckt tb_dac_5_3_switch_parax Vhi nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6
+**.subckt tb_dac_5_3_switch_parax nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6
 *+ B_ideal[4],B_ideal[3],B_ideal[2],B_ideal[1],B_ideal[0] T_ideal[6],T_ideal[5],T_ideal[4],T_ideal[3],T_ideal[2],T_ideal[1],T_ideal[0]
-*.ipin Vhi
 *.ipin nb0
 *.ipin nb1
 *.ipin nb2
@@ -19,6 +18,8 @@
 x1 nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 Vhi DAC_PARAX_OUT GND dac_5_3_switch_parax
 x2 DAC_IDEAL_OUT B_ideal[4] B_ideal[3] B_ideal[2] B_ideal[1] B_ideal[0] T_ideal[6] T_ideal[5]
 + T_ideal[4] T_ideal[3] T_ideal[2] T_ideal[1] T_ideal[0] GND dac_5_3
+Vhi Vhi GND 3.3
+Vcode code GND dc 0 PWL(0 -0.5 5.12u 255.5)
 **** begin user architecture code
 
 .option wnflag=1
@@ -45,9 +46,6 @@ x2 DAC_IDEAL_OUT B_ideal[4] B_ideal[3] B_ideal[2] B_ideal[1] B_ideal[0] T_ideal[
 
 
 * ---- DC linearity stimulus: code -> bits ----
-
-Vcode code 0 dc 0 PWL(0 -0.5 5.12u 255.5)
-Vhi   vhi  0 dc 3.3
 
 * parax sources (active low)
 BN0 nb0 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))

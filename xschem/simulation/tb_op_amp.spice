@@ -1,28 +1,13 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_op_amp.sch
 **.subckt tb_op_amp
-x1 VOUT VIN VOUT VDD GND IBIAS op_amp
-V3 VDD GND 3.3
-I0 VDD IBIAS {Ibias}
-V1 VIN GND 0.5 DC 0 AC 1
-C1 VOUT 0 5p m=1
+x1 a VIN b VDD GND op_amp
+VDD VDD GND 3.3
+VIN VIN GND 1.65
+C1 a 0 5p m=1
+R1 VOUT a 500 m=1
+Vp b a dc 0 ac 1
+Ip GND b dc 0 ac 0
 **** begin user architecture code
-
-.param Ibias = 130u
-.param w_cap = 1u
-.param w_diff = 10u
-
-.control
-op
-
-ac dec 20 1e3 1e12
-
-let T = v(VOUT)/v(VIN)
-
-plot db(T)
-plot ph(T)*180/pi
-.endc
-
-
 
 .include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
@@ -32,44 +17,70 @@ plot ph(T)*180/pi
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
 
+
+.option wnflag=1
+
+.control
+save all
+ac dec 50 1k 2G
+let tv = -v(a)/v(b)
+
+alter @Vp[acmag] = 0
+alter @Ip[acmag] = 1
+ac dec 50 1k 2G
+let ti = i(Vp)/(1 - i(Vp))
+
+let T   = (ac1.tv*ti - 1)/(ac1.tv + ti + 2)
+let Tdb = db(T)
+let Tph = 180/pi*cph(T)
+meas ac fu  when Tdb=0
+meas ac phu find Tph at=fu
+meas ac T5M find Tdb at=5e6
+print 180+phu
+plot Tdb Tph
+plot db(ac1.tv) Tdb
+.endc
+
+
 **** end user architecture code
 **.ends
 
-* expanding   symbol:  op_amp.sym # of pins=6
+* expanding   symbol:  op_amp.sym # of pins=5
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sym
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sch
-.subckt op_amp OUT VPLUS VMINUS VDD VSS IBIAS
+.subckt op_amp OUT VPLUS VMINUS VDD VSS
 *.iopin VDD
 *.iopin VSS
 *.ipin VPLUS
 *.ipin VMINUS
 *.opin OUT
-*.iopin IBIAS
-XM1 net2 VMINUS net1 VSS nfet_03v3 L=0.5u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM1 n2 VMINUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM2 net3 VPLUS net1 VSS nfet_03v3 L=0.5u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM2 n1 VPLUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM3 net2 net2 VDD VDD pfet_03v3 L=0.5u W=8.5u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM3 n2 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM4 net3 net2 VDD VDD pfet_03v3 L=0.5u W=8.5u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM4 n1 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM6 net1 IBIAS VSS VSS nfet_03v3 L=0.5u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM5 tail vb VDD VDD pfet_03v3 L=0.7u W=288u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM7 OUT net3 VDD VDD pfet_03v3 L=0.5u W=10u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM8 IBIAS IBIAS VSS VSS nfet_03v3 L=0.5u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XC1 OUT net1 cap_mim_2f0fF c_width=27.4e-6 c_length=27.4e-6 m=1
+XXM7 OUT vb VDD VDD pfet_03v3 L=0.7u W=1440u nf=80 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XM5 OUT IBIAS VSS net4 nfet_03v3 L=0.5u W=7.5u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
+XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XC1 OUT net3 cap_mim_1f0fF c_width={w_cap} c_length=1e-6 m=1
+XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
+XR1 net1 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
 .ends
 
 .GLOBAL GND
