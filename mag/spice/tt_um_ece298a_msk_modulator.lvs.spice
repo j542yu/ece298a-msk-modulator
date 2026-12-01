@@ -223,6 +223,13 @@ Xdac_switch_inv_56_16_6 dac_5_3_0/T[0] nt0 VDD_SW VGND dac_switch_inv_56_16
 Xdac_switch_inv_56_16_7 dac_5_3_0/B[4] nb4 VDD_SW VGND dac_switch_inv_56_16
 .ends
 
+.subckt gf180mcu_fd_sc_mcu7t5v0__fillcap_4 VDD VNW VPW VSS
+X0 a_124_375# a_36_472# VSS VPW nfet_06v0 ad=0.3608p pd=2.52u as=0.3608p ps=2.52u w=0.82u l=1u
+**devattr s=14432,504 d=14432,504
+X1 VDD a_124_375# a_36_472# VNW pfet_06v0 ad=0.5368p pd=3.32u as=0.5368p ps=3.32u w=1.22u l=1u
+**devattr s=21472,664 d=21472,664
+.ends
+
 .subckt gf180mcu_fd_sc_mcu7t5v0__fillcap_8 VDD VNW VPW VSS
 X0 VDD a_572_375# a_484_472# VNW pfet_06v0 ad=0.5368p pd=3.32u as=0.5368p ps=3.32u w=1.22u l=1u
 **devattr s=21472,664 d=21472,664
@@ -269,21 +276,6 @@ X15 ZN A2 VSS VPW nfet_05v0 ad=0.1469p pd=1.085u as=0.17232p ps=1.31625u w=0.565
 **devattr s=5876,217 d=5876,217
 .ends
 
-.subckt gf180mcu_fd_sc_mcu7t5v0__buf_2 I Z VDD VNW VPW VSS
-X0 Z a_36_68# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.50833p ps=2.46u w=1.22u l=0.5u
-**devattr s=19764,406 d=15128,368
-X1 VSS I a_36_68# VPW nfet_05v0 ad=0.31433p pd=1.86u as=0.3608p ps=2.52u w=0.82u l=0.6u
-**devattr s=14432,504 d=11644,306
-X2 Z a_36_68# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.31433p ps=1.86u w=0.82u l=0.6u
-**devattr s=11644,306 d=8528,268
-X3 VDD I a_36_68# VNW pfet_05v0 ad=0.50833p pd=2.46u as=0.5368p ps=3.32u w=1.22u l=0.5u
-**devattr s=21472,664 d=19764,406
-X4 VSS a_36_68# Z VPW nfet_05v0 ad=0.31433p pd=1.86u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=14432,504
-X5 VDD a_36_68# Z VNW pfet_05v0 ad=0.50833p pd=2.46u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=21472,664
-.ends
-
 .subckt gf180mcu_fd_sc_mcu7t5v0__nand3_1 A1 A2 A3 ZN VDD VNW VPW VSS
 X0 ZN A1 a_455_68# VPW nfet_05v0 ad=0.3608p pd=2.52u as=0.1722p ps=1.24u w=0.82u l=0.6u
 **devattr s=6888,248 d=14432,504
@@ -318,13 +310,6 @@ X7 VSS A2 a_665_69# VPW nfet_05v0 ad=0.3586p pd=2.51u as=0.1304p ps=1.135u w=0.8
 **devattr s=5216,227 d=14344,502
 .ends
 
-.subckt gf180mcu_fd_sc_mcu7t5v0__fillcap_4 VDD VNW VPW VSS
-X0 a_124_375# a_36_472# VSS VPW nfet_06v0 ad=0.3608p pd=2.52u as=0.3608p ps=2.52u w=0.82u l=1u
-**devattr s=14432,504 d=14432,504
-X1 VDD a_124_375# a_36_472# VNW pfet_06v0 ad=0.5368p pd=3.32u as=0.5368p ps=3.32u w=1.22u l=1u
-**devattr s=21472,664 d=21472,664
-.ends
-
 .subckt gf180mcu_fd_sc_mcu7t5v0__nor2_1 A1 A2 ZN VDD VNW VPW VSS
 X0 ZN A1 a_224_472# VNW pfet_05v0 ad=0.5368p pd=3.32u as=0.4087p ps=1.89u w=1.22u l=0.5u
 **devattr s=16348,378 d=21472,664
@@ -345,21 +330,6 @@ X2 VDD A1 ZN VNW pfet_05v0 ad=0.4972p pd=3.14u as=0.2938p ps=1.65u w=1.13u l=0.5
 **devattr s=11752,330 d=19888,628
 X3 a_245_68# A2 VSS VPW nfet_05v0 ad=0.1312p pd=1.14u as=0.3608p ps=2.52u w=0.82u l=0.6u
 **devattr s=14432,504 d=5248,228
-.ends
-
-.subckt gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 I Z VDD VNW VPW VSS
-X0 VDD I a_36_160# VNW pfet_05v0 ad=0.42828p pd=2.16971u as=0.4488p ps=2.92u w=1.02u l=0.5u
-**devattr s=17952,584 d=18320,404
-X1 VSS I a_36_160# VPW nfet_05v0 ad=0.13951p pd=1.14226u as=0.1584p ps=1.6u w=0.36u l=0.6u
-**devattr s=6336,320 d=6040,237
-X2 VDD a_36_160# Z VNW pfet_05v0 ad=0.51226p pd=2.59514u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=21472,664
-X3 Z a_36_160# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.51226p ps=2.59514u w=1.22u l=0.5u
-**devattr s=18320,404 d=15128,368
-X4 VSS a_36_160# Z VPW nfet_05v0 ad=0.18795p pd=1.53887u as=0.1261p ps=1.005u w=0.485u l=0.6u
-**devattr s=5044,201 d=8536,370
-X5 Z a_36_160# VSS VPW nfet_05v0 ad=0.1261p pd=1.005u as=0.18795p ps=1.53887u w=0.485u l=0.6u
-**devattr s=6040,237 d=5044,201
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__dlyb_1 I Z VDD VNW VPW VSS
@@ -778,6 +748,21 @@ X3 VSS I a_36_160# VPW nfet_05v0 ad=0.14302p pd=0.95186u as=0.1584p ps=1.6u w=0.
 **devattr s=6336,320 d=9376,312
 .ends
 
+.subckt gf180mcu_fd_sc_mcu7t5v0__clkbuf_2 I Z VDD VNW VPW VSS
+X0 VDD I a_36_160# VNW pfet_05v0 ad=0.42828p pd=2.16971u as=0.4488p ps=2.92u w=1.02u l=0.5u
+**devattr s=17952,584 d=18320,404
+X1 VSS I a_36_160# VPW nfet_05v0 ad=0.13951p pd=1.14226u as=0.1584p ps=1.6u w=0.36u l=0.6u
+**devattr s=6336,320 d=6040,237
+X2 VDD a_36_160# Z VNW pfet_05v0 ad=0.51226p pd=2.59514u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=21472,664
+X3 Z a_36_160# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.51226p ps=2.59514u w=1.22u l=0.5u
+**devattr s=18320,404 d=15128,368
+X4 VSS a_36_160# Z VPW nfet_05v0 ad=0.18795p pd=1.53887u as=0.1261p ps=1.005u w=0.485u l=0.6u
+**devattr s=5044,201 d=8536,370
+X5 Z a_36_160# VSS VPW nfet_05v0 ad=0.1261p pd=1.005u as=0.18795p ps=1.53887u w=0.485u l=0.6u
+**devattr s=6040,237 d=5044,201
+.ends
+
 .subckt gf180mcu_fd_sc_mcu7t5v0__aoi21_1 A1 A2 B ZN VDD VNW VPW VSS
 X0 a_244_68# A2 VSS VPW nfet_05v0 ad=0.1312p pd=1.14u as=0.3608p ps=2.72511u w=0.82u l=0.6u
 **devattr s=14432,504 d=5248,228
@@ -812,6 +797,65 @@ X7 ZN A2 VSS VPW nfet_05v0 ad=0.1469p pd=1.085u as=0.19775p ps=1.5475u w=0.565u 
 **devattr s=9944,402 d=5876,217
 .ends
 
+.subckt gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 D RN CLK Q VDD VNW VPW VSS
+X0 VSS CLK a_36_151# VPW nfet_05v0 ad=0.16266p pd=1.30073u as=0.1782p ps=1.69u w=0.405u l=0.6u
+**devattr s=7128,338 d=4212,185
+X1 VSS RN a_1456_156# VPW nfet_05v0 ad=0.14459p pd=1.1562u as=43.2f ps=0.6u w=0.36u l=0.6u
+**devattr s=1728,120 d=8064,296
+X2 Q a_2665_112# VDD VNW pfet_05v0 ad=0.5346p pd=3.31u as=0.5096p ps=3.04812u w=1.215u l=0.5u
+**devattr s=21384,662 d=21384,662
+X3 a_796_472# D VSS VPW nfet_05v0 ad=93.59999f pd=0.88u as=0.14459p ps=1.1562u w=0.36u l=0.6u
+**devattr s=6336,320 d=3744,176
+X4 VSS a_2665_112# a_2560_156# VPW nfet_05v0 ad=0.14459p pd=1.1562u as=94.5f ps=0.885u w=0.36u l=0.6u
+**devattr s=3780,177 d=4896,208
+X5 a_2665_112# a_2248_156# a_3041_156# VPW nfet_05v0 ad=0.176p pd=1.68u as=0.14105p ps=1.15789u w=0.4u l=0.6u
+**devattr s=5360,220 d=7040,336
+X6 a_1000_472# a_448_472# a_796_472# VNW pfet_05v0 ad=0.2028p pd=1.3u as=0.2028p ps=1.3u w=0.78u l=0.5u
+**devattr s=8112,260 d=8112,260
+X7 a_2248_156# a_36_151# a_1308_423# VNW pfet_05v0 ad=0.25376p pd=1.51u as=0.2424p ps=1.465u w=0.505u l=0.5u
+**devattr s=9696,293 d=10150,302
+X8 a_2248_156# a_448_472# a_1308_423# VPW nfet_05v0 ad=0.2007p pd=1.475u as=0.2007p ps=1.475u w=0.36u l=0.6u
+**devattr s=8028,295 d=8028,295
+X9 VDD CLK a_36_151# VNW pfet_05v0 ad=0.3628p pd=2.17006u as=0.3806p ps=2.61u w=0.865u l=0.5u
+**devattr s=15224,522 d=8996,277
+X10 a_1456_156# a_1308_423# a_1288_156# VPW nfet_05v0 ad=43.2f pd=0.6u as=43.2f ps=0.6u w=0.36u l=0.6u
+**devattr s=1728,120 d=1728,120
+X11 a_1308_423# a_1000_472# VSS VPW nfet_05v0 ad=0.2007p pd=1.475u as=0.14459p ps=1.1562u w=0.36u l=0.6u
+**devattr s=8064,296 d=8028,295
+X12 Q a_2665_112# VSS VPW nfet_05v0 ad=0.3586p pd=2.51u as=0.32733p ps=2.61752u w=0.815u l=0.6u
+**devattr s=14344,502 d=14344,502
+X13 a_448_472# a_36_151# VDD VNW pfet_05v0 ad=0.3806p pd=2.61u as=0.3628p ps=2.17006u w=0.865u l=0.5u
+**devattr s=8996,277 d=15224,522
+X14 a_1204_472# a_36_151# a_1000_472# VNW pfet_05v0 ad=0.2496p pd=1.68u as=0.2028p ps=1.3u w=0.78u l=0.5u
+**devattr s=8112,260 d=8112,260
+X15 a_1204_472# RN VDD VNW pfet_05v0 ad=0.2496p pd=1.68u as=0.32715p ps=1.95682u w=0.78u l=0.5u
+**devattr s=18000,404 d=13728,488
+X16 a_2665_112# RN VDD VNW pfet_05v0 ad=0.26p pd=1.52u as=0.41942p ps=2.50874u w=1u l=0.5u
+**devattr s=11786,348 d=10400,304
+X17 a_2560_156# a_36_151# a_2248_156# VPW nfet_05v0 ad=94.5f pd=0.885u as=0.2007p ps=1.475u w=0.36u l=0.6u
+**devattr s=8028,295 d=3780,177
+X18 VDD a_2248_156# a_2665_112# VNW pfet_05v0 ad=0.41942p pd=2.50874u as=0.26p ps=1.52u w=1u l=0.5u
+**devattr s=10400,304 d=17600,576
+X19 a_1288_156# a_448_472# a_1000_472# VPW nfet_05v0 ad=43.2f pd=0.6u as=93.59999f ps=0.88u w=0.36u l=0.6u
+**devattr s=3744,176 d=1728,120
+X20 VDD a_1308_423# a_1204_472# VNW pfet_05v0 ad=0.32715p pd=1.95682u as=0.2496p ps=1.68u w=0.78u l=0.5u
+**devattr s=8112,260 d=18000,404
+X21 a_2560_156# a_448_472# a_2248_156# VNW pfet_05v0 ad=0.1313p pd=1.025u as=0.25376p ps=1.51u w=0.505u l=0.5u
+**devattr s=10150,302 d=5252,205
+X22 a_448_472# a_36_151# VSS VPW nfet_05v0 ad=0.1782p pd=1.69u as=0.16266p ps=1.30073u w=0.405u l=0.6u
+**devattr s=4212,185 d=7128,338
+X23 a_3041_156# RN VSS VPW nfet_05v0 ad=0.12695p pd=1.04211u as=0.14459p ps=1.1562u w=0.36u l=0.6u
+**devattr s=4896,208 d=5360,220
+X24 VDD a_2665_112# a_2560_156# VNW pfet_05v0 ad=0.21181p pd=1.26691u as=0.1313p ps=1.025u w=0.505u l=0.5u
+**devattr s=5252,205 d=11786,348
+X25 a_1308_423# a_1000_472# VDD VNW pfet_05v0 ad=0.2424p pd=1.465u as=0.21181p ps=1.26691u w=0.505u l=0.5u
+**devattr s=8888,378 d=9696,293
+X26 a_1000_472# a_36_151# a_796_472# VPW nfet_05v0 ad=93.59999f pd=0.88u as=93.59999f ps=0.88u w=0.36u l=0.6u
+**devattr s=3744,176 d=3744,176
+X27 a_796_472# D VDD VNW pfet_05v0 ad=0.2028p pd=1.3u as=0.32715p ps=1.95682u w=0.78u l=0.5u
+**devattr s=13728,488 d=8112,260
+.ends
+
 .subckt gf180mcu_fd_sc_mcu7t5v0__xor2_2 A1 A2 Z VDD VNW VPW VSS
 X0 VSS a_730_497# Z VPW nfet_05v0 ad=0.33661p pd=2.3495u as=0.2132p ps=1.34u w=0.82u l=0.6u
 **devattr s=8528,268 d=14432,504
@@ -841,6 +885,21 @@ X12 a_730_68# a_78_93# VSS VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.33661p ps=2
 **devattr s=8720,304 d=8528,268
 X13 VDD A2 a_954_497# VNW pfet_05v0 ad=0.47429p pd=2.95174u as=0.5256p ps=2.055u w=1.095u l=0.5u
 **devattr s=21024,411 d=19272,614
+.ends
+
+.subckt gf180mcu_fd_sc_mcu7t5v0__buf_2 I Z VDD VNW VPW VSS
+X0 Z a_36_68# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.50833p ps=2.46u w=1.22u l=0.5u
+**devattr s=19764,406 d=15128,368
+X1 VSS I a_36_68# VPW nfet_05v0 ad=0.31433p pd=1.86u as=0.3608p ps=2.52u w=0.82u l=0.6u
+**devattr s=14432,504 d=11644,306
+X2 Z a_36_68# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.31433p ps=1.86u w=0.82u l=0.6u
+**devattr s=11644,306 d=8528,268
+X3 VDD I a_36_68# VNW pfet_05v0 ad=0.50833p pd=2.46u as=0.5368p ps=3.32u w=1.22u l=0.5u
+**devattr s=21472,664 d=19764,406
+X4 VSS a_36_68# Z VPW nfet_05v0 ad=0.31433p pd=1.86u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=14432,504
+X5 VDD a_36_68# Z VNW pfet_05v0 ad=0.50833p pd=2.46u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=21472,664
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__oai21_1 A1 A2 B ZN VDD VNW VPW VSS
@@ -942,65 +1001,6 @@ X9 a_930_497# A1 ZN VNW pfet_05v0 ad=0.55297p pd=2.105u as=0.31207p ps=1.665u w=
 **devattr s=12483,333 d=22119,421
 .ends
 
-.subckt gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 D RN CLK Q VDD VNW VPW VSS
-X0 VSS CLK a_36_151# VPW nfet_05v0 ad=0.16266p pd=1.30073u as=0.1782p ps=1.69u w=0.405u l=0.6u
-**devattr s=7128,338 d=4212,185
-X1 VSS RN a_1456_156# VPW nfet_05v0 ad=0.14459p pd=1.1562u as=43.2f ps=0.6u w=0.36u l=0.6u
-**devattr s=1728,120 d=8064,296
-X2 Q a_2665_112# VDD VNW pfet_05v0 ad=0.5346p pd=3.31u as=0.5096p ps=3.04812u w=1.215u l=0.5u
-**devattr s=21384,662 d=21384,662
-X3 a_796_472# D VSS VPW nfet_05v0 ad=93.59999f pd=0.88u as=0.14459p ps=1.1562u w=0.36u l=0.6u
-**devattr s=6336,320 d=3744,176
-X4 VSS a_2665_112# a_2560_156# VPW nfet_05v0 ad=0.14459p pd=1.1562u as=94.5f ps=0.885u w=0.36u l=0.6u
-**devattr s=3780,177 d=4896,208
-X5 a_2665_112# a_2248_156# a_3041_156# VPW nfet_05v0 ad=0.176p pd=1.68u as=0.14105p ps=1.15789u w=0.4u l=0.6u
-**devattr s=5360,220 d=7040,336
-X6 a_1000_472# a_448_472# a_796_472# VNW pfet_05v0 ad=0.2028p pd=1.3u as=0.2028p ps=1.3u w=0.78u l=0.5u
-**devattr s=8112,260 d=8112,260
-X7 a_2248_156# a_36_151# a_1308_423# VNW pfet_05v0 ad=0.25376p pd=1.51u as=0.2424p ps=1.465u w=0.505u l=0.5u
-**devattr s=9696,293 d=10150,302
-X8 a_2248_156# a_448_472# a_1308_423# VPW nfet_05v0 ad=0.2007p pd=1.475u as=0.2007p ps=1.475u w=0.36u l=0.6u
-**devattr s=8028,295 d=8028,295
-X9 VDD CLK a_36_151# VNW pfet_05v0 ad=0.3628p pd=2.17006u as=0.3806p ps=2.61u w=0.865u l=0.5u
-**devattr s=15224,522 d=8996,277
-X10 a_1456_156# a_1308_423# a_1288_156# VPW nfet_05v0 ad=43.2f pd=0.6u as=43.2f ps=0.6u w=0.36u l=0.6u
-**devattr s=1728,120 d=1728,120
-X11 a_1308_423# a_1000_472# VSS VPW nfet_05v0 ad=0.2007p pd=1.475u as=0.14459p ps=1.1562u w=0.36u l=0.6u
-**devattr s=8064,296 d=8028,295
-X12 Q a_2665_112# VSS VPW nfet_05v0 ad=0.3586p pd=2.51u as=0.32733p ps=2.61752u w=0.815u l=0.6u
-**devattr s=14344,502 d=14344,502
-X13 a_448_472# a_36_151# VDD VNW pfet_05v0 ad=0.3806p pd=2.61u as=0.3628p ps=2.17006u w=0.865u l=0.5u
-**devattr s=8996,277 d=15224,522
-X14 a_1204_472# a_36_151# a_1000_472# VNW pfet_05v0 ad=0.2496p pd=1.68u as=0.2028p ps=1.3u w=0.78u l=0.5u
-**devattr s=8112,260 d=8112,260
-X15 a_1204_472# RN VDD VNW pfet_05v0 ad=0.2496p pd=1.68u as=0.32715p ps=1.95682u w=0.78u l=0.5u
-**devattr s=18000,404 d=13728,488
-X16 a_2665_112# RN VDD VNW pfet_05v0 ad=0.26p pd=1.52u as=0.41942p ps=2.50874u w=1u l=0.5u
-**devattr s=11786,348 d=10400,304
-X17 a_2560_156# a_36_151# a_2248_156# VPW nfet_05v0 ad=94.5f pd=0.885u as=0.2007p ps=1.475u w=0.36u l=0.6u
-**devattr s=8028,295 d=3780,177
-X18 VDD a_2248_156# a_2665_112# VNW pfet_05v0 ad=0.41942p pd=2.50874u as=0.26p ps=1.52u w=1u l=0.5u
-**devattr s=10400,304 d=17600,576
-X19 a_1288_156# a_448_472# a_1000_472# VPW nfet_05v0 ad=43.2f pd=0.6u as=93.59999f ps=0.88u w=0.36u l=0.6u
-**devattr s=3744,176 d=1728,120
-X20 VDD a_1308_423# a_1204_472# VNW pfet_05v0 ad=0.32715p pd=1.95682u as=0.2496p ps=1.68u w=0.78u l=0.5u
-**devattr s=8112,260 d=18000,404
-X21 a_2560_156# a_448_472# a_2248_156# VNW pfet_05v0 ad=0.1313p pd=1.025u as=0.25376p ps=1.51u w=0.505u l=0.5u
-**devattr s=10150,302 d=5252,205
-X22 a_448_472# a_36_151# VSS VPW nfet_05v0 ad=0.1782p pd=1.69u as=0.16266p ps=1.30073u w=0.405u l=0.6u
-**devattr s=4212,185 d=7128,338
-X23 a_3041_156# RN VSS VPW nfet_05v0 ad=0.12695p pd=1.04211u as=0.14459p ps=1.1562u w=0.36u l=0.6u
-**devattr s=4896,208 d=5360,220
-X24 VDD a_2665_112# a_2560_156# VNW pfet_05v0 ad=0.21181p pd=1.26691u as=0.1313p ps=1.025u w=0.505u l=0.5u
-**devattr s=5252,205 d=11786,348
-X25 a_1308_423# a_1000_472# VDD VNW pfet_05v0 ad=0.2424p pd=1.465u as=0.21181p ps=1.26691u w=0.505u l=0.5u
-**devattr s=8888,378 d=9696,293
-X26 a_1000_472# a_36_151# a_796_472# VPW nfet_05v0 ad=93.59999f pd=0.88u as=93.59999f ps=0.88u w=0.36u l=0.6u
-**devattr s=3744,176 d=3744,176
-X27 a_796_472# D VDD VNW pfet_05v0 ad=0.2028p pd=1.3u as=0.32715p ps=1.95682u w=0.78u l=0.5u
-**devattr s=13728,488 d=8112,260
-.ends
-
 .subckt gf180mcu_fd_sc_mcu7t5v0__nand4_1 A1 A2 A3 A4 ZN VDD VNW VPW VSS
 X0 ZN A4 VDD VNW pfet_05v0 ad=0.2197p pd=1.365u as=0.29575p ps=1.9675u w=0.845u l=0.5u
 **devattr s=14872,514 d=8788,273
@@ -1045,17 +1045,6 @@ X10 ZN A1 a_741_69# VPW nfet_05v0 ad=0.2015p pd=1.37649u as=92.99999f ps=1.015u 
 **devattr s=3720,203 d=8060,259
 X11 a_1133_69# A1 ZN VPW nfet_05v0 ad=92.99999f pd=1.015u as=0.2015p ps=1.37649u w=0.775u l=0.6u
 **devattr s=8060,259 d=3720,203
-.ends
-
-.subckt gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 I Z VDD VNW VPW VSS
-X0 VDD I a_36_113# VNW pfet_05v0 ad=0.37143p pd=1.77621u as=0.462p ps=2.98u w=1.05u l=0.5u
-**devattr s=18480,596 d=16060,384
-X1 Z a_36_113# VDD VNW pfet_05v0 ad=0.5368p pd=3.32u as=0.43157p ps=2.06379u w=1.22u l=0.5u
-**devattr s=16060,384 d=21472,664
-X2 Z a_36_113# VSS VPW nfet_05v0 ad=0.2178p pd=1.87u as=0.17716p ps=1.38368u w=0.495u l=0.6u
-**devattr s=6120,239 d=8712,374
-X3 VSS I a_36_113# VPW nfet_05v0 ad=0.12884p pd=1.00632u as=0.1584p ps=1.6u w=0.36u l=0.6u
-**devattr s=6336,320 d=6120,239
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__mux2_2 I0 I1 S Z VDD VNW VPW VSS
@@ -1142,6 +1131,33 @@ X9 VDD A1 a_244_604# VNW pfet_05v0 ad=0.252p pd=1.33393u as=0.1456p ps=1.08u w=0
 **devattr s=5824,216 d=16020,424
 .ends
 
+.subckt gf180mcu_fd_sc_mcu7t5v0__buf_4 I Z VDD VNW VPW VSS
+X0 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.43107p ps=2.33333u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X1 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2624p ps=1.73333u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X2 VDD a_224_472# Z VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=21472,664
+X3 a_224_472# I VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2624p ps=1.73333u w=0.82u l=0.6u
+**devattr s=14432,504 d=8528,268
+X4 VDD I a_224_472# VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X5 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.43107p ps=2.33333u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X6 VDD a_224_472# Z VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X7 VSS a_224_472# Z VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=14432,504
+X8 VSS a_224_472# Z VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X9 a_224_472# I VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.43107p ps=2.33333u w=1.22u l=0.5u
+**devattr s=21472,664 d=15128,368
+X10 VSS I a_224_472# VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X11 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2624p ps=1.73333u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+.ends
+
 .subckt gf180mcu_fd_sc_mcu7t5v0__and2_1 A1 A2 Z VDD VNW VPW VSS
 X0 VDD A2 a_36_159# VNW pfet_05v0 ad=0.2672p pd=1.53789u as=0.156p ps=1.12u w=0.6u l=0.5u
 **devattr s=6240,224 d=16230,411
@@ -1222,33 +1238,6 @@ X30 a_2060_497# A2 a_56_497# VNW pfet_05v0 ad=0.3942p pd=1.815u as=0.3869p ps=2.
 **devattr s=11388,323 d=15768,363
 X31 a_36_68# B VSS VPW nfet_05v0 ad=0.25908p pd=1.56813u as=0.2132p ps=1.34u w=0.82u l=0.6u
 **devattr s=8528,268 d=14432,504
-.ends
-
-.subckt gf180mcu_fd_sc_mcu7t5v0__buf_4 I Z VDD VNW VPW VSS
-X0 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.43107p ps=2.33333u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X1 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2624p ps=1.73333u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X2 VDD a_224_472# Z VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=21472,664
-X3 a_224_472# I VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2624p ps=1.73333u w=0.82u l=0.6u
-**devattr s=14432,504 d=8528,268
-X4 VDD I a_224_472# VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X5 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.43107p ps=2.33333u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X6 VDD a_224_472# Z VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X7 VSS a_224_472# Z VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=14432,504
-X8 VSS a_224_472# Z VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X9 a_224_472# I VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.43107p ps=2.33333u w=1.22u l=0.5u
-**devattr s=21472,664 d=15128,368
-X10 VSS I a_224_472# VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X11 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2624p ps=1.73333u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__fillcap_64 VDD VNW VPW VSS
@@ -1354,6 +1343,17 @@ X6 a_36_148# A2 VDD VNW pfet_05v0 ad=0.1712p pd=1.35333u as=0.21472p ps=1.22557u
 **devattr s=5564,211 d=5564,211
 X7 VDD A3 a_36_148# VNW pfet_05v0 ad=0.21472p pd=1.22557u as=0.1712p ps=1.35333u w=0.535u l=0.5u
 **devattr s=5564,211 d=17072,435
+.ends
+
+.subckt gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 I Z VDD VNW VPW VSS
+X0 VDD I a_36_113# VNW pfet_05v0 ad=0.37143p pd=1.77621u as=0.462p ps=2.98u w=1.05u l=0.5u
+**devattr s=18480,596 d=16060,384
+X1 Z a_36_113# VDD VNW pfet_05v0 ad=0.5368p pd=3.32u as=0.43157p ps=2.06379u w=1.22u l=0.5u
+**devattr s=16060,384 d=21472,664
+X2 Z a_36_113# VSS VPW nfet_05v0 ad=0.2178p pd=1.87u as=0.17716p ps=1.38368u w=0.495u l=0.6u
+**devattr s=6120,239 d=8712,374
+X3 VSS I a_36_113# VPW nfet_05v0 ad=0.12884p pd=1.00632u as=0.1584p ps=1.6u w=0.36u l=0.6u
+**devattr s=6336,320 d=6120,239
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__clkbuf_16 I Z VDD VNW VPW VSS
@@ -1520,25 +1520,6 @@ X9 a_484_604# A2 a_244_604# VNW pfet_05v0 ad=0.1736p pd=1.18u as=0.196p ps=1.26u
 **devattr s=7840,252 d=6944,236
 .ends
 
-.subckt gf180mcu_fd_sc_mcu7t5v0__buf_3 I Z VDD VNW VPW VSS
-X0 Z a_36_68# VDD VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.43615p ps=1.935u w=1.22u l=0.5u
-**devattr s=19764,406 d=15128,368
-X1 VSS I a_36_68# VPW nfet_05v0 ad=0.25215p pd=1.435u as=0.3608p ps=2.52u w=0.82u l=0.6u
-**devattr s=14432,504 d=11644,306
-X2 Z a_36_68# VDD VNW pfet_05v0 ad=0.43107p pd=2.33333u as=0.43615p ps=1.935u w=1.22u l=0.5u
-**devattr s=15128,368 d=21472,664
-X3 Z a_36_68# VSS VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.25215p ps=1.435u w=0.82u l=0.6u
-**devattr s=8528,268 d=14432,504
-X4 Z a_36_68# VSS VPW nfet_05v0 ad=0.2624p pd=1.73333u as=0.25215p ps=1.435u w=0.82u l=0.6u
-**devattr s=11644,306 d=8528,268
-X5 VDD I a_36_68# VNW pfet_05v0 ad=0.43615p pd=1.935u as=0.5368p ps=3.32u w=1.22u l=0.5u
-**devattr s=21472,664 d=19764,406
-X6 VSS a_36_68# Z VPW nfet_05v0 ad=0.25215p pd=1.435u as=0.2624p ps=1.73333u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X7 VDD a_36_68# Z VNW pfet_05v0 ad=0.43615p pd=1.935u as=0.43107p ps=2.33333u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-.ends
-
 .subckt gf180mcu_fd_sc_mcu7t5v0__or4_2 A1 A2 A3 A4 Z VDD VNW VPW VSS
 X0 Z a_56_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.29864p ps=2.18823u w=0.82u l=0.6u
 **devattr s=9350,304 d=8528,268
@@ -1564,6 +1545,25 @@ X10 a_56_472# A1 VSS VPW nfet_05v0 ad=0.1209p pd=0.985u as=0.16935p ps=1.24089u 
 **devattr s=8184,362 d=4836,197
 X11 a_468_472# A2 a_244_472# VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.3782p ps=1.84u w=1.22u l=0.5u
 **devattr s=15128,368 d=15128,368
+.ends
+
+.subckt gf180mcu_fd_sc_mcu7t5v0__or2_2 A1 A2 Z VDD VNW VPW VSS
+X0 Z a_56_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.287p ps=1.93u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X1 a_56_472# A1 VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.287p ps=1.93u w=0.82u l=0.6u
+**devattr s=14432,504 d=8528,268
+X2 a_244_472# A1 a_56_472# VNW pfet_05v0 ad=0.3172p pd=1.74u as=0.5368p ps=3.32u w=1.22u l=0.5u
+**devattr s=21472,664 d=12688,348
+X3 VDD A2 a_244_472# VNW pfet_05v0 ad=0.4514p pd=2.36667u as=0.3172p ps=1.74u w=1.22u l=0.5u
+**devattr s=12688,348 d=16348,378
+X4 VDD a_56_472# Z VNW pfet_05v0 ad=0.4514p pd=2.36667u as=0.3477p ps=1.79u w=1.22u l=0.5u
+**devattr s=13908,358 d=21472,664
+X5 Z a_56_472# VDD VNW pfet_05v0 ad=0.3477p pd=1.79u as=0.4514p ps=2.36667u w=1.22u l=0.5u
+**devattr s=16348,378 d=13908,358
+X6 VSS a_56_472# Z VPW nfet_05v0 ad=0.287p pd=1.93u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=14432,504
+X7 VSS A2 a_56_472# VPW nfet_05v0 ad=0.287p pd=1.93u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__oai31_2 A1 A2 A3 B ZN VDD VNW VPW VSS
@@ -1599,25 +1599,6 @@ X14 ZN A1 a_36_68# VPW nfet_05v0 ad=0.2775p pd=1.57u as=0.2501p ps=1.635u w=0.82
 **devattr s=8528,268 d=8528,268
 X15 a_1388_497# A1 ZN VNW pfet_05v0 ad=0.33945p pd=1.715u as=0.2847p ps=1.61859u w=1.095u l=0.5u
 **devattr s=11388,323 d=13578,343
-.ends
-
-.subckt gf180mcu_fd_sc_mcu7t5v0__or2_2 A1 A2 Z VDD VNW VPW VSS
-X0 Z a_56_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.287p ps=1.93u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X1 a_56_472# A1 VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.287p ps=1.93u w=0.82u l=0.6u
-**devattr s=14432,504 d=8528,268
-X2 a_244_472# A1 a_56_472# VNW pfet_05v0 ad=0.3172p pd=1.74u as=0.5368p ps=3.32u w=1.22u l=0.5u
-**devattr s=21472,664 d=12688,348
-X3 VDD A2 a_244_472# VNW pfet_05v0 ad=0.4514p pd=2.36667u as=0.3172p ps=1.74u w=1.22u l=0.5u
-**devattr s=12688,348 d=16348,378
-X4 VDD a_56_472# Z VNW pfet_05v0 ad=0.4514p pd=2.36667u as=0.3477p ps=1.79u w=1.22u l=0.5u
-**devattr s=13908,358 d=21472,664
-X5 Z a_56_472# VDD VNW pfet_05v0 ad=0.3477p pd=1.79u as=0.4514p ps=2.36667u w=1.22u l=0.5u
-**devattr s=16348,378 d=13908,358
-X6 VSS a_56_472# Z VPW nfet_05v0 ad=0.287p pd=1.93u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=14432,504
-X7 VSS A2 a_56_472# VPW nfet_05v0 ad=0.287p pd=1.93u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__nor3_2 A1 A2 A3 ZN VDD VNW VPW VSS
@@ -1915,6 +1896,57 @@ X11 ZN A1 a_452_68# VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.1312p ps=1.14u w=0.82
 **devattr s=5248,228 d=8528,268
 .ends
 
+.subckt gf180mcu_fd_sc_mcu7t5v0__buf_8 I Z VDD VNW VPW VSS
+X0 a_224_472# I VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X1 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X2 a_224_472# I VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X3 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=14432,504
+X4 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X5 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X6 a_224_472# I VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
+**devattr s=14432,504 d=8528,268
+X7 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X8 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X9 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X10 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X11 VDD I a_224_472# VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X12 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X13 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X14 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X15 VDD I a_224_472# VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X16 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X17 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
+**devattr s=15128,368 d=21472,664
+X18 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X19 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
+**devattr s=15128,368 d=15128,368
+X20 VSS I a_224_472# VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X21 a_224_472# I VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
+**devattr s=21472,664 d=15128,368
+X22 VSS I a_224_472# VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+X23 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
+**devattr s=8528,268 d=8528,268
+.ends
+
 .subckt gf180mcu_fd_sc_mcu7t5v0__nand4_2 A1 A2 A3 A4 ZN VDD VNW VPW VSS
 X0 a_1458_68# A3 a_1254_68# VPW nfet_05v0 ad=0.1517p pd=1.19u as=0.1722p ps=1.24u w=0.82u l=0.6u
 **devattr s=6888,248 d=6068,238
@@ -1967,57 +1999,6 @@ X6 a_36_68# B1 VSS VPW nfet_05v0 ad=0.287p pd=1.93u as=0.2132p ps=1.34u w=0.82u 
 **devattr s=8528,268 d=8528,268
 X7 ZN B1 a_244_472# VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.3782p ps=1.84u w=1.22u l=0.5u
 **devattr s=15128,368 d=15128,368
-.ends
-
-.subckt gf180mcu_fd_sc_mcu7t5v0__buf_8 I Z VDD VNW VPW VSS
-X0 a_224_472# I VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X1 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X2 a_224_472# I VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X3 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=14432,504
-X4 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X5 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X6 a_224_472# I VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
-**devattr s=14432,504 d=8528,268
-X7 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X8 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X9 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X10 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X11 VDD I a_224_472# VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X12 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X13 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X14 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X15 VDD I a_224_472# VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X16 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X17 VDD a_224_472# Z VNW pfet_05v0 ad=0.40463p pd=2.08667u as=0.3782p ps=1.84u w=1.22u l=0.5u
-**devattr s=15128,368 d=21472,664
-X18 VSS a_224_472# Z VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X19 Z a_224_472# VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
-**devattr s=15128,368 d=15128,368
-X20 VSS I a_224_472# VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X21 a_224_472# I VDD VNW pfet_05v0 ad=0.3782p pd=1.84u as=0.40463p ps=2.08667u w=1.22u l=0.5u
-**devattr s=21472,664 d=15128,368
-X22 VSS I a_224_472# VPW nfet_05v0 ad=0.2378p pd=1.53667u as=0.2132p ps=1.34u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
-X23 Z a_224_472# VSS VPW nfet_05v0 ad=0.2132p pd=1.34u as=0.2378p ps=1.53667u w=0.82u l=0.6u
-**devattr s=8528,268 d=8528,268
 .ends
 
 .subckt gf180mcu_fd_sc_mcu7t5v0__inv_2 I ZN VDD VNW VPW VSS
@@ -2152,437 +2133,432 @@ X31 ZN A2 a_170_472# VNW pfet_05v0 ad=0.3172p pd=1.74u as=0.44632p ps=2.155u w=1
 **devattr s=12688,348 d=12688,348
 .ends
 
-.subckt tt_um_modulator B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6]
-+ clk data_in enable rst_n VPWR VGND
+.subckt tt_um_modulator clk data_in enable nB[0] nB[1] nB[2] nB[3] nB[4] nT[0] nT[1]
++ nT[2] nT[3] nT[4] nT[5] nT[6] rst_n VPWR VGND
+XFILLER_22_177 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_10_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_363_ _491_/A2 _389_/A2 _530_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_4
-Xwire29 wire29/I wire29/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 X_432_ _432_/A1 _539_/A2 _549_/A1 _450_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_501_ _545_/A1 _461_/B _501_/B1 _501_/B2 _535_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-XFILLER_18_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_346_ _493_/A3 _389_/A2 _358_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 XFILLER_2_302 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_415_ _462_/A1 _414_/Z _421_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-XFILLER_6_107 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_23_261 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_415_ _536_/A1 _414_/Z _421_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
+XFILLER_24_217 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_15_228 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_329_ _387_/A1 _387_/A2 _454_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_18_53 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-Xload_slew52 _650_/RN wire51/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+XFILLER_20_253 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_18_53 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 Xfanout7 _396_/ZN _524_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-Xload_slew30 _344_/Z _493_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 X_594_ _648_/Q _631_/Q _599_/A2 _594_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor3_1
+XFILLER_3_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_6_45 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_13_315 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_577_ _626_/Q _577_/A2 _578_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_0_274 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-X_646_ _646_/D wire51/Z _646_/CLK B[4] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
-X_431_ _552_/B _506_/B _438_/B _549_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
+X_646_ _646_/D wire50/Z _646_/CLK nB[4] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 X_362_ _411_/B _364_/B _483_/A2 _501_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
+X_431_ _552_/B _506_/B _438_/B _549_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_500_ _500_/A1 _500_/A2 _500_/A3 _500_/A4 _642_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
 X_629_ _629_/D _629_/RN _630_/CLK _629_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
-X_345_ _341_/B _340_/Z _345_/B wire29/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_4
+XFILLER_6_119 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X_345_ _341_/B _340_/Z _345_/B wire28/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_4
 X_414_ _544_/A2 _509_/B _414_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
-X_328_ _631_/Q _319_/Z _328_/B _632_/Q _387_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_1
+X_328_ _631_/Q _319_/Z _347_/B _632_/Q _387_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_1
 XFILLER_9_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_2_177 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_0_36 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_0_36 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_3_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_20_254 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_11_298 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_7_269 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_19_321 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xload_slew53 fanout52/Z _629_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 Xfanout8 _545_/B2 _553_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
+Xload_slew42 _637_/SETN _641_/SETN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+XFILLER_6_280 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xload_slew20 _498_/A1 _461_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
-XFILLER_6_291 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_593_ _602_/A3 _592_/Z _648_/Q _604_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+XFILLER_3_272 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_576_ _626_/Q _577_/A2 _576_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
-X_645_ _645_/D wire51/Z _646_/CLK B[3] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_645_ _645_/D wire50/Z _646_/CLK nB[3] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_430_ _588_/B _507_/A1 _438_/B _539_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_361_ _491_/A2 _364_/B _484_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
-X_430_ _630_/Q _507_/A1 _438_/B _539_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_559_ _620_/Q _590_/S _562_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_628_ _628_/D _628_/RN _630_/CLK _628_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
-X_344_ _630_/Q _344_/A2 _344_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
+X_628_ _628_/D _629_/RN _641_/CLK _628_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_344_ _588_/B _344_/A2 _344_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
 X_413_ _410_/I _420_/A2 _416_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_5_120 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_5_142 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_5_164 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_23_66 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_20_211 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_20_200 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_14_263 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_327_ _599_/B _333_/A2 _333_/A3 _387_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-XFILLER_7_237 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-Xload_slew54 _629_/RN _628_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
-Xload_slew43 _637_/SETN _641_/SETN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+Xload_slew43 wire44/Z _637_/SETN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 X_592_ _599_/A1 _599_/A2 _592_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
+XFILLER_3_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_22_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_25_199 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_575_ _581_/A1 _581_/A2 _590_/S _577_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-XFILLER_15_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_644_ _644_/D wire51/Z _646_/CLK B[2] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+XFILLER_15_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X_644_ _644_/D wire50/Z _646_/CLK nB[2] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 XFILLER_11_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+XFILLER_8_310 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_360_ _579_/A1 _339_/B _483_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_2
-X_627_ _627_/D _628_/RN _641_/CLK _627_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
+X_627_ _627_/D _629_/RN _630_/CLK _627_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
 X_489_ _553_/A1 _461_/B _501_/B1 _468_/Z _489_/C _494_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi221_1
 X_558_ _558_/A1 _394_/Z _558_/B _558_/C _646_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_1
 XFILLER_27_206 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-X_343_ _630_/Q _344_/A2 _343_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+X_343_ _588_/B _344_/A2 _343_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
 X_412_ _498_/B _531_/A4 _420_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-XFILLER_5_110 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_23_253 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_23_264 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_326_ _632_/Q _333_/A2 _333_/A3 _335_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-Xload_slew44 wire45/Z _637_/SETN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
+XFILLER_20_223 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_11_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xload_slew11 _558_/A1 _446_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+XFILLER_7_238 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_6_293 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_591_ _599_/A1 _599_/A2 _602_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_6_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_3_274 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_13_318 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_574_ _625_/Q _574_/A2 _625_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-X_643_ _643_/D wire51/I _646_/CLK B[1] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
-XFILLER_21_192 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_626_ _626_/D _628_/RN _630_/CLK _626_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_643_ _643_/D wire50/I _646_/CLK nB[1] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+XFILLER_22_159 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X_626_ _626_/D wire44/Z _630_/CLK _626_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_488_ _504_/A1 _483_/B _489_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_557_ _557_/A1 _557_/A2 _557_/A3 _556_/Z _558_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
+XFILLER_10_107 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_342_ _339_/B _342_/A2 _506_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
 X_411_ _364_/B _411_/A2 _411_/B _531_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_2
 XFILLER_2_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_609_ _609_/A1 _608_/Z _616_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_325_ _631_/Q _319_/Z _347_/B _599_/B _335_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_1
-XFILLER_14_221 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+Xload_slew34 _344_/A2 _333_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 Xload_slew12 _486_/B _558_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
-Xload_slew23 _531_/A1 _462_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
-Xclkload0 _641_/CLK clkload0/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+Xload_slew23 _531_/A1 _536_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
 XFILLER_1_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-X_590_ _630_/Q _589_/Z _590_/S _630_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__mux2_2
-XFILLER_3_242 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_25_113 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+Xclkload0 _641_/CLK clkload0/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+X_590_ _588_/B _589_/Z _590_/S _630_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__mux2_2
 X_573_ _624_/Q _625_/Q _581_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_16_157 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_642_ _642_/D wire51/I _646_/CLK B[0] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
-X_625_ _625_/D wire45/Z _630_/CLK _625_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_642_ _642_/D wire50/I _646_/CLK nB[0] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_625_ _625_/D wire44/Z _630_/CLK _625_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+XFILLER_13_149 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_487_ _529_/A1 _487_/A2 _529_/A2 _487_/A4 _487_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and4_1
 X_556_ _556_/A1 _416_/B _556_/A3 _556_/A4 _556_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and4_1
-XFILLER_26_241 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_341_ _345_/B _340_/Z _341_/B _493_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-XFILLER_12_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_12_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_410_ _410_/I _421_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
 X_608_ _633_/Q _608_/A2 _608_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
 X_539_ _539_/A1 _539_/A2 _537_/Z _539_/A4 _540_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-X_324_ _631_/Q _630_/Q _328_/B _333_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+X_324_ _631_/Q _588_/B _324_/B _333_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 Xclkload1 _646_/CLK clkload1/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
-Xload_slew24 _536_/A1 _531_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+Xload_slew24 _349_/Z _509_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
 XFILLER_27_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-Xload_slew35 _344_/A2 _333_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
+Xload_slew46 wire47/Z _630_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
 XFILLER_20_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 XFILLER_16_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_25_136 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_572_ _624_/Q _572_/A2 _624_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-X_641_ _641_/D _641_/SETN _641_/CLK T[6] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
-X_624_ _624_/D wire45/Z _630_/CLK _624_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_641_ _641_/D _641_/SETN _641_/CLK nT[6] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_624_ _624_/D wire44/Z _630_/CLK _624_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_486_ _530_/A1 _480_/Z _486_/B _487_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_555_ _438_/B _555_/A2 _555_/B _555_/C _557_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_1
 X_607_ _633_/Q _608_/A2 _607_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and2_1
-X_340_ _584_/A1 _347_/B _340_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and2_1
-XFILLER_17_220 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_340_ _339_/B _324_/B _340_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and2_1
 X_538_ _542_/A1 _538_/A2 _539_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+XFILLER_23_256 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_23_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_469_ _357_/Z _544_/A1 _469_/B _471_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-X_323_ _580_/A2 _584_/A1 _629_/Q _347_/B _344_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_4
-XFILLER_9_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_323_ _525_/A1 _347_/A2 _629_/Q _347_/B _344_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_4
+XFILLER_14_223 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xclkload2 _650_/CLK clkload2/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
 XFILLER_18_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-Xload_slew47 wire48/Z _630_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
-Xload_slew25 _349_/Z _509_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
-XFILLER_16_307 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_3_288 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+XFILLER_6_230 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_1_84 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_19_134 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_571_ _624_/Q _590_/S _571_/A3 _574_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-X_640_ _640_/D _641_/SETN _641_/CLK T[5] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_640_ _640_/D _641_/SETN _641_/CLK nT[5] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+XFILLER_7_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_26_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
-XFILLER_21_184 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_623_ _623_/D _630_/RN _650_/CLK _623_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_485_ _534_/B _485_/A2 _538_/A2 _553_/B _529_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
 X_554_ _554_/I _558_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_8_100 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_606_ _599_/B _619_/A1 _606_/B _632_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_468_ _357_/Z _544_/A1 _468_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
 X_537_ _537_/A1 _537_/A2 _537_/A3 _537_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and3_1
-X_399_ wire29/Z _351_/I _544_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
+X_399_ wire28/Z _351_/I _544_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
 X_322_ _322_/A1 _631_/Q _322_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
-Xfanout50 _629_/RN _650_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+XFILLER_1_161 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_11_205 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xload_slew48 _634_/RN wire47/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
+Xload_slew26 _348_/Z _392_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
 Xload_slew15 _380_/ZN _526_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
-XFILLER_3_223 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_570_ _590_/S _571_/A3 _572_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_21_93 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xclkbuf_0_clk clk clkbuf_0_clk/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
-XFILLER_21_152 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-X_622_ _622_/D wire45/I _630_/CLK _622_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
-X_484_ _484_/A1 _536_/A1 _514_/A3 _484_/B _487_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
+X_622_ _622_/D wire44/I _630_/CLK _622_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_484_ _484_/A1 _531_/A1 _514_/A3 _484_/B _487_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
 X_553_ _553_/A1 _378_/Z _553_/A3 _553_/B _554_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
-XFILLER_26_255 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_26_211 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_27_70 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_605_ _619_/A1 _616_/A1 _604_/Z _606_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_467_ _467_/A1 _553_/A3 _394_/Z _479_/B _471_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
 X_536_ _536_/A1 _393_/Z _536_/B _537_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_398_ _351_/I _371_/Z _498_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_4
+XFILLER_23_203 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_2_107 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_321_ _599_/A1 _322_/A1 _321_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
-Xfanout40 _627_/Q _347_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
-XFILLER_20_228 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_519_ _417_/B _524_/A3 _514_/Z _536_/B _519_/C _520_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi221_1
-Xload_slew49 _634_/RN wire48/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
-Xload_slew27 _348_/Z _392_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+XFILLER_19_158 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_25_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
-XFILLER_15_172 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_621_ _621_/D _630_/RN _646_/CLK _621_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_621_ _621_/D wire47/Z _650_/CLK _621_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_483_ _383_/B _483_/A2 _483_/B _514_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 XFILLER_5_319 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_552_ _536_/B _479_/B _552_/B _552_/C _557_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_1
+XFILLER_5_116 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_7_190 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_604_ _604_/A1 _604_/A2 _603_/B _604_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or3_1
-XFILLER_17_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_466_ _506_/C _552_/C _469_/B _518_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
+XFILLER_17_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 Xclkbuf_2_0__f_clk clkbuf_0_clk/Z _641_/CLK VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
-X_535_ _535_/A1 _535_/A2 _535_/A3 _535_/A4 _540_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
 XFILLER_4_171 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_535_ _535_/A1 _535_/A2 _535_/A3 _535_/A4 _540_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
 X_397_ _506_/C _351_/I _548_/B1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
+X_466_ _506_/C _552_/C _469_/B _518_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
+XFILLER_4_75 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xfanout41 fanout52/Z wire44/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+Xfanout52 input3/Z fanout52/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
 X_320_ _347_/B _319_/Z _322_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_518_ _518_/A1 _518_/A2 _519_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+Xfanout30 _343_/ZN _411_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 X_449_ _449_/A1 _502_/A1 _449_/A3 _449_/A4 _450_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-Xload_slew17 _536_/B _467_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
-XFILLER_1_76 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_6_211 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X_518_ _518_/A1 _518_/A2 _519_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+Xload_slew17 _536_/B _467_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+XFILLER_10_295 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_1_76 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_19_50 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_25_129 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_18_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_0_206 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+XFILLER_24_195 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_8_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_7_42 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_620_ _620_/D wire45/Z _630_/CLK _620_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_620_ _620_/D _630_/RN _630_/CLK _620_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_551_ _551_/A1 _551_/A2 _551_/A3 _551_/A4 _645_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
 X_482_ _482_/A1 _482_/A2 _500_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-XFILLER_8_147 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_603_ _604_/A1 _604_/A2 _603_/B _616_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_396_ _321_/Z _504_/A1 _396_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 Xload_slew4 _501_/B1 _469_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
-X_465_ _465_/A1 _556_/A4 _549_/A3 _465_/A4 _500_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-XFILLER_5_128 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_534_ _461_/B _524_/B _534_/B _535_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-Xfanout42 _629_/RN wire45/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-Xfanout53 input3/Z _629_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-Xfanout31 _343_/ZN _411_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
+X_465_ _465_/A1 _556_/A4 _549_/A3 _465_/A4 _500_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
+XFILLER_22_260 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xfanout31 _343_/ZN _491_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 XFILLER_1_142 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_379_ _384_/A2 _454_/A3 _542_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-XFILLER_13_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_517_ _531_/A1 _544_/B _524_/B _517_/B2 _484_/B _357_/Z _520_/A3 VPWR VPWR VGND VGND
+X_379_ _384_/A2 _365_/Z _542_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
+X_517_ _531_/A1 _544_/B _524_/B _517_/B2 _410_/I _357_/Z _520_/A3 VPWR VPWR VGND VGND
 + gf180mcu_fd_sc_mcu7t5v0__aoi222_1
 X_448_ _479_/B _394_/Z _438_/B _553_/A3 _449_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+Xload_slew29 _344_/Z _493_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 Xload_slew18 _462_/B _536_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
-XFILLER_24_311 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_15_174 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_21_199 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_481_ _531_/A1 _509_/B _541_/B _480_/Z _482_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
 X_550_ _550_/A1 _550_/A2 _550_/A3 _549_/Z _551_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-XFILLER_8_126 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_26_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_7_170 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_602_ _648_/Q _599_/B _602_/A3 _603_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor3_1
 X_533_ _533_/A1 _533_/A2 _533_/A3 _533_/A4 _533_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or4_1
 X_464_ _467_/A1 _541_/B _469_/B _501_/B2 _465_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-Xclone60 _634_/Q _328_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
-Xload_slew5 _484_/B _410_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
+Xload_slew5 _484_/B _410_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
 X_395_ _553_/A1 _394_/Z _553_/B _439_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 XFILLER_4_195 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_22_283 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-Xfanout32 _343_/ZN _491_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_3
+Xfanout32 wire33/Z _553_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
+XFILLER_13_42 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xfanout10 _384_/ZN _486_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 Xfanout21 _530_/B _417_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
-XFILLER_13_272 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_447_ _502_/A1 _449_/A3 _473_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_378_ _462_/A1 _544_/A2 _378_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
+X_378_ _536_/A1 _544_/A2 _378_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
 X_516_ _516_/A1 _535_/A3 _516_/A3 _523_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 XFILLER_8_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_27_172 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_23_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
+XFILLER_21_134 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_480_ _501_/B2 _485_/A2 _480_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
 X_601_ _648_/Q _608_/A2 _601_/A3 _616_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or3_1
+XFILLER_1_314 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_532_ _421_/B _532_/A2 _532_/B _533_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+XFILLER_4_67 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_463_ _506_/C _538_/A2 _469_/B _549_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_394_ _542_/B _514_/A2 _485_/A2 _509_/B _394_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or4_2
-Xfanout33 wire34/Z _553_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
-X_515_ _553_/B _515_/A2 _515_/B1 _417_/B _515_/C _520_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi221_1
 X_377_ _411_/B _509_/A1 _483_/A2 _544_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
-XFILLER_1_133 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_515_ _553_/B _515_/A2 _515_/B1 _417_/B _515_/C _520_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi221_1
 X_446_ _553_/A3 _446_/A2 _446_/B _449_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-XFILLER_10_265 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_6_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_6_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_6_269 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_429_ _535_/A1 _429_/A2 _555_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 Xinput1 data_in _647_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-XFILLER_8_309 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_24_121 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_24_165 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_16_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_7_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_12_168 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_25_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_25_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_600_ _632_/Q _602_/A3 _601_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-X_531_ _531_/A1 _534_/B _498_/B _531_/A4 _532_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
-XFILLER_4_131 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_462_ _462_/A1 _393_/Z _414_/Z _462_/B _556_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_2
 X_393_ _514_/A2 _485_/A2 _393_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_2
-XFILLER_1_156 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X_531_ _531_/A1 _534_/B _498_/B _531_/A4 _532_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
+X_462_ _536_/A1 _393_/Z _414_/Z _462_/B _556_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_2
+Xfanout45 _650_/RN _634_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+XFILLER_22_252 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_1_134 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_514_ _530_/A2 _514_/A2 _514_/A3 _514_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or3_1
 X_376_ _376_/I _527_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_9_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_445_ _446_/B _446_/A2 _557_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_359_ _345_/B _341_/B _509_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-XFILLER_10_299 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_428_ _553_/A1 _393_/Z _438_/B _429_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 Xinput2 enable _649_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-XFILLER_24_303 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_27_163 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_21_66 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_21_77 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_12_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_21_77 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_530_ _530_/A1 _530_/A2 _544_/A2 _530_/B _532_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
 X_392_ _491_/A2 _392_/A2 _371_/Z _514_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
+XFILLER_4_132 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_461_ _393_/Z _414_/Z _461_/B _547_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-Xfanout46 wire51/I _634_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-XFILLER_13_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xfanout35 _619_/A1 _590_/S VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+XFILLER_13_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 Xfanout13 _384_/ZN _544_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
 X_375_ _364_/B _509_/A2 _376_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_513_ _545_/A1 _393_/Z _544_/B _520_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+XFILLER_13_275 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_444_ _553_/A1 _479_/B _558_/A1 _498_/B _502_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_2
 X_358_ _358_/A1 _357_/Z _417_/B _432_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+XFILLER_1_26 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_427_ _542_/B _438_/B _548_/B1 _417_/B _535_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_2
 XFILLER_6_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+XFILLER_6_238 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xinput3 rst_n input3/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
 XFILLER_21_318 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_24_101 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_20_192 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_7_311 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_21_126 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_8_119 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_21_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
 X_391_ _579_/A1 _411_/B _364_/B _538_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
 X_460_ _499_/A1 _518_/A1 _533_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 Xload_slew9 _545_/B2 _527_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-X_589_ _630_/Q _586_/Z _589_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
+X_589_ _588_/B _586_/Z _589_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
 XFILLER_4_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-Xfanout36 _650_/Q _590_/S VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+XFILLER_22_287 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+Xfanout36 _650_/Q _619_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+Xfanout25 _348_/Z _364_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 Xfanout14 _380_/ZN _479_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
-X_374_ _491_/A2 _349_/Z _371_/Z _374_/B _536_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_4
+X_374_ _491_/A2 _349_/Z _371_/Z _374_/B _531_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_4
+XFILLER_13_221 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_512_ _545_/A1 _393_/Z _511_/Z _526_/B _516_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
 X_443_ _558_/A1 _498_/B _556_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+XFILLER_8_280 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 Xclkbuf_2_1__f_clk clkbuf_0_clk/Z _630_/CLK VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
 X_357_ _545_/A1 _530_/A1 _357_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_1
 X_426_ _426_/A1 _426_/A2 _450_/A1 _473_/A1 _426_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or4_2
 XFILLER_19_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_409_ _321_/Z _409_/A2 _484_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
-XFILLER_24_135 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_20_193 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_20_171 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_12_138 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_14_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+XFILLER_7_120 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_390_ _587_/A1 _552_/B _491_/A2 _485_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
-X_588_ _588_/A1 _585_/Z _630_/Q _599_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_2
-Xfanout37 _650_/Q _619_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
-Xfanout26 _348_/Z _364_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
+X_588_ _588_/A1 _585_/Z _588_/B _599_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_2
+Xfanout37 _634_/Q _347_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
 X_373_ _491_/A2 _349_/Z _371_/Z _544_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
 X_511_ _544_/A1 _527_/A1 _534_/B _511_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or3_1
+XFILLER_9_226 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_9_204 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_442_ _477_/B _638_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_10_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_6_229 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_14_90 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_356_ _506_/C _344_/Z _364_/B _530_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
 X_425_ _539_/A1 _449_/A1 _425_/A3 _473_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-XFILLER_10_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_10_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_408_ _439_/A1 _408_/A2 _426_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_339_ _345_/B _339_/A2 _339_/B _341_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_4
-XFILLER_11_320 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_21_128 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_339_ _345_/B _324_/B _339_/B _341_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_4
+XFILLER_7_165 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_25_220 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_587_ _587_/A1 _587_/A2 _586_/Z _590_/S _629_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-Xfanout38 _634_/Q _347_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
+Xfanout49 fanout52/Z _650_/RN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
+Xfanout38 _628_/Q _347_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
 Xfanout16 _367_/ZN _462_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 X_372_ _411_/B _509_/A1 _506_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_4
 X_510_ _353_/Z _510_/A2 _515_/B1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_441_ _441_/A1 _441_/A2 _477_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_8_293 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_639_ _639_/D _641_/SETN _641_/CLK T[4] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_639_ _639_/D _641_/SETN _641_/CLK nT[4] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 X_355_ _411_/B _509_/A1 _383_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_4
 XFILLER_1_18 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_424_ _479_/B _555_/A2 _425_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_19_58 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_4_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-X_338_ _345_/B _339_/A2 _342_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+X_338_ _345_/B _324_/B _342_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_407_ _438_/B _555_/A2 _408_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_7_303 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_16_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_16_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_4_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_7_188 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_27_36 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_25_276 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_25_298 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_586_ _588_/A1 _585_/Z _586_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and2_1
-Xfanout39 _628_/Q _584_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
+XFILLER_16_254 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_371_ _579_/A1 _341_/B _340_/Z _371_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or3_2
-XFILLER_13_224 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xfanout39 _627_/Q _347_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
 X_440_ _472_/A1 _440_/A2 _441_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_569_ _623_/Q _569_/A2 _623_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
-XFILLER_9_228 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-X_638_ _638_/D _641_/SETN _641_/CLK T[3] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_638_ _638_/D _641_/SETN _641_/CLK nT[3] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 XFILLER_0_172 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_24_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
-XFILLER_5_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_8_294 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_5_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_354_ _493_/A3 _364_/B _552_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
 X_423_ _378_/Z _394_/Z _446_/B _449_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_2
 X_406_ _351_/I _405_/C _555_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_337_ _417_/B _421_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+XFILLER_11_311 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_585_ _628_/Q _629_/Q _585_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and2_1
-XFILLER_22_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 XFILLER_12_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_370_ _579_/A1 _341_/B _340_/Z _411_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
-X_637_ _637_/D _637_/SETN _641_/CLK T[2] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_637_ _637_/D _637_/SETN _641_/CLK nT[2] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 X_568_ _568_/A1 _568_/A2 _571_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_499_ _499_/A1 _516_/A1 _535_/A2 _499_/A4 _500_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-XFILLER_5_40 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_5_40 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_18_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_353_ _587_/A1 _552_/B _493_/A3 _353_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or3_1
 X_422_ _553_/A1 _467_/A1 _479_/B _553_/A3 _539_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_2
 XFILLER_5_287 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_336_ _322_/Z _409_/A2 _530_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_405_ _345_/B _351_/I _483_/B _405_/C _446_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_1
-XFILLER_23_194 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_11_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_319_ _580_/A2 _584_/A1 _629_/Q _630_/Q _319_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or4_2
-XFILLER_22_93 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_19_220 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_7_135 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_25_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-X_584_ _584_/A1 _584_/A2 _628_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-XFILLER_22_215 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_319_ _525_/A1 _347_/A2 _629_/Q _630_/Q _319_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or4_2
+X_584_ _339_/B _584_/A2 _628_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
 Xfanout19 _367_/ZN _498_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dlyb_1
 XFILLER_0_130 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_567_ _620_/Q _621_/Q _622_/Q _623_/Q _581_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_2
 X_498_ _498_/A1 _553_/B _498_/B _499_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-X_636_ _636_/D _637_/SETN _641_/CLK T[1] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_636_ _636_/D _637_/SETN _641_/CLK nT[1] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 X_421_ _421_/A1 _421_/A2 _421_/B _421_/C _450_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_2
 X_619_ _619_/A1 _618_/Z _619_/B _634_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
 X_352_ _587_/A1 _552_/B _493_/A3 _545_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
 XFILLER_27_104 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_335_ _335_/A1 _335_/A2 _387_/A3 _387_/A4 _409_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
+XFILLER_14_310 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_404_ _493_/A3 _376_/I _524_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
 XFILLER_2_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_24_107 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_2_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-X_318_ _629_/Q _630_/Q _552_/B wire34/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
-XFILLER_3_320 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_25_268 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_23_195 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+Xmax_cap27 wire28/Z _389_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
+XFILLER_2_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X_318_ _629_/Q _588_/B _552_/B wire33/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
+XFILLER_7_136 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_583_ _628_/Q _590_/S _588_/A1 _587_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-XFILLER_22_238 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_21_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_566_ _622_/Q _623_/Q _568_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-X_497_ wire34/Z _479_/B _486_/B _497_/B2 _535_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-X_635_ _635_/D wire51/Z _641_/CLK T[0] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
+X_497_ wire33/Z _479_/B _486_/B _497_/B2 _535_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+X_635_ _635_/D wire50/Z _641_/CLK nT[0] VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffsnq_2
 X_420_ _421_/B _420_/A2 _421_/C _555_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_351_ _351_/I _548_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_27_138 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_27_138 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_618_ _607_/Z _618_/A2 _617_/Z _618_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor3_1
 X_549_ _549_/A1 _549_/A2 _549_/A3 _549_/A4 _549_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__and4_1
-XFILLER_25_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_25_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
 X_334_ _614_/A1 _634_/Q _387_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_403_ _353_/Z _405_/C _541_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_24_119 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_2_54 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-Xmax_cap28 wire29/Z _389_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_4
-X_317_ _580_/A2 _584_/A1 _629_/Q _507_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
+XFILLER_1_270 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_317_ _525_/A1 _347_/A2 _629_/Q _507_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
+XFILLER_20_177 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 Xclkbuf_2_2__f_clk clkbuf_0_clk/Z _646_/CLK VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
-XFILLER_11_122 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_582_ _590_/S _588_/A1 _584_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+XFILLER_17_84 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_4_107 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_15_291 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_565_ _622_/Q _565_/A2 _622_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-X_634_ _634_/D _634_/RN _650_/CLK _634_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
+X_634_ _634_/D _634_/RN _646_/CLK _634_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
+XFILLER_12_272 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_12_261 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_496_ _374_/B _376_/I _497_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_10_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_350_ _411_/B _364_/B _351_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_4
@@ -2591,243 +2567,240 @@ X_479_ _553_/B _503_/A1 _479_/B _482_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7
 X_548_ _548_/A1 _479_/B _548_/B1 _417_/B _549_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
 X_333_ _633_/Q _333_/A2 _333_/A3 _333_/A4 _387_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
 X_402_ _411_/B _509_/A1 _411_/A2 _405_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_2
-XFILLER_1_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_23_142 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_1_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_316_ _345_/B _339_/B _552_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_2
 XFILLER_7_319 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_20_134 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_22_85 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_7_105 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_22_85 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_650_ _650_/D _650_/RN _650_/CLK _650_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_581_ _581_/A1 _581_/A2 _581_/B _588_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_2
+XFILLER_13_229 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_564_ _622_/Q _565_/A2 _569_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_633_ _633_/D _634_/RN _650_/CLK _633_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_495_ _544_/A1 _553_/B _438_/B _498_/B _516_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+XFILLER_5_236 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_616_ _616_/A1 _611_/B _616_/B _616_/C _618_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai211_1
 X_478_ _477_/B _453_/Z _639_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_547_ _547_/A1 _547_/A2 _547_/A3 _547_/A4 _551_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-XFILLER_25_96 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_332_ _333_/A2 _333_/A3 _333_/A4 _365_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_401_ _383_/B _371_/Z _503_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-XFILLER_17_151 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_315_ _633_/Q _614_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+Xwire50 wire50/I wire50/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 XFILLER_0_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-X_580_ _626_/Q _580_/A2 _581_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
+X_580_ _626_/Q _627_/Q _581_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_563_ _590_/S _568_/A1 _565_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_632_ _632_/D wire48/Z _646_/CLK _632_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_632_ _632_/D wire47/Z _646_/CLK _632_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_494_ _487_/Z _494_/A2 _494_/A3 _494_/A4 _500_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
+XFILLER_8_234 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_26_311 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_615_ _634_/Q _619_/A1 _619_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_546_ _530_/B _534_/B _524_/B _546_/B2 _547_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
 X_477_ _426_/Z _450_/Z _477_/B _637_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-XFILLER_5_204 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_5_237 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_331_ _632_/Q _328_/B _333_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+X_331_ _632_/Q _347_/B _333_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+Xrebuffer60 _347_/A1 _345_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
 X_400_ _345_/B _506_/C _411_/B _364_/B _483_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_2
 XFILLER_20_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_529_ _529_/A1 _529_/A2 _533_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+XFILLER_23_133 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_314_ _632_/Q _599_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_9_192 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-Xwire51 wire51/I wire51/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 XFILLER_26_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_25_228 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_6_140 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_6_195 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-X_631_ _631_/D wire48/Z _646_/CLK _631_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+XFILLER_6_195 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_3_132 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_15_261 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_631_ _631_/D wire47/Z _646_/CLK _631_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_562_ _621_/Q _562_/A2 _621_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xnor2_1
 X_493_ _417_/B _493_/A2 _493_/A3 _494_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-XFILLER_12_286 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_12_220 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_614_ _614_/A1 _619_/A1 _614_/B1 _614_/B2 _633_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai22_1
 X_476_ _477_/B _450_/Z _636_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
-X_545_ _545_/A1 _461_/B _378_/Z _545_/B2 _526_/B wire34/Z _547_/A3 VPWR VPWR VGND
+X_545_ _545_/A1 _461_/B _378_/Z _545_/B2 _526_/B wire33/Z _547_/A3 VPWR VPWR VGND
 + VGND gf180mcu_fd_sc_mcu7t5v0__aoi222_1
 X_330_ _335_/A1 _335_/A2 _384_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-Xrebuffer61 _347_/A1 _345_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
-X_528_ _528_/A1 _528_/A2 _528_/A3 _528_/A4 _533_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
+Xrebuffer61 _347_/B _324_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
 X_459_ _514_/A2 _469_/B _518_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_23_167 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_528_ _528_/A1 _528_/A2 _528_/A3 _528_/A4 _533_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
 XFILLER_11_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_313_ _631_/Q _599_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_19_248 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_7_119 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_19_204 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_19_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_15_251 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_561_ _620_/Q _621_/Q _568_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_630_ _630_/D _630_/RN _630_/CLK _630_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_2
 X_492_ _552_/B _438_/B _492_/A3 _494_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 XFILLER_8_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_613_ _619_/A1 _613_/A2 _614_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_14_45 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_23_316 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_475_ _453_/Z _475_/A2 _477_/B _635_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
 X_544_ _544_/A1 _544_/A2 _544_/A3 _544_/B _550_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
-XFILLER_25_88 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_25_66 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_389_ _491_/A2 _389_/A2 _509_/A1 _509_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
 X_527_ _527_/A1 _541_/B _527_/B _528_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_458_ _506_/C _506_/B _469_/B _499_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-XFILLER_9_320 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_2_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_23_135 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_11_319 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_312_ _648_/Q _609_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-XFILLER_9_172 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_18_293 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_20_127 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_24_241 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_17_34 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 XFILLER_3_189 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_0_70 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_21_222 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_0_70 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_560_ _620_/Q _590_/S _620_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
-X_491_ _580_/A2 _491_/A2 _348_/Z _491_/B2 _492_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+X_491_ _525_/A1 _491_/A2 _348_/Z _491_/B2 _492_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
 XFILLER_0_104 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_612_ _616_/C _616_/A1 _611_/B _613_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_543_ _319_/Z _483_/B _546_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_474_ _474_/A1 _474_/A2 _475_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_4_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_23_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_26_177 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_64
 XFILLER_14_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_526_ _545_/A1 _544_/A2 _544_/A3 _526_/B _528_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
 XFILLER_9_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_1_276 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_23_125 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_388_ _454_/A1 _504_/A1 _545_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
+XFILLER_9_321 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_457_ _556_/A1 _502_/A2 _537_/A1 _551_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_311_ _629_/Q _587_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__inv_2
 X_509_ _509_/A1 _509_/A2 _509_/B _510_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
 XFILLER_9_184 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_8_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_0_308 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_3_124 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_3_124 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_3_113 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_24_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+XFILLER_15_275 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_15_253 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_490_ _493_/A2 _493_/A3 _491_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_0_138 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 Xclkbuf_2_3__f_clk clkbuf_0_clk/Z _650_/CLK VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
+XFILLER_5_219 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_7_282 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_611_ _616_/C _616_/A1 _611_/B _614_/B1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
 X_473_ _473_/A1 _473_/A2 _500_/A1 _473_/A4 _474_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
 X_542_ _542_/A1 _527_/B _542_/B _550_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+XFILLER_26_123 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_26_101 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_14_307 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_387_ _387_/A1 _387_/A2 _387_/A3 _387_/A4 _504_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-X_525_ _580_/A2 _552_/C _544_/B _528_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
+X_525_ _525_/A1 _552_/C _544_/B _528_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_456_ _544_/A3 _524_/A3 _536_/B _537_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_310_ _345_/B _579_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__inv_2
 X_508_ _508_/I _517_/B2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkinv_1
 X_439_ _439_/A1 _439_/A2 _440_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+Xwire44 wire44/I wire44/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 XFILLER_22_69 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_27_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_24_287 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_3_103 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+Xwire33 wire33/I wire33/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
+XFILLER_27_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_17_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_8_217 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_14_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_21_246 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_14_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_610_ _648_/Q _608_/Z _611_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
-X_541_ _544_/B _524_/B _541_/B _550_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
 X_472_ _472_/A1 _551_/A2 _533_/A1 _474_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
-XFILLER_1_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X_541_ _544_/B _524_/B _541_/B _550_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+Xrebuffer54 _367_/A3 _454_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
+XFILLER_1_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_524_ _509_/B _541_/B _524_/A3 _524_/B _528_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_1
-XFILLER_2_18 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_386_ _432_/A1 _465_/A1 _556_/A1 _386_/A4 _426_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
 X_455_ _462_/B _498_/B _501_/B1 _553_/A1 _502_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-XFILLER_23_127 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-Xwire45 wire45/I wire45/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
-Xwire34 wire34/I wire34/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__clkbuf_1
-X_369_ _630_/Q _507_/A1 _374_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_507_ _507_/A1 _538_/A2 _524_/A3 _508_/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
+X_369_ _588_/B _507_/A1 _374_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_3_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_438_ _378_/Z _553_/B _438_/B _439_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
 XFILLER_22_37 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_10_196 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_0_51 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_24_233 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_26_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_471_ _518_/A2 _471_/A2 _471_/A3 _537_/A2 _473_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
 X_540_ _533_/Z _540_/A2 _540_/A3 _644_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
-XFILLER_4_298 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-Xrebuffer55 _365_/Z _454_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
-XFILLER_6_72 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+Xrebuffer55 _365_/Z _367_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
+XFILLER_17_147 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_454_ _454_/A1 _454_/A2 _454_/A3 _501_/B1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_4
-XFILLER_1_268 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_385_ _553_/A3 _446_/B _386_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_523_ _523_/A1 _523_/A2 _523_/A3 _523_/A4 _643_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor4_1
+XFILLER_23_106 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_7_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-X_506_ _580_/A2 _552_/C _506_/B _506_/C _515_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+X_506_ _525_/A1 _552_/C _506_/B _506_/C _515_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_1
 X_437_ _437_/A1 _549_/A2 _437_/A3 _472_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 X_368_ _542_/B _467_/A1 _465_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+XFILLER_24_289 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_15_212 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_3_105 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_2_193 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_2_171 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_12_259 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_0_52 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+XFILLER_12_204 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 XFILLER_22_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 X_599_ _599_/A1 _599_/A2 _599_/B _608_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-XFILLER_4_266 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_4_299 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_470_ _544_/A2 _469_/B _537_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 Xrebuffer56 _322_/Z _454_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
 X_384_ _321_/Z _384_/A2 _365_/Z _384_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
 X_453_ _426_/Z _450_/Z _453_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or2_2
 X_522_ _547_/A1 _522_/A2 _522_/A3 _523_/A4 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
 XFILLER_6_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-X_367_ _321_/Z _454_/A2 _365_/Z _367_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
+X_367_ _321_/Z _454_/A2 _367_/A3 _367_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
 X_505_ _505_/A1 _544_/A1 _522_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_436_ _553_/A1 _446_/B _437_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_24_213 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+Xwire47 wire47/I wire47/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
+XFILLER_6_158 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
 X_419_ _553_/A1 _417_/B _529_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_0_86 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_7_220 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_15_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 XFILLER_4_278 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_598_ _599_/A1 _619_/A1 _598_/B _631_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-Xrebuffer57 _584_/A1 _339_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
+XFILLER_19_190 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xrebuffer57 _347_/A2 _339_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
+XFILLER_6_74 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_22_311 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_15_50 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_452_ _426_/Z _477_/B _450_/Z _641_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand3_1
-X_521_ _417_/B _531_/A1 _498_/B _410_/I _522_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-X_383_ wire29/Z _483_/A2 _383_/B _553_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_4
-XFILLER_16_193 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_6_307 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
-XFILLER_13_130 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X_521_ _417_/B _536_/A1 _498_/B _410_/I _522_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+X_383_ wire28/Z _483_/A2 _383_/B _553_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi21_4
+XFILLER_16_171 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_366_ _454_/A2 _454_/A3 _505_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_504_ _504_/A1 _504_/A2 _515_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
+XFILLER_9_156 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_435_ _544_/A3 _541_/B _553_/B _549_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-Xwire48 wire48/I wire48/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
-XFILLER_10_188 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_2_310 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_349_ _629_/Q _349_/A2 _349_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_4
 X_418_ _410_/I _531_/A4 _547_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-XFILLER_24_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_24_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_7_254 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_597_ _619_/A1 _596_/Z _598_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-Xrebuffer58 _627_/Q _580_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
+Xrebuffer58 _627_/Q _525_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
 X_520_ _520_/A1 _520_/A2 _520_/A3 _520_/A4 _523_/A3 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand4_1
-X_649_ _649_/D wire48/Z _650_/CLK _650_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
-X_451_ _477_/B _450_/Z _640_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
+X_649_ _649_/D _650_/RN _650_/CLK _650_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_382_ _389_/A2 _383_/B _534_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_2
+X_451_ _477_/B _450_/Z _640_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 X_365_ _365_/A1 _614_/A1 _365_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
-XFILLER_13_142 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_503_ _503_/A1 _414_/Z _504_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 X_434_ _553_/A3 _548_/B1 _553_/B _437_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-XFILLER_8_190 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
-XFILLER_27_256 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_348_ _349_/A2 _587_/A1 _348_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_2
-X_417_ _553_/A1 _542_/B _393_/Z _417_/B _421_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_2
-XFILLER_2_163 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X_417_ _553_/A1 _542_/B _393_/Z _417_/B _421_/C VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai31_4
 XFILLER_9_42 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_20_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
-XFILLER_4_203 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_596_ _589_/Z _594_/Z _596_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
 XFILLER_4_247 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 XFILLER_26_107 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+Xrebuffer59 _630_/Q _588_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
 XFILLER_20_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-Xrebuffer59 _328_/B _339_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_8
 X_450_ _450_/A1 _450_/A2 _450_/A3 _555_/C _450_/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__or4_2
 X_381_ _378_/Z _479_/B _556_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_648_ _648_/D wire48/I _650_/CLK _648_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_648_ _648_/D wire47/I _650_/CLK _648_/Q VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_579_ _579_/A1 _576_/Z _627_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__xor2_1
+XFILLER_10_305 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_433_ _450_/A1 _555_/C _450_/A3 _441_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_1
 X_502_ _502_/A1 _502_/A2 _523_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
-X_364_ wire29/Z _483_/A2 _364_/B _411_/B _542_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_4
-X_347_ _347_/A1 _584_/A1 _347_/B _349_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
+XFILLER_6_309 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+Xwire28 wire28/I wire28/Z VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
+X_364_ wire28/Z _483_/A2 _364_/B _411_/B _542_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__aoi211_4
+XFILLER_3_66 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_10_168 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_8_191 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X_347_ _347_/A1 _347_/A2 _347_/B _349_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_2
 X_416_ _421_/A1 _421_/A2 _416_/B _551_/A1 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__oai21_1
-XFILLER_24_238 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_5_161 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_2_164 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+Xload_slew51 _650_/RN wire50/I VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_2
 Xfanout6 _396_/ZN _438_/B VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__buf_1
 X_595_ _589_/Z _594_/Z _604_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_1
 XFILLER_20_53 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+XFILLER_22_303 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+XFILLER_19_182 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 XFILLER_13_2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
-XFILLER_15_42 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_4
 X_380_ _454_/A1 _384_/A2 _454_/A3 _380_/ZN VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor3_2
-X_647_ _647_/D wire48/I _650_/CLK _648_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+X_647_ _647_/D wire47/I _650_/CLK _648_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
 X_578_ _576_/Z _578_/A2 _626_/D VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nand2_1
 XFILLER_0_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 .ends
@@ -2837,10 +2810,10 @@ XFILLER_0_240 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_32
 Xdac_5_3_switch_0 dac_5_3_switch_0/nb0 dac_5_3_switch_0/nb1 dac_5_3_switch_0/nb2 dac_5_3_switch_0/nb3
 + dac_5_3_switch_0/nb4 dac_5_3_switch_0/nt0 dac_5_3_switch_0/nt1 dac_5_3_switch_0/nt2
 + dac_5_3_switch_0/nt3 dac_5_3_switch_0/nt4 dac_5_3_switch_0/nt5 dac_5_3_switch_0/nt6
-+ dac_5_3_switch_0/VDD_SW ua[0] VGND dac_5_3_switch
-Xtt_um_modulator_0 dac_5_3_switch_0/nb0 dac_5_3_switch_0/nb1 dac_5_3_switch_0/nb2
-+ dac_5_3_switch_0/nb3 dac_5_3_switch_0/nb4 dac_5_3_switch_0/nt0 dac_5_3_switch_0/nt1
-+ dac_5_3_switch_0/nt2 dac_5_3_switch_0/nt3 dac_5_3_switch_0/nt4 dac_5_3_switch_0/nt5
-+ dac_5_3_switch_0/nt6 clk ui_in[0] ui_in[1] rst_n VDPWR VGND tt_um_modulator
++ VDPWR ua[0] VGND dac_5_3_switch
+Xtt_um_modulator_0 clk ui_in[0] ui_in[1] dac_5_3_switch_0/nb0 dac_5_3_switch_0/nb1
++ dac_5_3_switch_0/nb2 dac_5_3_switch_0/nb3 dac_5_3_switch_0/nb4 dac_5_3_switch_0/nt0
++ dac_5_3_switch_0/nt1 dac_5_3_switch_0/nt2 dac_5_3_switch_0/nt3 dac_5_3_switch_0/nt4
++ dac_5_3_switch_0/nt5 dac_5_3_switch_0/nt6 rst_n VDPWR VGND tt_um_modulator
 .ends
 

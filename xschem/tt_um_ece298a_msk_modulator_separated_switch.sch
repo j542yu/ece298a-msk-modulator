@@ -6,7 +6,7 @@ V {}
 S {}
 E {}
 C {dac_5_3_switch.sym} 680 -370 0 0 {name=x1}
-C {tt_um_modulator_no_parax.sym} 270 -330 0 0 {name=x2}
+C {tt_um_modulator.sym} 270 -330 0 0 {name=x2}
 C {lab_pin.sym} 430 -480 0 1 {name=p5 sig_type=std_logic lab=nb0}
 C {lab_pin.sym} 430 -450 0 1 {name=p6 sig_type=std_logic lab=nb1}
 C {lab_pin.sym} 430 -420 0 1 {name=p7 sig_type=std_logic lab=nb2}
