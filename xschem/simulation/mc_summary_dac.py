@@ -2,9 +2,9 @@
 """Summarise Monte Carlo DNL/INL from run_mc.sh output.
 
 Usage (from xschem/simulation):
-  python3 mc_summary.py                          # reads mc_mm/mc_* (mismatch-only run)
-  python3 mc_summary.py 'mc_all/mc_*' --vref 3.3 --dnl-spec 0.5 --inl-spec 1.0 \
-          --csv mc_runs.csv --md mc_summary.md --plot
+  python3 mc_summary_dac.py                          # reads mc_dac_all/mc_*
+  python3 mc_summary_dac.py 'mc_dac_all/mc_*' --vref 3.3 --dnl-spec 0.5 --inl-spec 1.0 \
+          --csv mc_dac_runs.csv --md mc_summary_dac.md --plot
 
 Reuses load() and linearity() from dnl_inl.py (or dac_linearity.py) in the
 same directory, so every run is analysed exactly like a single-file run.
@@ -24,13 +24,13 @@ METRICS = [("dnl_max", "max abs DNL", "dnl"), ("inl_bf_max", "max abs INL best-f
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pattern", nargs="?", default="mc_mm/mc_*")
+    ap.add_argument("pattern", nargs="?", default="mc_dac_all/mc_*")
     ap.add_argument("--vref", type=float, default=3.3)
     ap.add_argument("--dnl-spec", type=float, default=0.5)
     ap.add_argument("--inl-spec", type=float, default=1.0)
     ap.add_argument("--csv", help="write one row per run")
     ap.add_argument("--md", help="write the summary table as Markdown")
-    ap.add_argument("--plot", action="store_true", help="save mc_dnl_inl.png and mc_hist.png")
+    ap.add_argument("--plot", action="store_true", help="save mc_dac_dnl_inl.png and mc_dac_hist.png")
     a = ap.parse_args()
 
     files = sorted((f for f in glob.glob(a.pattern) if re.search(r"mc_\d+$", f)),
@@ -115,14 +115,14 @@ def main():
             ax.grid(alpha=0.3)
             for k in range(32, 256, 32):
                 ax.axvline(k, color="grey", lw=0.4, ls=":")
-        fig.tight_layout(); fig.savefig("mc_dnl_inl.png", dpi=150)
+        fig.tight_layout(); fig.savefig("mc_dac_dnl_inl.png", dpi=150)
         fig, axs = plt.subplots(1, 2, figsize=(9, 3.2))
         for ax, (key, label, kind) in zip(axs, METRICS[:2]):
             ax.hist([r[key] for _, r in runs], bins=25)
             ax.axvline(spec[kind], color="red", ls="--", lw=1)
             ax.set_xlabel(f"{label} (LSB)"); ax.set_ylabel("runs")
-        fig.tight_layout(); fig.savefig("mc_hist.png", dpi=150)
-        print("saved mc_dnl_inl.png, mc_hist.png")
+        fig.tight_layout(); fig.savefig("mc_dac_hist.png", dpi=150)
+        print("saved mc_dac_dnl_inl.png, mc_dac_hist.png")
 
 
 if __name__ == "__main__":

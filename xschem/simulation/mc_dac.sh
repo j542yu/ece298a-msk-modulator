@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# monte_carlo.sh [N] [mode]: Monte Carlo of the DAC DC sweep at TT, 27 C, 3.3 V.
+# mc_dac.sh [N] [mode]: Monte Carlo of the DAC DC sweep at TT, 27 C, 3.3 V.
 #   mode = mm   : mismatch only     (sw_stat_global=0, sw_stat_mismatch=1)  [default]
 #          glob : global only       (sw_stat_global=1, sw_stat_mismatch=0)
 #          all  : both, most realistic (PDK default)
@@ -7,10 +7,10 @@
 # mc_skew stays at the PDK default; it scales all random parameters.
 # 
 # Usage for 200 runs:
-# bash monte_carlo.sh 200 mm     # mismatch only (default): sw_stat_global=0, sw_stat_mismatch=1
-# bash monte_carlo.sh 200 all    # both on (PDK default)
-# bash monte_carlo.sh 200 glob   # global only
-# python3 mc_summary.py 'mc_mm/mc_*' --plot --md mc_mm.md
+# bash mc_dac.sh 200 mm     # mismatch only (default): sw_stat_global=0, sw_stat_mismatch=1
+# bash mc_dac.sh 200 all    # both on (PDK default)
+# bash mc_dac.sh 200 glob   # global only
+# python3 mc_dac_summary.py 'mc_dac_all/mc_*' --plot --md mc_dac_all.md
 
 set -e
 N=${1:-200}
@@ -22,7 +22,7 @@ case $MODE in
   all)  G=1; M=1 ;;
   *) echo "mode must be mm, glob or all"; exit 1 ;;
 esac
-OUT=mc_$MODE
+OUT=mc_dac_$MODE
 mkdir -p $OUT
 rm -f $OUT/mc_* $OUT/log_*
 
