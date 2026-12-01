@@ -9,19 +9,19 @@ END COMPONENTS
 PINS 16 ;
     - clk + NET clk + DIRECTION INPUT + USE SIGNAL
       + PORT
-        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 351700 239000 ) N ;
     - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
       + PORT
-        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 337000 239000 ) N ;
     - data_in + NET data_in + DIRECTION INPUT + USE SIGNAL
       + PORT
-        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 322300 239000 ) N ;
     - enable + NET enable + DIRECTION INPUT + USE SIGNAL
       + PORT
-        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 307600 239000 ) N ;
     - T[6] + NET T[6] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
