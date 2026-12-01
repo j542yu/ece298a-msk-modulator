@@ -84,7 +84,7 @@ BT6 T_ideal[6] 0 V = v(code) > 223.5 ? v(vhi) : 0
 
 * expanding   symbol:  dac_5_3_switch_parax.sym # of pins=15
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_switch_parax.sym
-.include ../../mag/spice/dac_5_3_switch_parax.spice
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/dac_5_3_switch_parax.spice
 
 * expanding   symbol:  dac_5_3.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3.sym

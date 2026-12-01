@@ -2,6 +2,7 @@
 # run_corners.sh: process x temperature x supply corners for the DAC
 set -e
 mkdir -p corners
+cp .spiceinit corners/ 2>/dev/null || true
 for c in tt ss ff; do
   case $c in
     tt) mos=typical; res=res_typical ;;
@@ -14,7 +15,7 @@ for c in tt ss ff; do
     sed -e "s/sm141064.ngspice typical\s*$/sm141064.ngspice $mos/" \
         -e "s/sm141064.ngspice res_typical\s*$/sm141064.ngspice $res/" \
         -e '/^\.control/,/^\.endc/d' -e '/^\.end\s*$/d' \
-        tb_dac_ron_switch.spice > $f
+        /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/tb_dac_5_3_switch_parax.spice > $f
     cat >> $f <<EOF
 .temp $t
 .control
@@ -23,12 +24,12 @@ for c in tt ss ff; do
   foreach v 3.0 3.3 3.6
     alter Vhi dc = \$v
     dc Vcode 0 255 1
-    wrdata ${c}_T${t}_V\$v v(dac_sch_out) v(dac_parax_out)
+    wrdata corners/${c}_T${t}_V\$v v(dac_parax_out)
   end
 .endc
 .end
 EOF
-    (cd corners && ngspice -b $(basename $f) > log_${c}_T${t}.txt 2>&1)
+    (ngspice -b $f > ${f%.spice}.log 2>&1)
   done
 done
 echo "done: $(ls corners | grep -c _V) result files in corners/"
