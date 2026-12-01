@@ -9,7 +9,9 @@ ROUT_DAC net3 VIN 5100 m=1
 XC2 net2 net1 cap_mim_2f0fF c_width=27.4e-6 c_length=27.4e-6 m=1
 VIN VIN GND 1.65
 VDD VDD GND 3.3
-VREF VREF GND 1.65
+XR4 VREF VDD GND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR5 VREF GND GND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XC3 GND VREF cap_mim_2f0fF c_width=54.8e-6 c_length=27.4e-6 m=1
 **** begin user architecture code
 
 .option wnflag=1

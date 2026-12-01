@@ -10,8 +10,10 @@ XR2 b net1 GND ppolyf_u_1k r_width=2e-6 r_length=13.4e-6 m=1
 XR3 net1 net2 GND ppolyf_u_1k r_width=2e-6 r_length=10e-6 m=1
 VDD VDD GND 3.3
 ROUT_DAC net2 VIN 5100 m=1
-VREF VREF GND 1.65
 XC2 net1 b cap_mim_2f0fF c_width=27.4e-6 c_length=27.4e-6 m=1
+XR4 VREF VDD GND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR5 VREF GND GND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XC3 GND VREF cap_mim_2f0fF c_width=54.8e-6 c_length=27.4e-6 m=1
 **** begin user architecture code
 
 .include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice

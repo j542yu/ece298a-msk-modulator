@@ -71,10 +71,10 @@ and 1.65 - (2/3)*(3.3 - 1.65) = 0.165V for Vin = 3.3V
 From tb_dac_rout.sch, found that ROUT_DAC = 5.1k
 so by setting XR3 ~= 5k and XR2 ~= 6.7k gives G ~= 0.66} 530 -1050 0 0 0.3 0.3 { layer=14}
 T {No. of Data Rows : 316
-fu                    =  8.887626e+07
-phu                 =  -9.799642e+01
-(180 + phu) = 8.200358e+01
-t5m                 =  2.441879e+01} 1470 -730 0 0 0.3 0.3 { layer=6}
+fu                  =  8.246182e+07
+phu                 =  -9.673142e+01
+(180 + phu) = 8.326858e+01
+t5m                 =  2.369174e+0} 1470 -730 0 0 0.3 0.3 { layer=6}
 N 320 -910 320 -890 {
 lab=VDD}
 N 230 -910 230 -890 {
@@ -109,14 +109,30 @@ N 140 -1180 180 -1180 {
 lab=#net2}
 N 40 -1180 80 -1180 {
 lab=VIN}
-N 130 -910 130 -890 {
-lab=VREF}
 N 270 -1500 270 -1360 {
 lab=#net1}
 N 330 -1500 330 -1360 {
 lab=b}
+N 130 -1100 290 -1100 {
+lab=VREF}
+N 180 -1100 180 -1090 {
+lab=VREF}
+N 160 -1040 160 -1030 {
+lab=GND}
+N 240 -1120 240 -1100 {
+lab=VREF}
+N 290 -1100 320 -1100 {
+lab=VREF}
+N 50 -1100 70 -1100 {
+lab=VDD}
+N 40 -1100 50 -1100 {
+lab=VDD}
+N 310 -1040 310 -1020 {
+lab=GND}
+N 440 -1030 440 -1020 {
+lab=GND}
 C {op_amp.sym} 410 -1140 0 0 {name=x1}
-C {gnd.sym} 440 -1030 0 0 {name=l1 lab=GND}
+C {gnd.sym} 440 -1020 0 0 {name=l1 lab=GND}
 C {lab_pin.sym} 730 -1140 0 1 {name=p1 sig_type=std_logic lab=VOUT}
 C {lab_pin.sym} 40 -1180 0 0 {name=p2 lab=VIN}
 C {title.sym} 180 -60 0 0 {name=l2 author="Judy Yu, Gracia Xia"}
@@ -147,7 +163,7 @@ C {isource.sym} 380 -1310 2 1 {name=Ip value="dc 0 ac 0"}
 C {lab_pin.sym} 380 -1340 0 0 {name=p4 lab=b}
 C {gnd.sym} 380 -1280 0 0 {name=l5 lab=GND}
 C {lab_pin.sym} 560 -1120 0 0 {name=p6 lab=a}
-C {code_shown.sym} 970 -1290 0 0 {name=LOOP_GAIN only_toplevel=false value=".option wnflag=1
+C {code.sym} 970 -1290 0 0 {name=AC_TEST only_toplevel=false value=".option wnflag=1
 
 .control
 ac dec 50 1k 2G
@@ -203,16 +219,36 @@ device=resistor
 m=1}
 C {gnd.sym} 210 -1160 0 0 {name=l6 lab=GND}
 C {gnd.sym} 300 -1340 0 0 {name=l7 lab=GND}
-C {vsource.sym} 130 -860 0 0 {name=VREF value=1.65 savecurrent=false}
-C {gnd.sym} 130 -830 0 0 {name=l8 lab=GND}
-C {lab_pin.sym} 130 -910 0 1 {name=p7 sig_type=std_logic lab=VREF}
-C {lab_pin.sym} 320 -1100 0 0 {name=p9 sig_type=std_logic lab=VREF}
 C {launcher.sym} 710 -170 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_op_amp_ac.raw ac"
 }
 C {symbols/cap_mim_2f0fF.sym} 300 -1500 3 0 {name=C2
 W=27.4e-6
+L=27.4e-6
+model=cap_mim_2f0fF
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 240 -1120 2 0 {name=p7 sig_type=std_logic lab=VREF}
+C {symbols/ppolyf_u_1k.sym} 100 -1100 3 0 {name=R4
+W=2e-6
+L=40e-6
+model=ppolyf_u_1k
+spiceprefix=X
+m=1}
+C {symbols/ppolyf_u_1k.sym} 160 -1070 2 1 {name=R5
+W=2e-6
+L=40e-6
+model=ppolyf_u_1k
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 40 -1100 0 0 {name=p10 lab=VDD}
+C {gnd.sym} 160 -1030 0 0 {name=l8 lab=GND}
+C {gnd.sym} 140 -1070 0 1 {name=l9 lab=GND}
+C {gnd.sym} 100 -1080 0 1 {name=l10 lab=GND}
+C {gnd.sym} 310 -1020 0 0 {name=l11 lab=GND}
+C {symbols/cap_mim_2f0fF.sym} 310 -1070 2 0 {name=C3
+W=54.8e-6
 L=27.4e-6
 model=cap_mim_2f0fF
 spiceprefix=X

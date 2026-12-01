@@ -57,8 +57,6 @@ N 570 -640 570 -480 {
 lab=#net1}
 N 250 -640 250 -520 {
 lab=#net2}
-N 570 -480 570 -460 {
-lab=#net1}
 N 590 -480 630 -480 {
 lab=#net1}
 N 250 -700 280 -700 {
@@ -83,8 +81,22 @@ N 270 -300 270 -280 {
 lab=VDD}
 N 180 -300 180 -280 {
 lab=VIN}
-N 80 -300 80 -280 {
+N 140 -440 300 -440 {
 lab=VREF}
+N 190 -440 190 -430 {
+lab=VREF}
+N 170 -380 170 -370 {
+lab=GND}
+N 250 -460 250 -440 {
+lab=VREF}
+N 300 -440 330 -440 {
+lab=VREF}
+N 60 -440 80 -440 {
+lab=VDD}
+N 50 -440 60 -440 {
+lab=VDD}
+N 320 -380 320 -360 {
+lab=GND}
 C {title.sym} 180 -60 0 0 {name=l2 author="Judy Yu, Gracia Xia"}
 C {code_shown.sym} 880 -310 0 0 {name=OP only_toplevel=false value=".option wnflag=1
 
@@ -155,13 +167,33 @@ L=27.4e-6
 model=cap_mim_2f0fF
 spiceprefix=X
 m=1}
-C {lab_pin.sym} 330 -440 0 0 {name=p4 sig_type=std_logic lab=VREF}
 C {lab_pin.sym} 270 -300 0 1 {name=p3 sig_type=std_logic lab=VDD}
 C {vsource.sym} 180 -250 0 0 {name=VIN value=1.65 savecurrent=false}
 C {gnd.sym} 180 -220 0 0 {name=l3 lab=GND}
 C {lab_pin.sym} 180 -300 0 1 {name=p8 sig_type=std_logic lab=VIN}
 C {vsource.sym} 270 -250 0 0 {name=VDD value=3.3 savecurrent=false}
 C {gnd.sym} 270 -220 0 0 {name=l4 lab=GND}
-C {vsource.sym} 80 -250 0 0 {name=VREF value=1.65 savecurrent=false}
-C {gnd.sym} 80 -220 0 0 {name=l8 lab=GND}
-C {lab_pin.sym} 80 -300 0 1 {name=p7 sig_type=std_logic lab=VREF}
+C {lab_pin.sym} 250 -460 2 0 {name=p7 sig_type=std_logic lab=VREF}
+C {symbols/ppolyf_u_1k.sym} 110 -440 3 0 {name=R4
+W=2e-6
+L=40e-6
+model=ppolyf_u_1k
+spiceprefix=X
+m=1}
+C {symbols/ppolyf_u_1k.sym} 170 -410 2 1 {name=R5
+W=2e-6
+L=40e-6
+model=ppolyf_u_1k
+spiceprefix=X
+m=1}
+C {lab_pin.sym} 50 -440 0 0 {name=p10 lab=VDD}
+C {gnd.sym} 170 -370 0 0 {name=l8 lab=GND}
+C {gnd.sym} 150 -410 0 1 {name=l9 lab=GND}
+C {gnd.sym} 110 -420 0 1 {name=l10 lab=GND}
+C {gnd.sym} 320 -360 0 0 {name=l11 lab=GND}
+C {symbols/cap_mim_2f0fF.sym} 320 -410 2 0 {name=C3
+W=54.8e-6
+L=27.4e-6
+model=cap_mim_2f0fF
+spiceprefix=X
+m=1}
