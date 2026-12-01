@@ -1,0 +1,9 @@
+magic
+tech gf180mcuD
+magscale 1 5
+timestamp 1796096734
+use nfet_03v3_8BL9PP  nfet_03v3_8BL9PP_0
+timestamp 1796096734
+transform 1 0 313 0 1 275
+box -343 -305 343 305
+<< end >>
