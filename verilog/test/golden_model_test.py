@@ -14,7 +14,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "python_expe
 from rtl_golden_model import *
 
 def get_dut_output(dut):
-    return (int(dut.T.value) << 5) | int(dut.B.value)
+    return (int(dut.nT.value) << 5) | int(dut.nB.value)
 
 def encode_5_3(cos_code):
     cos_out_7_5 = cos_code >> 5

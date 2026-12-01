@@ -41,7 +41,7 @@ DEFAULT_PIN_SIZE = {
 # ============================================================
 
 # Pin names support bus notation:
-#   "B[4:0]" expands to B[4], B[3], ..., B[0]
+#   "nB[4:0]" expands to nB[4], nB[3], ..., nB[0]
 #
 # Each pin has a direction:
 #   INPUT, OUTPUT, INOUT
@@ -57,8 +57,8 @@ PINS = {
     ],
 
     "bottom": [
-        {"name": "T[6:0]", "direction": "OUTPUT"},
-        {"name": "B[4:0]", "direction": "OUTPUT"},
+        {"name": "nT[6:0]", "direction": "OUTPUT"},
+        {"name": "nB[4:0]", "direction": "OUTPUT"},
     ],
 
     "left": [],
@@ -181,8 +181,8 @@ def expand_pin_name(name):
     Expand bus notation into individual pin names.
 
     Examples:
-        B[4:0] -> B[4], B[3], B[2], B[1], B[0]
-        T[0:3] -> T[0], T[1], T[2], T[3]
+        nB[4:0] -> nB[4], nB[3], nB[2], nB[1], nB[0]
+        nT[0:3] -> nT[0], nT[1], nT[2], nT[3]
 
     Non-bus names are returned unchanged.
     """
