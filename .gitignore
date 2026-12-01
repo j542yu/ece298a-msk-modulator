@@ -15,3 +15,6 @@ src/*.json
 **/*.vcd
 **/*_obj_dir
 verilog/test/gate_level_netlist.v
+xschem/simulation/mc_all/
+xschem/simulation/mc_mm/
+xschem/simulation/mc_glob/

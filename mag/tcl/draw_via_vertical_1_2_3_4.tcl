@@ -1,4 +1,11 @@
-paint via1
-paint via2
-paint via3
-box move right 30
+proc via_array {repetitions vias direction distance} {
+
+    for {set a 0} {$a < $repetitions} {incr a} {
+
+        foreach v $vias {
+            paint via$v
+        }
+
+        box move $direction $distance
+    }
+}

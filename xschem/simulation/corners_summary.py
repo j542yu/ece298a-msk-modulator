@@ -2,8 +2,8 @@
 """Compile DNL/INL for every corner run into one table.
 
 Usage (from the simulation directory):
-  python3 corners_table.py                       # reads corners/*_T*_V*
-  python3 corners_table.py 'corners/*_V*' 1 --csv corners.csv --md corners.md
+  python3 corners_summary.py                       # reads corners/*_T*_V*
+  python3 corners_summary.py 'corners/*_V*' 1 --csv corners.csv --md corners.md
 
 Expects run_corners.sh file names: <corner>_T<temp>_V<vhi>, e.g. ss_T125_V3.0.
 Reuses linearity() and load() from DNL/INL script (dnl_inl.py, which must sit

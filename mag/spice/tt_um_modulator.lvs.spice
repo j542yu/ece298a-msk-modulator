@@ -1929,7 +1929,7 @@ X31 ZN A2 a_170_472# VNW pfet_05v0 ad=0.3172p pd=1.74u as=0.44632p ps=2.155u w=1
 **devattr s=12688,348 d=12688,348
 .ends
 
-.subckt tt_um_modulator_no_parax B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6]
+.subckt tt_um_modulator B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6]
 + VGND VPWR clk data_in enable rst_n
 XFILLER_10_317 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__fillcap_8
 X_363_ _491_/A2 _389_/A2 _530_/A2 VPWR VPWR VGND VGND gf180mcu_fd_sc_mcu7t5v0__nor2_4
