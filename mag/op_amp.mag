@@ -1,0 +1,17 @@
+magic
+tech gf180mcuD
+magscale 1 5
+timestamp 1796176198
+<< metal2 >>
+rect 1790 -260 1840 85
+<< metal3 >>
+rect 2030 -225 2065 85
+use diff_pair  diff_pair_0
+timestamp 1796176198
+transform 1 0 30 0 1 85
+box -30 -85 4316 1810
+use mirror_pair  mirror_pair_0
+timestamp 1796176198
+transform 1 0 1493 0 1 -2005
+box 92 -10 1022 1800
+<< end >>

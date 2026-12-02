@@ -1,7 +1,12 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1796097939
+timestamp 1796177963
+<< error_s >>
+rect 19540 19247 19560 19250
+rect 19600 19247 19616 19306
+rect 19540 19000 19560 19174
+rect 19600 19000 19616 19174
 << metal1 >>
 rect 45155 30346 65764 30794
 rect 45155 29857 45603 30346
@@ -2219,6 +2224,14 @@ use dac_5_3_switch  dac_5_3_switch_0
 timestamp 1796097857
 transform -1 0 63252 0 -1 29595
 box -2730 -6950 32790 9025
+use m7  m7_0
+timestamp 1796177963
+transform 1 0 15240 0 1 15580
+box -60 -180 22296 3670
+use op_amp  op_amp_0
+timestamp 1796176198
+transform 1 0 17000 0 1 10500
+box 0 -4030 8692 3790
 use tt_um_modulator  tt_um_modulator_0
 timestamp 1796090519
 transform 1 0 28924 0 1 37060

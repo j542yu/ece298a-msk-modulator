@@ -1,0 +1,30 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796137693
+<< mimcap >>
+rect -2860 2660 2620 2740
+rect -2860 -2660 -2780 2660
+rect 2540 -2660 2620 2660
+rect -2860 -2740 2620 -2660
+<< mimcapcontact >>
+rect -2780 -2660 2540 2660
+<< metal4 >>
+rect -2980 2793 2980 2860
+rect -2980 2740 2830 2793
+rect -2980 -2740 -2860 2740
+rect 2620 -2740 2830 2740
+rect -2980 -2793 2830 -2740
+rect 2918 -2793 2980 2793
+rect -2980 -2860 2980 -2793
+<< via4 >>
+rect 2830 -2793 2918 2793
+<< metal5 >>
+rect 2830 2793 2918 2803
+rect 2830 -2803 2918 -2793
+<< properties >>
+string FIXED_BBOX -2980 -2860 2740 2860
+string gencell cap_mim_2p0fF
+string library gf180mcu
+string parameters w 27.4 l 27.4 val 20.96k carea 25.00 cperi 20.00 class capacitor nx 1 ny 1 dummy 0 square 0 lmin 5.00 wmin 5.00 lmax 100.0 wmax 100.0 dc 0 bconnect 1 tconnect 1
+<< end >>

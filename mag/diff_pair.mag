@@ -1,0 +1,87 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796176198
+<< metal1 >>
+rect 2145 3550 7945 3620
+rect -20 3256 60 3300
+rect 220 3260 288 3360
+rect -20 3200 -10 3256
+rect 46 3200 60 3256
+rect -20 3116 60 3200
+rect -20 3060 -10 3116
+rect 46 3060 60 3116
+rect -20 3040 60 3060
+rect 115 111 288 3260
+rect 220 40 288 111
+rect 8280 3280 8348 3360
+rect 8280 111 8411 3280
+rect 8510 3256 8600 3300
+rect 8510 3200 8520 3256
+rect 8576 3200 8600 3256
+rect 8510 3106 8600 3200
+rect 8510 3050 8520 3106
+rect 8576 3050 8600 3106
+rect 8510 3040 8600 3050
+rect 8280 40 8348 111
+rect 1880 -170 6960 -90
+<< via1 >>
+rect -10 3200 46 3256
+rect -10 3060 46 3116
+rect 8520 3200 8576 3256
+rect 8520 3050 8576 3106
+<< metal2 >>
+rect 1170 3420 7970 3470
+rect 1130 3401 7970 3420
+rect 1130 3400 1160 3401
+rect -20 3256 650 3300
+rect -20 3200 -10 3256
+rect 46 3210 650 3256
+rect 7920 3256 8590 3300
+rect 46 3200 654 3210
+rect -20 3120 654 3200
+rect 7920 3200 8520 3256
+rect 8576 3200 8590 3256
+rect -20 3116 650 3120
+rect -20 3060 -10 3116
+rect 46 3060 650 3116
+rect -20 3040 650 3060
+rect 7920 3106 8590 3200
+rect 7920 3050 8520 3106
+rect 8576 3050 8590 3106
+rect 7920 3040 8590 3050
+rect 352 -70 7250 0
+<< metal3 >>
+rect 834 -40 7720 20
+use diff_pair_sub  diff_pair_sub_0
+timestamp 1796176198
+transform 1 0 0 0 1 0
+box 260 -170 2456 3620
+use diff_pair_sub  diff_pair_sub_1
+timestamp 1796176198
+transform 1 0 1952 0 1 0
+box 260 -170 2456 3620
+use diff_pair_sub  diff_pair_sub_2
+timestamp 1796176198
+transform 1 0 3904 0 1 0
+box 260 -170 2456 3620
+use diff_pair_sub  diff_pair_sub_3
+timestamp 1796176198
+transform 1 0 5856 0 1 0
+box 260 -170 2456 3620
+use pfet_03v3_FG5JXA  pfet_03v3_FG5JXA_0
+timestamp 1796174764
+transform 1 0 4286 0 1 1698
+box -4346 -1810 4346 1810
+<< labels >>
+flabel metal2 352 -70 7250 0 0 FreeSans 1600 0 0 0 M1_D
+port 0 nsew
+flabel metal3 834 -40 7720 20 0 FreeSans 1600 0 0 0 M2_D
+port 1 nsew
+flabel space 470 3550 8096 3620 0 FreeSans 1600 0 0 0 VMINUS
+port 4 nsew
+flabel space 710 -170 7856 -90 0 FreeSans 1600 0 0 0 VPLUS
+port 6 nsew
+flabel metal2 46 3040 650 3300 0 FreeSans 1600 0 0 0 VSS
+port 8 nsew
+<< end >>
