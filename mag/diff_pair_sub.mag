@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1796176198
+timestamp 1796242760
 << metal1 >>
 rect 470 3550 2240 3620
 rect 470 38 540 3550
@@ -25,39 +25,39 @@ rect 352 -70 1390 0
 << metal3 >>
 rect 839 -40 1880 20
 use 1_2_conn_4u  1_2_conn_4u_0
-timestamp 1796174764
+timestamp 1796234453
 transform 1 0 -1236 0 1 3450
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_1
-timestamp 1796174764
+timestamp 1796234453
 transform 1 0 -748 0 1 3450
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_2
-timestamp 1796174764
+timestamp 1796234453
 transform 1 0 -257 0 1 3450
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_3
-timestamp 1796174764
+timestamp 1796234453
 transform 1 0 228 0 1 3450
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_4
-timestamp 1796174764
+timestamp 1796234453
 transform -1 0 3218 0 -1 -50
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_5
-timestamp 1796174764
+timestamp 1796234453
 transform -1 0 2242 0 -1 -50
 box 1822 -930 1898 20
 use 1_3_conn_4u  1_3_conn_4u_0
-timestamp 1796174764
+timestamp 1796234453
 transform -1 0 3460 0 -1 120
 box 1578 -940 1654 160
 use 1_3_conn_4u  1_3_conn_4u_1
-timestamp 1796174764
+timestamp 1796234453
 transform -1 0 2484 0 -1 120
 box 1578 -940 1654 160
-use pfet_03v3_LVJHQ7  pfet_03v3_LVJHQ7_0
-timestamp 1796174764
+use pfet_03v3_LV2LQ7  pfet_03v3_LV2LQ7
+timestamp 1796242713
 transform -1 0 1358 0 -1 1698
 box -1098 -1778 1098 1778
 << labels >>
@@ -69,7 +69,7 @@ flabel metal2 594 3401 2120 3470 0 FreeSans 1600 0 0 0 M1_M2_S
 port 2 nsew
 flabel metal2 352 -70 1390 0 0 FreeSans 1600 0 0 0 M1_D
 port 3 nsew
-flabel space 834 -40 1880 20 0 FreeSans 1600 0 0 0 M2_D
+flabel metal3 839 -40 1880 20 0 FreeSans 1600 0 0 0 M2_D
 port 5 nsew
 flabel metal1 710 -170 2000 -90 0 FreeSans 1600 0 0 0 VPLUS
 port 11 nsew

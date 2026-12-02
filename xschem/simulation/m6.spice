@@ -1,0 +1,6 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/m6.sch
+.subckt m6 OUT VSS n1
+*.PININFO OUT:O VSS:B n1:B
+XM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 m=1
+.ends
+.end

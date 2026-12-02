@@ -109,12 +109,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: dac_switch_inv_28_8             |Circuit 2: dac_switch_inv_28_8             
 -------------------------------------------|-------------------------------------------
-NOT_IN                                     |NOT_IN                                     
+m2_1340_n40#                               |NOT_IN **Mismatch**                        
 IN                                         |IN                                         
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
+Cell pin lists for dac_switch_inv_28_8 and dac_switch_inv_28_8 altered to match.
 Device classes dac_switch_inv_28_8 and dac_switch_inv_28_8 are equivalent.
 Flattening unmatched subcell pfet_03v3_GG55YP in circuit dac_switch_inv_56_16 (0)(1 instance)
 Flattening unmatched subcell nfet_03v3_8BL9PP in circuit dac_switch_inv_56_16 (0)(1 instance)
@@ -133,12 +133,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: dac_switch_inv_56_16            |Circuit 2: dac_switch_inv_56_16            
 -------------------------------------------|-------------------------------------------
-NOT_IN                                     |NOT_IN                                     
+m2_366_n40#                                |NOT_IN **Mismatch**                        
 IN                                         |IN                                         
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
+Cell pin lists for dac_switch_inv_56_16 and dac_switch_inv_56_16 altered to match.
 Device classes dac_switch_inv_56_16 and dac_switch_inv_56_16 are equivalent.
 Flattening unmatched subcell ppolyf_u_1k_93PAWZ in circuit dac_5_3 (0)(1 instance)
 Flattening unmatched subcell ppolyf_u_1k_LP5GLD in circuit dac_5_3 (0)(1 instance)

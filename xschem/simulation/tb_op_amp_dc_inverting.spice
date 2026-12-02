@@ -6,12 +6,12 @@ R1 VOUT net1 500 m=1
 XR2 net1 net2 GND ppolyf_u_1k r_width=2e-6 r_length=13.4e-6 m=1
 XR3 net2 net3 GND ppolyf_u_1k r_width=2e-6 r_length=10e-6 m=1
 ROUT_DAC net3 VIN 5100 m=1
-XC2 net2 net1 cap_mim_2f0fF c_width=27.4e-6 c_length=27.4e-6 m=1
 VIN VIN GND 1.65
 VDD VDD GND 3.3
 XR4 VREF VDD GND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 XR5 VREF GND GND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
-XC3 GND VREF cap_mim_2f0fF c_width=54.8e-6 c_length=27.4e-6 m=1
+XCf net2 net1 GND momcap_1p5_parax
+XCref VREF GND GND momcap_3p0_parax
 **** begin user architecture code
 
 .option wnflag=1
@@ -72,7 +72,6 @@ XXM5 tail vb VDD VDD pfet_03v3 L=0.7u W=288u nf=16 ad='int((nf+1)/2) * W/nf * 0.
 XXM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
-XC1 OUT net1 cap_mim_2f0fF c_width=27.4e-6 c_length=27.4e-6 m=1
 XXM7 OUT vb VDD VDD pfet_03v3 L=0.7u W=1440u nf=80 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
 + pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
 + sa=0 sb=0 sd=0 m=1
@@ -81,7 +80,16 @@ XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u'
 + sa=0 sb=0 sd=0 m=1
 XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
 XR1 net1 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
+x1 net1 OUT VSS momcap_1p5_parax
 .ends
 
+
+* expanding   symbol:  momcap_1p5_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_1p5_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax.spice
+
+* expanding   symbol:  momcap_3p0_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_3p0_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_3p0_parax.spice
 .GLOBAL GND
 .end

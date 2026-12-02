@@ -15,7 +15,7 @@
 set -e
 N=${1:-200}
 MODE=${2:-mm}
-NET=tb_dac_5_3_switch_parax.spice
+NET=tb_analog_top.spice
 case $MODE in
   mm)   G=0; M=1 ;;
   glob) G=1; M=0 ;;
@@ -50,7 +50,8 @@ for i in $(seq 1 $N); do
   set wr_singlescale
   set wr_vecnames
   dc Vcode 0 255 1
-  wrdata $OUT/mc_$i v(dac_parax_out)
+  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
+  wrdata $OUT/mc_$i v(veq)
 .endc
 .end
 EOT

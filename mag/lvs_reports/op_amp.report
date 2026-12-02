@@ -1,0 +1,107 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+Flattening unmatched subcell ppolyf_u_XZJMVZ in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell m8 in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_LVU2Y7 in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_GPRG7D in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell m6 in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_XPLHKA in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell mirror_pair in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_8F9Z4P in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell m7 in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_GG5KCQ in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell m5 in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_GG5K2Q in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell diff_pair in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_FG5JXA in circuit op_amp_no_cap (0)(1 instance)
+Flattening unmatched subcell diff_pair_sub in circuit op_amp_no_cap (0)(4 instances)
+Flattening unmatched subcell pfet_03v3_LV2LQ7 in circuit op_amp_no_cap (0)(4 instances)
+
+Class op_amp_no_cap (0):  Merged 149 parallel devices.
+Class op_amp_no_cap (0):  Merged 3 series devices.
+Class op_amp_no_cap (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: op_amp_no_cap                   |Circuit 2: op_amp_no_cap                   
+-------------------------------------------|-------------------------------------------
+ppolyf_u (1)                               |ppolyf_u (1)                               
+pfet_03v3 (134->7)                         |pfet_03v3 (7)                              
+ppolyf_u_1k (4->1)                         |ppolyf_u_1k (1)                            
+nfet_03v3 (26->4)                          |nfet_03v3 (5->4)                           
+Number of devices: 13                      |Number of devices: 13                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 2 symmetries.
+
+Subcircuit pins:
+Circuit 1: op_amp_no_cap                   |Circuit 2: op_amp_no_cap                   
+-------------------------------------------|-------------------------------------------
+VMINUS                                     |VMINUS                                     
+VPLUS                                      |VPLUS                                      
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+OUT                                        |OUT                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes op_amp_no_cap and op_amp_no_cap are equivalent.
+
+Final result: Circuits match uniquely.
+.

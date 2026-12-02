@@ -71,10 +71,10 @@ and 1.65 - (2/3)*(3.3 - 1.65) = 0.165V for Vin = 3.3V
 From tb_dac_rout.sch, found that ROUT_DAC = 5.1k
 so by setting XR3 ~= 5k and XR2 ~= 6.7k gives G ~= 0.66} 530 -1050 0 0 0.3 0.3 { layer=14}
 T {No. of Data Rows : 316
-fu                  =  8.246182e+07
-phu                 =  -9.673142e+01
-(180 + phu) = 8.326858e+01
-t5m                 =  2.369174e+0} 1470 -730 0 0 0.3 0.3 { layer=6}
+fu                  =  7.846156e+07
+phu                 =  -9.669803e+01
+(180 + phu) = 8.330197e+01
+t5m                 =  2.344260e+01} 1470 -730 0 0 0.3 0.3 { layer=6}
 N 320 -910 320 -890 {
 lab=VDD}
 N 230 -910 230 -890 {
@@ -127,9 +127,11 @@ N 50 -1100 70 -1100 {
 lab=VDD}
 N 40 -1100 50 -1100 {
 lab=VDD}
-N 310 -1040 310 -1020 {
-lab=GND}
 N 440 -1030 440 -1020 {
+lab=GND}
+N 290 -1100 320 -1100 {
+lab=VREF}
+N 310 -1040 310 -1020 {
 lab=GND}
 C {op_amp.sym} 410 -1140 0 0 {name=x1}
 C {gnd.sym} 440 -1020 0 0 {name=l1 lab=GND}
@@ -223,12 +225,6 @@ C {launcher.sym} 710 -170 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_op_amp_ac.raw ac"
 }
-C {symbols/cap_mim_2f0fF.sym} 300 -1500 3 0 {name=C2
-W=27.4e-6
-L=27.4e-6
-model=cap_mim_2f0fF
-spiceprefix=X
-m=1}
 C {lab_pin.sym} 240 -1120 2 0 {name=p7 sig_type=std_logic lab=VREF}
 C {symbols/ppolyf_u_1k.sym} 100 -1100 3 0 {name=R4
 W=2e-6
@@ -246,10 +242,8 @@ C {lab_pin.sym} 40 -1100 0 0 {name=p10 lab=VDD}
 C {gnd.sym} 160 -1030 0 0 {name=l8 lab=GND}
 C {gnd.sym} 140 -1070 0 1 {name=l9 lab=GND}
 C {gnd.sym} 100 -1080 0 1 {name=l10 lab=GND}
+C {momcap_1p5_parax.sym} 300 -1500 3 0 {name=XCf}
+C {gnd.sym} 300 -1480 0 0 {name=l12 lab=GND}
 C {gnd.sym} 310 -1020 0 0 {name=l11 lab=GND}
-C {symbols/cap_mim_2f0fF.sym} 310 -1070 2 0 {name=C3
-W=54.8e-6
-L=27.4e-6
-model=cap_mim_2f0fF
-spiceprefix=X
-m=1}
+C {momcap_3p0_parax.sym} 310 -1070 0 0 {name=XCref}
+C {gnd.sym} 290 -1070 0 1 {name=l13 lab=GND}

@@ -1,0 +1,46 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+Flattening unmatched subcell pfet_03v3_FG5JXA in circuit diff_pair (0)(1 instance)
+Flattening unmatched subcell diff_pair_sub in circuit diff_pair (0)(4 instances)
+Flattening unmatched subcell pfet_03v3_LV2LQ7 in circuit diff_pair (0)(4 instances)
+
+Class diff_pair (0):  Merged 30 parallel devices.
+Subcircuit summary:
+Circuit 1: diff_pair                       |Circuit 2: diff_pair                       
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (34->4)                          |pfet_03v3 (4)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 2 symmetries.
+
+Subcircuit pins:
+Circuit 1: diff_pair                       |Circuit 2: diff_pair                       
+-------------------------------------------|-------------------------------------------
+VMINUS                                     |VMINUS                                     
+M2_D                                       |M2_D                                       
+VPLUS                                      |VPLUS                                      
+M1_M2_S                                    |M1_M2_S                                    
+M1_D                                       |M1_D                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes diff_pair and diff_pair are equivalent.
+
+Final result: Circuits match uniquely.
+.

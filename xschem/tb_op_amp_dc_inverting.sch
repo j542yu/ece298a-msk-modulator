@@ -161,12 +161,6 @@ device=resistor
 m=1}
 C {gnd.sym} 220 -500 0 0 {name=l6 lab=GND}
 C {gnd.sym} 310 -680 0 0 {name=l7 lab=GND}
-C {symbols/cap_mim_2f0fF.sym} 310 -840 3 0 {name=C2
-W=27.4e-6
-L=27.4e-6
-model=cap_mim_2f0fF
-spiceprefix=X
-m=1}
 C {lab_pin.sym} 270 -300 0 1 {name=p3 sig_type=std_logic lab=VDD}
 C {vsource.sym} 180 -250 0 0 {name=VIN value=1.65 savecurrent=false}
 C {gnd.sym} 180 -220 0 0 {name=l3 lab=GND}
@@ -191,9 +185,7 @@ C {gnd.sym} 170 -370 0 0 {name=l8 lab=GND}
 C {gnd.sym} 150 -410 0 1 {name=l9 lab=GND}
 C {gnd.sym} 110 -420 0 1 {name=l10 lab=GND}
 C {gnd.sym} 320 -360 0 0 {name=l11 lab=GND}
-C {symbols/cap_mim_2f0fF.sym} 320 -410 2 0 {name=C3
-W=54.8e-6
-L=27.4e-6
-model=cap_mim_2f0fF
-spiceprefix=X
-m=1}
+C {momcap_1p5_parax.sym} 310 -840 3 0 {name=XCf}
+C {gnd.sym} 310 -820 0 0 {name=l5 lab=GND}
+C {momcap_3p0_parax.sym} 320 -410 0 0 {name=XCref}
+C {gnd.sym} 300 -410 0 1 {name=l12 lab=GND}

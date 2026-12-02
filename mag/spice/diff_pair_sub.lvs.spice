@@ -1,0 +1,28 @@
+* NGSPICE file created from diff_pair_sub.ext - technology: gf180mcuD
+
+.subckt pfet_03v3_LV2LQ7 a_52_n1692# a_296_n1692# a_680_n1600# a_n192_n1692# a_436_n1600#
++ a_n784_n1600# a_n924_n1692# a_n540_n1600# a_192_n1600# a_784_n1692# a_n680_n1692#
++ a_n52_n1600# a_n296_n1600# a_540_n1692# a_924_n1600# a_n436_n1692#
+X0 a_436_n1600# a_296_n1692# a_192_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X1 a_n540_n1600# a_n680_n1692# a_n784_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X2 a_924_n1600# a_784_n1692# a_680_n1600# w_n1098_n1778# pfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=281600,6576
+X3 a_n296_n1600# a_n436_n1692# a_n540_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X4 a_n52_n1600# a_n192_n1692# a_n296_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X5 a_192_n1600# a_52_n1692# a_n52_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X6 a_680_n1600# a_540_n1692# a_436_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X7 a_n784_n1600# a_n924_n1692# a_n1012_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+**devattr s=281600,6576 d=166400,3304
+.ends
+
+.subckt diff_pair_sub M1_M2_S M1_D M2_D VMINUS VPLUS
+Xpfet_03v3_LV2LQ7 VMINUS VPLUS M1_M2_S VMINUS M2_D M1_M2_S VMINUS M2_D M1_M2_S VMINUS
++ VPLUS M1_D M1_M2_S VPLUS M1_D VPLUS pfet_03v3_LV2LQ7
+.ends
+

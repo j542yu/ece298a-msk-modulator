@@ -49,7 +49,7 @@ C {code_shown.sym} 80 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
   * define again since starting tran so ngspice will
   * wipe out veq defined for the dc run
   let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
-  write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) veq v(x3.vref)
+  write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) v(veq) v(x3.vref)
 .endc
 "}
 C {devices/code_shown.sym} 70 -670 0 0 {name=MODELS only_toplevel=true

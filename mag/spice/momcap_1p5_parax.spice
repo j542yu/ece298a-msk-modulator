@@ -1,0 +1,10 @@
+* NGSPICE file created from momcap_1p5_parax.ext - technology: gf180mcuD
+
+
+* Top level circuit momcap_1p5_parax
+
+C0 m1_112_112# m1_0_0# 1.56753p
+C1 m1_112_112# VSUBS 55.226f $ **FLOATING
+C2 m1_0_0# VSUBS 67.0641f $ **FLOATING
+.end
+
