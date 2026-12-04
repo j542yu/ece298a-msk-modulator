@@ -21,7 +21,7 @@ TILE_NAME = "custom"
 TT_DIR = SCRIPT_DIR.parent.parent.parent.parent
 OUTPUT_FILE =  "tt_block_custom_pgvdd.def"
 
-PIN_LAYER = "Metal2"
+PIN_LAYER = "Metal4"
 
 # Default pin dimensions in microns:
 # (width along edge, depth perpendicular to edge)
@@ -102,7 +102,7 @@ SIDE_CONFIG = {
         "spacing": 15.3,
         "clearance": 8,
         "size": (1.0, 0.3),
-        "pin_layer": "Metal4"
+        "pin_layer": "Metal2"
     },
 
     "right": {

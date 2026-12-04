@@ -33,43 +33,43 @@ PINS 16 ;
         + PLACED ( 58900 1000 ) N ;
     - T[6] + NET T[6] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 303700 ) N ;
     - T[5] + NET T[5] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 273100 ) N ;
     - T[4] + NET T[4] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 242500 ) N ;
     - T[3] + NET T[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 211900 ) N ;
     - T[2] + NET T[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 181300 ) N ;
     - T[1] + NET T[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 150700 ) N ;
     - T[0] + NET T[0] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 120100 ) N ;
     - B[4] + NET B[4] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 89500 ) N ;
     - B[3] + NET B[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 58900 ) N ;
     - B[2] + NET B[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -1000 -300 ) ( 1000 300 )
+        + LAYER Metal2 ( -1000 -300 ) ( 1000 300 )
         + PLACED ( 1000 28300 ) N ;
 END PINS
 SPECIALNETS 2 ;
