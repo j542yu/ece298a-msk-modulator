@@ -9,16 +9,16 @@
 # Change the settings below to match your design:
 # ------------------------------------------------
 set TOP_LEVEL_CELL     tt_um_ece298a_msk_modulator
-set TEMPLATE_FILE      tcl/tt_analog_1x2.def
-set POWER_STRIPE_WIDTH 12um                 ;# The minimum width is 0.8um
+set TEMPLATE_FILE      scripts/tt_analog_1x2_pgvaa.def
+set POWER_STRIPE_WIDTH 2um                 ;# The minimum width is 0.8um
 
 # Power stripes: NET name, x position. You can add additional power stripes for each net, as needed.
 set POWER_STRIPES {
     VDPWR 1um
-    VGND  16um
+    VGND  4um
 }
 # If you use the pgvaa (second supply) template, uncomment the line below:
-#lappend POWER_STRIPES VAPWR 7um
+lappend POWER_STRIPES VAPWR 7um
 
 # Read in the pin positions
 # -------------------------
