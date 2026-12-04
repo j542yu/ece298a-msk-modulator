@@ -49,6 +49,9 @@ logx=0
 logy=0
 sweep=vin
 hilight_wave=-1}
+T {See buffer.sch for why op amp is not
+directly wired as voltage follower
+(This aims to demonstrate that)} 180 -720 0 0 0.3 0.3 {}
 N 180 -240 180 -220 {
 lab=VDD}
 N 90 -240 90 -220 {

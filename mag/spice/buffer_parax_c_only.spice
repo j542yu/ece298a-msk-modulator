@@ -1,0 +1,306 @@
+* NGSPICE file created from buffer_parax.ext - technology: gf180mcuD
+
+.subckt buffer_parax VDD VSS VIN VOUT LOOP_1
+X0 Vb Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X1 VSS VSS n2 VSS nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+X2 a_4826_12192# a_4346_7670# VSS ppolyf_u_1k r_width=2u r_length=22u
+X3 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X4 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X5 a_7066_12188# a_7546_8066# VSS ppolyf_u_1k r_width=2u r_length=20u
+X6 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X7 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X8 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X9 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X10 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X11 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X12 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X13 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X14 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X15 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X16 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X17 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X18 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X19 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X20 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X21 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X22 a_8026_12188# VSS VSS ppolyf_u_1k r_width=2u r_length=20u
+X23 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+X24 VIN VMINUS VSS ppolyf_u_1k r_width=2u r_length=10u
+X25 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X26 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X27 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X28 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X29 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X30 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X31 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X32 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X33 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X34 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X35 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X36 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X37 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X38 VDD Vb VOUT VDD pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+X39 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X40 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X41 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X42 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X43 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X44 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X45 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X46 VDD Vb Vb VDD pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+X47 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X48 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X49 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X50 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X51 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X52 a_916_13226# VPLUS VSS ppolyf_u_1k r_width=2u r_length=20u
+X53 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X54 n1 n2 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X55 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X56 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X57 VSS n2 n2 VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X58 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X59 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X60 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X61 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X62 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X63 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X64 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X65 Vb Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+X66 a_916_13226# a_5038_13706# VSS ppolyf_u_1k r_width=2u r_length=20u
+X67 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X68 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X69 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X70 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X71 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X72 VSS n1 VOUT VSS nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+X73 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X74 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X75 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X76 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X77 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X78 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X79 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X80 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X81 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X82 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X83 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X84 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X85 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X86 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X87 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X88 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X89 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X90 VDD Vb tail VDD pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+X91 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X92 a_14812_13620# a_14812_13620# n2 tail pfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+X93 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X94 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+X95 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X96 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X97 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X98 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X99 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X100 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X101 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X102 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X103 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X104 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X105 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X106 n2 VSS VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+X107 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X108 a_3866_12192# a_4346_7670# VSS ppolyf_u_1k r_width=2u r_length=22u
+X109 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X110 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X111 a_7066_12188# a_6586_8066# VSS ppolyf_u_1k r_width=2u r_length=20u
+X112 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X113 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X114 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X115 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X116 VMINUS LOOP_1 VSS ppolyf_u_1k r_width=2u r_length=13.4u
+X117 VDD Vb Vb VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X118 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X119 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X120 n2 n2 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X121 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X122 a_4826_12192# Vb VSS ppolyf_u_1k r_width=2u r_length=22u
+X123 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X124 VSS n2 n1 VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X125 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X126 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X127 n1 Rz_Cc VSS ppolyf_u r_width=2u r_length=2u
+X128 a_8026_12188# a_7546_8066# VSS ppolyf_u_1k r_width=2u r_length=20u
+X129 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X130 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X131 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X132 a_916_14186# a_5038_13706# VSS ppolyf_u_1k r_width=2u r_length=20u
+X133 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X134 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X135 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X136 VSS n1 VOUT VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X137 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X138 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X139 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X140 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X141 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X142 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X143 n1 VPLUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X144 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X145 a_916_14186# a_5038_14666# VSS ppolyf_u_1k r_width=2u r_length=20u
+X146 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X147 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X148 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X149 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X150 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X151 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X152 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X153 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X154 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X155 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X156 a_3866_12192# VSS VSS ppolyf_u_1k r_width=2u r_length=22u
+X157 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X158 tail VPLUS n1 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X159 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X160 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X161 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X162 VOUT n1 VSS VSS nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+X163 VPLUS a_6586_8066# VSS ppolyf_u_1k r_width=2u r_length=20u
+X164 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X165 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X166 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X167 tail Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X168 VDD a_5038_14666# VSS ppolyf_u_1k r_width=2u r_length=20u
+X169 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X170 VDD Vb VOUT VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X171 VDD Vb tail VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X172 tail VMINUS n2 tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X173 n2 a_6672_13712# a_6672_13712# tail pfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+X174 n2 VMINUS tail tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X175 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X176 VOUT Vb VDD VDD pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+C0 VPLUS a_6672_13712# 0.08451f
+C1 a_4826_12192# a_5038_13706# 0
+C2 Vb a_4346_7670# 0.08126f
+C3 tail VMINUS 47.5799f
+C4 VDD tail 14.3837f
+C5 a_6586_8066# a_7546_8066# 0.07513f
+C6 VDD a_916_14186# 0.15958f
+C7 VDD VMINUS 0.10743f
+C8 n2 a_6672_13712# 2.37149f
+C9 tail n1 1.54269f
+C10 VOUT VMINUS 0
+C11 m3_19310_17290# m2_19310_17290# 1.66545f
+C12 VOUT VDD 68.81521f
+C13 n1 VMINUS 1.62809f
+C14 tail a_5038_13706# 0.03006f
+C15 VDD n1 0.05451f
+C16 VPLUS a_7066_12188# 0.11209f
+C17 a_5038_14666# VPLUS 0
+C18 a_7066_12188# a_8026_12188# 0.08011f
+C19 a_14812_13620# VPLUS 0
+C20 m2_19310_17290# LOOP_1 0.11495f
+C21 m4_19310_17290# VMINUS 0.01772f
+C22 VDD a_5038_13706# 0.03669f
+C23 Rz_Cc LOOP_1 0.18727f
+C24 tail a_7546_8066# 0.01375f
+C25 VOUT n1 56.5549f
+C26 a_4826_12192# VPLUS 0.00877f
+C27 VDD a_7546_8066# 0.02394f
+C28 n2 a_7066_12188# 0
+C29 n2 a_14812_13620# 2.50844f
+C30 m4_19310_17290# n1 0.05242f
+C31 VIN VDD 0
+C32 Rz_Cc Vb 0.48237f
+C33 tail VPLUS 49.2976f
+C34 a_3866_12192# a_4826_12192# 0.08076f
+C35 tail a_8026_12188# 0.00634f
+C36 a_5038_14666# a_6672_13712# 0
+C37 VMINUS VPLUS 2.93111f
+C38 VMINUS a_8026_12188# 0.00201f
+C39 VDD VPLUS 0.59261f
+C40 Rz_Cc m2_19310_17290# 0.24218f
+C41 VDD a_8026_12188# 0.03965f
+C42 Vb a_6586_8066# 0.02319f
+C43 a_916_13226# a_916_14186# 0.12851f
+C44 m3_19310_17290# VMINUS 0.02836f
+C45 tail n2 1.59627f
+C46 VDD a_916_13226# 0.00509f
+C47 VDD a_4346_7670# 0.01132f
+C48 n1 VPLUS 41.783f
+C49 n1 a_8026_12188# 0
+C50 n2 VMINUS 43.0429f
+C51 VMINUS LOOP_1 1.56768p
+C52 VDD n2 0.03874f
+C53 a_5038_13706# VPLUS 0.1141f
+C54 m3_19310_17290# n1 0.71091f
+C55 VOUT LOOP_1 0.03641f
+C56 n2 n1 8.6588f
+C57 Vb tail 49.0792f
+C58 m4_19310_17290# m3_19310_17290# 1.66545f
+C59 n1 LOOP_1 0.07478f
+C60 tail a_6672_13712# 2.08739f
+C61 VDD Vb 0.34002p
+C62 m4_19310_17290# LOOP_1 0.02672f
+C63 VMINUS a_6672_13712# 0.13436f
+C64 a_4826_12192# a_7066_12188# 0
+C65 VDD a_6672_13712# 0.05121f
+C66 VOUT Vb 0.24549p
+C67 VMINUS m2_19310_17290# 0.04416f
+C68 n1 a_6672_13712# 0.02313f
+C69 Rz_Cc VMINUS 0.13789f
+C70 VPLUS a_8026_12188# 0.03453f
+C71 a_5038_13706# a_6672_13712# 0
+C72 Rz_Cc VDD 1.43053f
+C73 tail a_7066_12188# 0.00444f
+C74 Vb a_7546_8066# 0.02251f
+C75 tail a_5038_14666# 0.03026f
+C76 tail a_14812_13620# 2.09899f
+C77 a_916_13226# VPLUS 0
+C78 VMINUS a_7066_12188# 0.00192f
+C79 VOUT Rz_Cc 1.56884p
+C80 VMINUS a_5038_14666# 0
+C81 n1 m2_19310_17290# 0.04011f
+C82 a_14812_13620# VMINUS 0.09317f
+C83 VDD a_7066_12188# 0.04372f
+C84 VDD a_5038_14666# 0.03763f
+C85 Rz_Cc n1 1.84559f
+C86 n2 VPLUS 0.9769f
+C87 n2 a_8026_12188# 0
+C88 tail a_6586_8066# 0.01205f
+C89 m4_19310_17290# Rz_Cc 0.36256f
+C90 a_3866_12192# VPLUS 0.00538f
+C91 n1 a_7066_12188# 0
+C92 VDD a_6586_8066# 0.02379f
+C93 n1 a_14812_13620# 0.07818f
+C94 m3_19310_17290# LOOP_1 0.04249f
+C95 VDD a_4826_12192# 0.00207f
+C96 a_5038_13706# a_5038_14666# 0.0779f
+C97 VOUT VSS 88.44421f
+C98 LOOP_1 VSS 59.5276f
+C99 VIN VSS 0.63005f
+C100 VDD VSS 0.30261p
+C101 m4_19310_17290# VSS 0.68119f $ **FLOATING
+C102 m3_19310_17290# VSS 0.66401f $ **FLOATING
+C103 m2_19310_17290# VSS 2.48571f $ **FLOATING
+C104 a_8026_12188# VSS 1.11683f
+C105 a_7546_8066# VSS 1.16616f
+C106 a_7066_12188# VSS 1.08671f
+C107 a_6586_8066# VSS 1.14046f
+C108 Vb VSS 24.1675f
+C109 a_4826_12192# VSS 1.82598f
+C110 a_4346_7670# VSS 1.6164f
+C111 a_3866_12192# VSS 1.91191f
+C112 Rz_Cc VSS 63.6916f
+C113 a_14812_13620# VSS 0.30166f
+C114 a_6672_13712# VSS 0.24264f
+C115 VPLUS VSS 3.26713p
+C116 a_916_13226# VSS 1.26552f
+C117 a_5038_13706# VSS 1.11907f
+C118 a_916_14186# VSS 1.13201f
+C119 a_5038_14666# VSS 1.24125f
+C120 VMINUS VSS 82.6992f
+C121 n1 VSS 74.858f
+C122 n2 VSS 23.473f
+C123 tail VSS 99.9166f
+.ends
+

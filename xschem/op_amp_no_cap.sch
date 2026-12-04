@@ -129,8 +129,6 @@ N 660 -790 660 -770 {
 lab=n2}
 N 550 -710 620 -710 {
 lab=VSS}
-N 670 -370 870 -370 {
-lab=OUT}
 C {iopin.sym} 490 -630 0 1 {name=p11 lab=VDD}
 C {iopin.sym} 500 -220 0 1 {name=p12 lab=VSS}
 C {ipin.sym} 560 -420 0 1 {name=p13 lab=VPLUS}

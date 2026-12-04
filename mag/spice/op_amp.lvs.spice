@@ -3,7 +3,7 @@
 .subckt momcap_1p5 via_stack_0[9]/m1_n28_0# via_stack_1[9]/m1_n28_0#
 .ends
 
-.subckt ppolyf_u_XZJMVZ a_n200_n302# w_n416_n518#
+.subckt ppolyf_u_XZJMVZ a_n200_n302# a_n200_200# w_n416_n518#
 X0 a_n200_200# a_n200_n302# w_n416_n518# ppolyf_u r_width=2u r_length=2u
 .ends
 
@@ -82,10 +82,8 @@ X19 a_1900_n1600# a_1760_n1692# a_1656_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p 
 .ends
 
 .subckt m6 n1 VSS OUT
-Xnfet_03v3_XPLHKA_0 VSS VSS n1 OUT n1 n1 OUT n1 OUT OUT n1 n1 1_3_conn_16u_32/m1_831_196#
-+ 1_3_conn_16u_34/m1_831_196# 1_3_conn_16u_39/m1_831_196# OUT n1 OUT 1_3_conn_16u_38/m1_831_196#
-+ n1 n1 1_3_conn_16u_36/m1_831_196# VSS OUT n1 n1 OUT n1 n1 n1 n1 OUT n1 n1 1_3_conn_16u_35/m1_831_196#
-+ OUT 1_3_conn_16u_37/m1_831_196# n1 n1 1_3_conn_16u_31/m1_831_196# 1_3_conn_16u_33/m1_831_196#
+Xnfet_03v3_XPLHKA_0 VSS VSS n1 OUT n1 n1 OUT n1 OUT OUT n1 n1 VSS VSS VSS OUT n1 OUT
++ VSS n1 n1 VSS VSS OUT n1 n1 OUT n1 n1 n1 n1 OUT n1 n1 VSS OUT VSS n1 n1 VSS VSS
 + n1 nfet_03v3_XPLHKA
 .ends
 
@@ -393,7 +391,7 @@ Xpfet_03v3_LV2LQ7 VMINUS VPLUS M1_M2_S VMINUS M2_D M1_M2_S VMINUS M2_D M1_M2_S p
 + VMINUS VPLUS M1_D M1_M2_S VPLUS M1_D VPLUS pfet_03v3_LV2LQ7/w_n1098_n1778# pfet_03v3_LV2LQ7
 .ends
 
-.subckt diff_pair M2_D VMINUS VPLUS M1_D M1_M2_S
+.subckt diff_pair M1_D M2_D VPLUS M1_M2_S VMINUS
 Xpfet_03v3_FG5JXA_0 M1_D m1_115_111# m1_8280_40# M1_D m1_8280_40# m1_115_111# M1_M2_S
 + pfet_03v3_FG5JXA
 Xdiff_pair_sub_0 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
@@ -402,17 +400,16 @@ Xdiff_pair_sub_2 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
 Xdiff_pair_sub_3 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
 .ends
 
-.subckt op_amp VSS OUT
-Xmomcap_1p5_0 m1_6860_610# OUT momcap_1p5
-Xppolyf_u_XZJMVZ_0 m6_0/n1 m1_6860_610# ppolyf_u_XZJMVZ
-Xm8_0 m8_0/VDD m8_0/Vb m8
-Xppolyf_u_1k_GPRG7D_0 VSS m8_0/Vb m1_n5300_n1170# m1_n5780_3510# m1_n6270_n1170# m1_n6270_n1170#
-+ m1_n5780_3510# m1_n5300_n1170# VSS ppolyf_u_1k_GPRG7D
+.subckt op_amp VMINUS VSS VDD OUT VPLUS
+Xmomcap_1p5_0 m1_6630_810# OUT momcap_1p5
+Xppolyf_u_XZJMVZ_0 m6_0/n1 m1_6630_810# VSS ppolyf_u_XZJMVZ
+Xm8_0 VDD m8_0/Vb m8
+Xppolyf_u_1k_GPRG7D_0 VSS m8_0/Vb m1_n5080_4800# m1_n5560_9480# m1_n6050_4800# m1_n6050_4800#
++ m1_n5560_9480# m1_n5080_4800# VSS ppolyf_u_1k_GPRG7D
 Xm6_0 m6_0/n1 VSS OUT m6
 Xmirror_pair_0 diff_pair_0/M1_D m6_0/n1 VSS mirror_pair
-Xm7_0 m8_0/VDD OUT m8_0/Vb m7
-Xm5_0 m8_0/VDD m5_0/M5_D m8_0/Vb m5
-Xdiff_pair_0 m6_0/n1 diff_pair_0/VMINUS diff_pair_0/VPLUS diff_pair_0/M1_D m5_0/M5_D
-+ diff_pair
+Xm7_0 VDD OUT m8_0/Vb m7
+Xm5_0 VDD m5_0/M5_D m8_0/Vb m5
+Xdiff_pair_0 diff_pair_0/M1_D m6_0/n1 VPLUS m5_0/M5_D VMINUS diff_pair
 .ends
 

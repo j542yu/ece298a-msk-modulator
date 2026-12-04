@@ -18,3 +18,10 @@ verilog/test/gate_level_netlist.v
 xschem/simulation/mc_dac_*/*
 xschem/simulation/mc_op_amp_*/*
 xschem/simulation/corners_**
+klayout/
+gds/
+!gds/tt_um_modulator.gds
+!gds/tt_um_ece298a_msk_modulator.gds
+lef/
+!lef/tt_um_modulator.lef
+!lef/tt_um_ece298a_msk_modulator.lef

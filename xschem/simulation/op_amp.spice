@@ -1,6 +1,10 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sch
-.subckt op_amp VDD VSS VPLUS VMINUS OUT
-*.PININFO VDD:B VSS:B VPLUS:I VMINUS:I OUT:O
+**.subckt op_amp VDD VSS VPLUS VMINUS OUT
+*.iopin VDD
+*.iopin VSS
+*.ipin VPLUS
+*.ipin VMINUS
+*.opin OUT
 XM1 n2 VMINUS tail tail pfet_03v3 L=0.7u W=256u nf=16 m=1
 XM2 n1 VPLUS tail tail pfet_03v3 L=0.7u W=256u nf=16 m=1
 XM3 n2 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 m=1
@@ -16,7 +20,7 @@ XM11 n2 net2 net2 tail pfet_03v3 L=0.7u W=16u nf=1 m=1
 XM12 n2 net3 net3 tail pfet_03v3 L=0.7u W=16u nf=1 m=1
 XM9 n2 VSS VSS VSS nfet_03v3 L=0.7u W=16u nf=1 m=1
 XM10 n2 VSS VSS VSS nfet_03v3 L=0.7u W=16u nf=1 m=1
-.ends
+**.ends
 
 * expanding   symbol:  momcap_1p5_parax.sym # of pins=3
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_1p5_parax.sym

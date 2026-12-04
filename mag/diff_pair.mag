@@ -1,9 +1,9 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1796243968
+timestamp 1796353284
 << metal1 >>
-rect 2145 3550 7945 3620
+rect 1960 3480 7790 3560
 rect -20 3256 60 3300
 rect 220 3260 288 3360
 rect -20 3200 -10 3256
@@ -24,7 +24,7 @@ rect 8510 3050 8520 3106
 rect 8576 3050 8600 3106
 rect 8510 3040 8600 3050
 rect 8280 40 8348 111
-rect 1880 -170 6960 -90
+rect 1860 -220 6940 -150
 << via1 >>
 rect -10 3200 46 3256
 rect -10 3060 46 3116
@@ -54,31 +54,31 @@ rect 352 -70 8220 0
 << metal3 >>
 rect 834 -40 7720 20
 use 1_2_conn_4u  1_2_conn_4u_4
-timestamp 1796234453
+timestamp 1796353284
 transform -1 0 10048 0 -1 -60
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_5
-timestamp 1796234453
+timestamp 1796353284
 transform -1 0 2242 0 -1 -50
 box 1822 -930 1898 20
 use diff_pair_sub  diff_pair_sub_0
-timestamp 1796242760
+timestamp 1796353284
 transform 1 0 0 0 1 0
-box 260 -170 2456 3620
+box 260 -220 2456 3560
 use diff_pair_sub  diff_pair_sub_1
-timestamp 1796242760
+timestamp 1796353284
 transform 1 0 1952 0 1 0
-box 260 -170 2456 3620
+box 260 -220 2456 3560
 use diff_pair_sub  diff_pair_sub_2
-timestamp 1796242760
+timestamp 1796353284
 transform 1 0 3904 0 1 0
-box 260 -170 2456 3620
+box 260 -220 2456 3560
 use diff_pair_sub  diff_pair_sub_3
-timestamp 1796242760
+timestamp 1796353284
 transform 1 0 5856 0 1 0
-box 260 -170 2456 3620
+box 260 -220 2456 3560
 use pfet_03v3_FG5JXA  pfet_03v3_FG5JXA_0
-timestamp 1796239547
+timestamp 1796353284
 transform 1 0 4286 0 1 1698
 box -4346 -1810 4346 1810
 << labels >>
@@ -86,10 +86,10 @@ flabel metal2 352 -70 7250 0 0 FreeSans 1600 0 0 0 M1_D
 port 0 nsew
 flabel metal3 834 -40 7720 20 0 FreeSans 1600 0 0 0 M2_D
 port 1 nsew
-flabel metal1 470 3550 8096 3620 0 FreeSans 1600 0 0 0 VMINUS
-port 4 nsew
-flabel metal1 710 -170 7856 -90 0 FreeSans 1600 0 0 0 VPLUS
-port 6 nsew
 flabel metal2 1170 3401 7970 3470 0 FreeSans 1600 0 0 0 M1_M2_S
 port 8 nsew
+flabel metal1 1860 -170 6940 -150 0 FreeSans 1600 0 0 0 VMINUS
+port 6 nsew
+flabel metal1 1960 3550 7760 3560 0 FreeSans 1600 0 0 0 VPLUS
+port 4 nsew
 << end >>

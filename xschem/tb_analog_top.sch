@@ -29,9 +29,11 @@ logx=0
 logy=0
 hilight_wave=0}
 N 120 -850 120 -830 {
-lab=Vhi}
+lab=VDD}
 N 240 -850 240 -830 {
 lab=code}
+N 950 -1080 950 -1060 {
+lab=NO_PARAX_OUT}
 C {code_shown.sym} 80 -460 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
@@ -68,7 +70,7 @@ descr="load waves"
 tclcommand="xschem raw_read $netlist_dir/tb_analog_top.raw tran"
 }
 C {dac_5_3_switch.sym} 290 -1040 0 0 {name=x1}
-C {ipin.sym} 360 -900 3 0 {name=p1 lab=Vhi}
+C {ipin.sym} 360 -900 3 0 {name=p1 lab=VDD}
 C {gnd.sym} 320 -900 0 1 {name=l2 lab=GND}
 C {ipin.sym} 140 -1150 0 0 {name=p50 sig_type=std_logic lab=nb0}
 C {ipin.sym} 140 -1130 0 0 {name=p51 sig_type=std_logic lab=nb1}
@@ -86,34 +88,34 @@ C {lab_pin.sym} 440 -1150 0 1 {name=p2 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
 C {code.sym} 650 -660 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----
 
 * parax sources (active low)
-BN0 nb0 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
-BN1 nb1 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
-BN2 nb2 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
-BN3 nb3 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
-BN4 nb4 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
+BN0 nb0 0 V = v(VDD) - v(VDD)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
+BN1 nb1 0 V = v(VDD) - v(VDD)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
+BN2 nb2 0 V = v(VDD) - v(VDD)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
+BN3 nb3 0 V = v(VDD) - v(VDD)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
+BN4 nb4 0 V = v(VDD) - v(VDD)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
 
-BTN0 nt0 0 V = v(code) > 31.5  ? 0 : v(vhi)
-BTN1 nt1 0 V = v(code) > 63.5  ? 0 : v(vhi)
-BTN2 nt2 0 V = v(code) > 95.5  ? 0 : v(vhi)
-BTN3 nt3 0 V = v(code) > 127.5 ? 0 : v(vhi)
-BTN4 nt4 0 V = v(code) > 159.5 ? 0 : v(vhi)
-BTN5 nt5 0 V = v(code) > 191.5 ? 0 : v(vhi)
-BTN6 nt6 0 V = v(code) > 223.5 ? 0 : v(vhi)
+BTN0 nt0 0 V = v(code) > 31.5  ? 0 : v(VDD)
+BTN1 nt1 0 V = v(code) > 63.5  ? 0 : v(VDD)
+BTN2 nt2 0 V = v(code) > 95.5  ? 0 : v(VDD)
+BTN3 nt3 0 V = v(code) > 127.5 ? 0 : v(VDD)
+BTN4 nt4 0 V = v(code) > 159.5 ? 0 : v(VDD)
+BTN5 nt5 0 V = v(code) > 191.5 ? 0 : v(VDD)
+BTN6 nt6 0 V = v(code) > 223.5 ? 0 : v(VDD)
 
 * ideal sources
-B0 B_ideal[0] 0 V = v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
-B1 B_ideal[1] 0 V = v(vhi)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
-B2 B_ideal[2] 0 V = v(vhi)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
-B3 B_ideal[3] 0 V = v(vhi)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
-B4 B_ideal[4] 0 V = v(vhi)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
+B0 B_ideal[0] 0 V = v(VDD)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
+B1 B_ideal[1] 0 V = v(VDD)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
+B2 B_ideal[2] 0 V = v(VDD)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
+B3 B_ideal[3] 0 V = v(VDD)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
+B4 B_ideal[4] 0 V = v(VDD)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
 
-BT0 T_ideal[0] 0 V = v(code) > 31.5  ? v(vhi) : 0
-BT1 T_ideal[1] 0 V = v(code) > 63.5  ? v(vhi) : 0
-BT2 T_ideal[2] 0 V = v(code) > 95.5  ? v(vhi) : 0
-BT3 T_ideal[3] 0 V = v(code) > 127.5 ? v(vhi) : 0
-BT4 T_ideal[4] 0 V = v(code) > 159.5 ? v(vhi) : 0
-BT5 T_ideal[5] 0 V = v(code) > 191.5 ? v(vhi) : 0
-BT6 T_ideal[6] 0 V = v(code) > 223.5 ? v(vhi) : 0"}
+BT0 T_ideal[0] 0 V = v(code) > 31.5  ? v(VDD) : 0
+BT1 T_ideal[1] 0 V = v(code) > 63.5  ? v(VDD) : 0
+BT2 T_ideal[2] 0 V = v(code) > 95.5  ? v(VDD) : 0
+BT3 T_ideal[3] 0 V = v(code) > 127.5 ? v(VDD) : 0
+BT4 T_ideal[4] 0 V = v(code) > 159.5 ? v(VDD) : 0
+BT5 T_ideal[5] 0 V = v(code) > 191.5 ? v(VDD) : 0
+BT6 T_ideal[6] 0 V = v(code) > 223.5 ? v(VDD) : 0"}
 C {dac_5_3.sym} 860 -880 0 0 {name=x2
 spice_ignore=false}
 C {ipin.sym} 710 -890 0 0 {name=x15 lab="B_ideal[4:0]"
@@ -125,13 +127,13 @@ spice_ignore=false}
 C {gnd.sym} 900 -840 0 0 {name=x18
 spice_ignore=false}
 C {buffer.sym} 800 -1050 0 0 {name=x3}
-C {lab_pin.sym} 650 -1070 0 0 {name=p3 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
-C {ipin.sym} 950 -1050 2 0 {name=p4 lab=Vhi}
-C {gnd.sym} 950 -1030 0 0 {name=l1 lab=GND}
-C {vsource.sym} 120 -800 0 0 {name=Vhi value=3.3 savecurrent=false}
+C {lab_pin.sym} 650 -1080 0 0 {name=p3 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
+C {ipin.sym} 950 -1040 2 0 {name=p4 lab=VDD}
+C {gnd.sym} 950 -1020 0 0 {name=l1 lab=GND}
+C {vsource.sym} 120 -800 0 0 {name=VDD value=3.3 savecurrent=false}
 C {gnd.sym} 120 -770 0 1 {name=l4 lab=GND}
-C {lab_pin.sym} 120 -850 0 0 {name=p5 lab=Vhi}
+C {lab_pin.sym} 120 -850 0 0 {name=p5 lab=VDD}
 C {vsource.sym} 240 -800 0 0 {name=Vcode value="0 dc 0 PWL(0 -0.5 5.12u 255.5)" savecurrent=false}
 C {gnd.sym} 240 -770 0 1 {name=l5 lab=GND}
 C {lab_pin.sym} 240 -850 0 0 {name=p6 lab=code}
-C {lab_pin.sym} 950 -1070 0 1 {name=p7 sig_type=std_logic lab=NO_PARAX_OUT}
+C {lab_pin.sym} 950 -1060 0 1 {name=p7 sig_type=std_logic lab=NO_PARAX_OUT}

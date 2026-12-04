@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1796245085
+timestamp 1796353284
 << metal1 >>
 rect 225 3378 293 3438
 rect 225 3370 398 3378
@@ -782,27 +782,27 @@ rect 1076 -10 1170 46
 rect 1226 -10 1400 46
 rect 830 -20 1400 -10
 use 1_2_conn_4u  1_2_conn_4u_4
-timestamp 1796234453
+timestamp 1796353284
 transform 1 0 -1237 0 1 3538
 box 1822 -930 1898 20
 use 1_2_conn_4u  1_2_conn_4u_5
-timestamp 1796234453
+timestamp 1796353284
 transform 1 0 -256 0 1 3538
 box 1822 -930 1898 20
 use 1_3_conn_4u  1_3_conn_4u_1
-timestamp 1796234453
+timestamp 1796353284
 transform 1 0 -504 0 1 3430
 box 1578 -940 1654 160
 use 1_4_conn_4u  1_4_conn_4u_0
-timestamp 1796234453
+timestamp 1796353284
 transform -1 0 2487 0 -1 168
 box 1578 -920 1654 160
 use 1_4_conn_4u  1_4_conn_4u_1
-timestamp 1796234453
+timestamp 1796353284
 transform -1 0 2975 0 -1 168
 box 1578 -920 1654 160
 use nfet_03v3_8F9Z4P  nfet_03v3_8F9Z4P_0 ~/Documents/ece298a-msk-modem/mag
-timestamp 1796234453
+timestamp 1796353284
 transform -1 0 1114 0 -1 1790
 box -930 -1810 930 1810
 << labels >>

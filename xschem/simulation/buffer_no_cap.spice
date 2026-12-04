@@ -1,0 +1,56 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer_no_cap.sch
+.subckt buffer_no_cap VOUT VIN VDD VSS LOOP_1
+*.PININFO VOUT:O VIN:I VDD:B VSS:B LOOP_1:B
+x1 VOUT VREF net1 VDD VSS op_amp_no_cap
+XR2 LOOP_1 net1 VSS ppolyf_u_1k r_width=2e-6 r_length=13.4e-6 m=1
+XR3 net1 VIN VSS ppolyf_u_1k r_width=2e-6 r_length=10e-6 m=1
+XR4 VREF VDD VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
+XR5 VREF VSS VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
+.ends
+
+* expanding   symbol:  op_amp_no_cap.sym # of pins=5
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp_no_cap.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp_no_cap.sch
+.subckt op_amp_no_cap OUT VPLUS VMINUS VDD VSS
+*.PININFO VDD:B VSS:B VPLUS:I VMINUS:I OUT:O
+XXM1 n2 VMINUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 n1 VPLUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM3 n2 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM4 n1 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM5 tail vb VDD VDD pfet_03v3 L=0.7u W=288u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM7 OUT vb VDD VDD pfet_03v3 L=0.7u W=1440u nf=80 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
+XR1 net3 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
+XXM11 n2 net1 net1 tail pfet_03v3 L=0.7u W=16u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM12 n2 net2 net2 tail pfet_03v3 L=0.7u W=16u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM9 n2 VSS VSS VSS nfet_03v3 L=0.7u W=16u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM10 n2 VSS VSS VSS nfet_03v3 L=0.7u W=16u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.end

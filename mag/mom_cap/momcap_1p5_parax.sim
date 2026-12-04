@@ -1,6 +1,6 @@
 | units: 0.5 tech: gf180mcuD format: MIT
-C m1_112_112# m1_0_0# 1567.5
-C m1_112_112#0 55.2
-R m1_112_112# 2333
-C m1_0_0#0 67.1
-R m1_0_0# 2390
+C bot top 1567.5
+C bot0 55.2
+R bot 2333
+C top0 67.1
+R top 2390
