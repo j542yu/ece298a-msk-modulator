@@ -43,7 +43,7 @@ x2 DAC_SCH_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] GND d
   wrdata tb_analog_top.txt v(no_parax_out)
 
   tran 0.1n 5.2u
-  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
+  let veq = - 1.65 + 1.5*(v(no_parax_out) - 1.65)
   write tb_analog_top.raw
 .endc
 
@@ -128,10 +128,10 @@ x9 VDD_SW nt6 T_5_3[6] VGND dac_switch_inv_56_16
 x1 VOUT VREF net1 VDD VSS op_amp
 XR2 LOOP_1 net1 VSS ppolyf_u_1k r_width=2e-6 r_length=13.4e-6 m=1
 XR3 net1 VIN VSS ppolyf_u_1k r_width=2e-6 r_length=10e-6 m=1
-XC2 net1 LOOP_1 cap_mim_2f0fF c_width=27.4e-6 c_length=27.4e-6 m=1
 XR4 VREF VDD VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
 XR5 VREF VSS VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
 x2 VREF VSS VSS momcap_3p0_parax
+xCf LOOP_1 net1 VSS momcap_1p5_parax
 .ends
 
 
@@ -261,13 +261,17 @@ XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u'
 + sa=0 sb=0 sd=0 m=1
 XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
 XR1 net1 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
-Cc net1 OUT VSS momcap_1p5_parax
+XCc net1 OUT VSS momcap_1p5_parax
 .ends
 
 
 * expanding   symbol:  momcap_3p0_parax.sym # of pins=3
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_3p0_parax.sym
 .include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_3p0_parax_c_only.spice
+
+* expanding   symbol:  momcap_1p5_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_1p5_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax_c_only.spice
 
 * expanding   symbol:  dac_sub_r2r.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sym
@@ -297,9 +301,5 @@ XR7 in net1 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 XR1 net1 R_node VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 .ends
 
-
-* expanding   symbol:  momcap_1p5_parax.sym # of pins=3
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_1p5_parax.sym
-.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax_c_only.spice
 .GLOBAL GND
 .end

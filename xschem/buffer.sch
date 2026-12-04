@@ -81,12 +81,6 @@ L=10e-6
 model=ppolyf_u_1k
 spiceprefix=X
 m=1}
-C {symbols/cap_mim_2f0fF.sym} 410 -660 3 0 {name=C2
-W=27.4e-6
-L=27.4e-6
-model=cap_mim_2f0fF
-spiceprefix=X
-m=1}
 C {title.sym} 200 -60 0 0 {name=l2 author="Judy Yu, Gracia Xia"}
 C {iopin.sym} 550 -190 0 0 {name=p3 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 320 -320 0 0 {name=p6 sig_type=std_logic lab=VSS}
@@ -112,3 +106,5 @@ C {lab_pin.sym} 420 -180 0 0 {name=p12 sig_type=std_logic lab=VSS}
 C {iopin.sym} 460 -520 0 0 {name=p13 sig_type=std_logic lab=LOOP_1}
 C {momcap_3p0_parax.sym} 420 -230 0 0 {name=x2}
 C {lab_pin.sym} 400 -230 0 0 {name=p14 sig_type=std_logic lab=VSS}
+C {momcap_1p5_parax.sym} 410 -660 1 0 {name=xCf}
+C {lab_pin.sym} 410 -680 0 1 {name=p15 sig_type=std_logic lab=VSS}

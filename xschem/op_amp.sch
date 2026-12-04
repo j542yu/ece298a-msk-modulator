@@ -253,5 +253,5 @@ C {lab_pin.sym} 830 -530 2 1 {name=p16 sig_type=std_logic lab=vb}
 C {lab_pin.sym} 520 -370 2 1 {name=p17 sig_type=std_logic lab=n1}
 C {lab_pin.sym} 350 -330 2 0 {name=p18 sig_type=std_logic lab=n2}
 C {lab_pin.sym} 400 -490 2 1 {name=p20 sig_type=std_logic lab=tail}
-C {momcap_1p5_parax.sym} 740 -370 3 0 {name=Cc}
+C {momcap_1p5_parax.sym} 740 -370 3 0 {name=XCc}
 C {lab_pin.sym} 740 -350 0 1 {name=p21 sig_type=std_logic lab=VSS}

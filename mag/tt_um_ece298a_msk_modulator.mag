@@ -1,0 +1,181 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796418244
+<< metal2 >>
+rect 56805 14690 57325 16290
+<< metal4 >>
+rect 2938 64872 2998 65072
+rect 4394 64872 4454 65072
+rect 5850 64872 5910 65072
+rect 7306 64872 7366 65072
+rect 8762 64872 8822 65072
+rect 10218 64872 10278 65072
+rect 11674 64872 11734 65072
+rect 13130 64872 13190 65072
+rect 14586 64872 14646 65072
+rect 16042 64872 16102 65072
+rect 17498 64872 17558 65072
+rect 18954 64872 19014 65072
+rect 20410 64872 20470 65072
+rect 21866 64872 21926 65072
+rect 23322 64872 23382 65072
+rect 24778 64872 24838 65072
+rect 26234 64872 26294 65072
+rect 27690 64872 27750 65072
+rect 29146 64872 29206 65072
+rect 30602 64872 30662 65072
+rect 32058 64872 32118 65072
+rect 33514 64872 33574 65072
+rect 34970 64872 35030 65072
+rect 36426 64872 36486 65072
+rect 37882 64872 37942 65072
+rect 39338 64872 39398 65072
+rect 40794 64872 40854 65072
+rect 42250 64872 42310 65072
+rect 43706 64872 43766 65072
+rect 45162 64872 45222 65072
+rect 46618 64872 46678 65072
+rect 48074 64872 48134 65072
+rect 49530 64872 49590 65072
+rect 50986 64872 51046 65072
+rect 52442 64872 52502 65072
+rect 53898 64872 53958 65072
+rect 55354 64872 55414 65072
+rect 56810 64872 56870 65072
+rect 58266 64872 58326 65072
+rect 59722 64872 59782 65072
+rect 61178 64872 61238 65072
+rect 62634 64872 62694 65072
+rect 64090 64872 64150 65072
+rect 200 1000 600 64072
+rect 800 1000 1200 64072
+rect 1400 1000 1800 64072
+rect 428 0 1028 200
+rect 9164 0 9764 200
+rect 17900 0 18500 200
+rect 26636 0 27236 200
+rect 35372 0 35972 200
+rect 44108 0 44708 200
+rect 52844 0 53444 200
+rect 61580 0 62180 200
+use buffer  buffer_0
+timestamp 1796418195
+transform 1 0 30685 0 1 -1630
+box -15215 2930 32315 28186
+use dac_5_3_switch  dac_5_3_switch_0
+timestamp 1796253625
+transform 0 -1 12145 1 0 30240
+box -2730 -6950 32790 9025
+<< labels >>
+flabel metal4 s 62634 64872 62694 65072 0 FreeSans 368 90 0 0 clk
+port 0 nsew signal input
+flabel metal4 s 64090 64872 64150 65072 0 FreeSans 368 90 0 0 ena
+port 1 nsew signal input
+flabel metal4 s 61178 64872 61238 65072 0 FreeSans 368 90 0 0 rst_n
+port 2 nsew signal input
+flabel metal4 s 61580 0 62180 200 0 FreeSans 1472 0 0 0 ua[0]
+port 3 nsew signal bidirectional
+flabel metal4 s 52844 0 53444 200 0 FreeSans 1472 0 0 0 ua[1]
+port 4 nsew signal bidirectional
+flabel metal4 s 44108 0 44708 200 0 FreeSans 1472 0 0 0 ua[2]
+port 5 nsew signal bidirectional
+flabel metal4 s 35372 0 35972 200 0 FreeSans 1472 0 0 0 ua[3]
+port 6 nsew signal bidirectional
+flabel metal4 s 26636 0 27236 200 0 FreeSans 1472 0 0 0 ua[4]
+port 7 nsew signal bidirectional
+flabel metal4 s 17900 0 18500 200 0 FreeSans 1472 0 0 0 ua[5]
+port 8 nsew signal bidirectional
+flabel metal4 s 9164 0 9764 200 0 FreeSans 1472 0 0 0 ua[6]
+port 9 nsew signal bidirectional
+flabel metal4 s 428 0 1028 200 0 FreeSans 1472 0 0 0 ua[7]
+port 10 nsew signal bidirectional
+flabel metal4 s 59722 64872 59782 65072 0 FreeSans 368 90 0 0 ui_in[0]
+port 11 nsew signal input
+flabel metal4 s 58266 64872 58326 65072 0 FreeSans 368 90 0 0 ui_in[1]
+port 12 nsew signal input
+flabel metal4 s 56810 64872 56870 65072 0 FreeSans 368 90 0 0 ui_in[2]
+port 13 nsew signal input
+flabel metal4 s 55354 64872 55414 65072 0 FreeSans 368 90 0 0 ui_in[3]
+port 14 nsew signal input
+flabel metal4 s 53898 64872 53958 65072 0 FreeSans 368 90 0 0 ui_in[4]
+port 15 nsew signal input
+flabel metal4 s 52442 64872 52502 65072 0 FreeSans 368 90 0 0 ui_in[5]
+port 16 nsew signal input
+flabel metal4 s 50986 64872 51046 65072 0 FreeSans 368 90 0 0 ui_in[6]
+port 17 nsew signal input
+flabel metal4 s 49530 64872 49590 65072 0 FreeSans 368 90 0 0 ui_in[7]
+port 18 nsew signal input
+flabel metal4 s 48074 64872 48134 65072 0 FreeSans 368 90 0 0 uio_in[0]
+port 19 nsew signal input
+flabel metal4 s 46618 64872 46678 65072 0 FreeSans 368 90 0 0 uio_in[1]
+port 20 nsew signal input
+flabel metal4 s 45162 64872 45222 65072 0 FreeSans 368 90 0 0 uio_in[2]
+port 21 nsew signal input
+flabel metal4 s 43706 64872 43766 65072 0 FreeSans 368 90 0 0 uio_in[3]
+port 22 nsew signal input
+flabel metal4 s 42250 64872 42310 65072 0 FreeSans 368 90 0 0 uio_in[4]
+port 23 nsew signal input
+flabel metal4 s 40794 64872 40854 65072 0 FreeSans 368 90 0 0 uio_in[5]
+port 24 nsew signal input
+flabel metal4 s 39338 64872 39398 65072 0 FreeSans 368 90 0 0 uio_in[6]
+port 25 nsew signal input
+flabel metal4 s 37882 64872 37942 65072 0 FreeSans 368 90 0 0 uio_in[7]
+port 26 nsew signal input
+flabel metal4 s 13130 64872 13190 65072 0 FreeSans 368 90 0 0 uio_oe[0]
+port 27 nsew signal output
+flabel metal4 s 11674 64872 11734 65072 0 FreeSans 368 90 0 0 uio_oe[1]
+port 28 nsew signal output
+flabel metal4 s 10218 64872 10278 65072 0 FreeSans 368 90 0 0 uio_oe[2]
+port 29 nsew signal output
+flabel metal4 s 8762 64872 8822 65072 0 FreeSans 368 90 0 0 uio_oe[3]
+port 30 nsew signal output
+flabel metal4 s 7306 64872 7366 65072 0 FreeSans 368 90 0 0 uio_oe[4]
+port 31 nsew signal output
+flabel metal4 s 5850 64872 5910 65072 0 FreeSans 368 90 0 0 uio_oe[5]
+port 32 nsew signal output
+flabel metal4 s 4394 64872 4454 65072 0 FreeSans 368 90 0 0 uio_oe[6]
+port 33 nsew signal output
+flabel metal4 s 2938 64872 2998 65072 0 FreeSans 368 90 0 0 uio_oe[7]
+port 34 nsew signal output
+flabel metal4 s 24778 64872 24838 65072 0 FreeSans 368 90 0 0 uio_out[0]
+port 35 nsew signal output
+flabel metal4 s 23322 64872 23382 65072 0 FreeSans 368 90 0 0 uio_out[1]
+port 36 nsew signal output
+flabel metal4 s 21866 64872 21926 65072 0 FreeSans 368 90 0 0 uio_out[2]
+port 37 nsew signal output
+flabel metal4 s 20410 64872 20470 65072 0 FreeSans 368 90 0 0 uio_out[3]
+port 38 nsew signal output
+flabel metal4 s 18954 64872 19014 65072 0 FreeSans 368 90 0 0 uio_out[4]
+port 39 nsew signal output
+flabel metal4 s 17498 64872 17558 65072 0 FreeSans 368 90 0 0 uio_out[5]
+port 40 nsew signal output
+flabel metal4 s 16042 64872 16102 65072 0 FreeSans 368 90 0 0 uio_out[6]
+port 41 nsew signal output
+flabel metal4 s 14586 64872 14646 65072 0 FreeSans 368 90 0 0 uio_out[7]
+port 42 nsew signal output
+flabel metal4 s 36426 64872 36486 65072 0 FreeSans 368 90 0 0 uo_out[0]
+port 43 nsew signal output
+flabel metal4 s 34970 64872 35030 65072 0 FreeSans 368 90 0 0 uo_out[1]
+port 44 nsew signal output
+flabel metal4 s 33514 64872 33574 65072 0 FreeSans 368 90 0 0 uo_out[2]
+port 45 nsew signal output
+flabel metal4 s 32058 64872 32118 65072 0 FreeSans 368 90 0 0 uo_out[3]
+port 46 nsew signal output
+flabel metal4 s 30602 64872 30662 65072 0 FreeSans 368 90 0 0 uo_out[4]
+port 47 nsew signal output
+flabel metal4 s 29146 64872 29206 65072 0 FreeSans 368 90 0 0 uo_out[5]
+port 48 nsew signal output
+flabel metal4 s 27690 64872 27750 65072 0 FreeSans 368 90 0 0 uo_out[6]
+port 49 nsew signal output
+flabel metal4 s 26234 64872 26294 65072 0 FreeSans 368 90 0 0 uo_out[7]
+port 50 nsew signal output
+flabel metal4 200 1000 600 64072 1 FreeSans 400 0 0 0 VDPWR
+port 51 nsew power bidirectional
+flabel metal4 800 1000 1200 64072 1 FreeSans 400 0 0 0 VGND
+port 52 nsew ground bidirectional
+flabel metal4 1400 1000 1800 64072 1 FreeSans 400 0 0 0 VAPWR
+port 53 nsew power bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 65744 65072
+<< end >>

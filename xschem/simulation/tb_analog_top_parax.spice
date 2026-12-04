@@ -29,7 +29,7 @@ Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
   set wr_vecnames
   dc Vcode 0 255 1
 
-  wrdata tb_analog_top.txt v(parax_out)
+  wrdata tb_analog_top_parax.txt v(parax_out)
 
   tran 0.1n 5.2u
   let veq = 1.65 - 1.5*(v(parax_out) - 1.65)

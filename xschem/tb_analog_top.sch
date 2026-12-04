@@ -7,8 +7,8 @@ S {}
 E {}
 L 9 1140 -1450 1140 -700 {}
 B 2 800 -650 1600 -250 {flags=graph
-y1=6.4e-10
-y2=2.8
+y1=-0.0072
+y2=3.3
 ypos1=0
 ypos2=2
 divy=5
@@ -28,9 +28,10 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=0}
+hilight_wave=2}
 T {Expected output for comparison (no parax)} 1260 -1300 0 0 0.4 0.4 {}
 T {SPICE from extracted parasitics} 410 -1320 0 0 0.4 0.4 {}
+T {need to fix veq equation} 350 -380 0 0 0.5 0.5 {}
 N 120 -850 120 -830 {
 lab=VDD}
 N 240 -850 240 -830 {
@@ -105,7 +106,7 @@ C {code_shown.sym} 70 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
   wrdata tb_analog_top.txt v(no_parax_out)
 
   tran 0.1n 5.2u
-  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
+  let veq = - 1.65 + 1.5*(v(no_parax_out) - 1.65)
   write tb_analog_top.raw
 .endc
 "}
