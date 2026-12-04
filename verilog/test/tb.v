@@ -18,8 +18,8 @@ module tb ();
   reg rst_n;
   reg enable;
   reg data_in;
-  reg [4:0] nB;
-  reg [7:0] nT;
+  reg [4:0] B;
+  reg [7:0] T;
 
 `ifdef GL_TEST
   wire VPWR = 1'b1;
@@ -40,8 +40,8 @@ module tb ();
     .enable(enable),
     .data_in(data_in),
 
-    .nB(nB),
-    .nT(nT)
+    .B(B),
+    .T(T)
   );
 
 endmodule

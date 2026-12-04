@@ -60,5 +60,6 @@ gl-test:
 	source venv/bin/activate && \
 	pip install -r requirements.txt && \
 	$(MAKE) -B GATES=yes
+
 clean:
 	rm -rf ../mag/* ../gds/* ../lef/*

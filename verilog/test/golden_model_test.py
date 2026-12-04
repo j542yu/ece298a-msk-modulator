@@ -14,7 +14,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "python_expe
 from rtl_golden_model import *
 
 def get_dut_output(dut):
-    return (int(dut.nT.value) << 5) | int(dut.nB.value)
+    return (int(dut.T.value) << 5) | int(dut.B.value)
 
 def encode_5_3(cos_code):
     cos_out_7_5 = cos_code >> 5
@@ -55,7 +55,7 @@ async def step(dut, model, enable, sample, rst_n=1):
     # Get actual output
     actual = get_dut_output(dut)
 
-    assert actual == (~expected) & 0b111111111111, (
+    assert actual == expected & 0b111111111111, (
         f"Mismatch!\n"
         f"Input: {sample}\n"
         f"Enable: {enable}\n"

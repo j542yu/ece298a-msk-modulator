@@ -10,6 +10,7 @@ project:
   # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x2"          # Analog tile
   analog_pins: 1
+  uses_3v3: true
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_ece298a_msk_modulator"
