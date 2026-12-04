@@ -3,7 +3,7 @@
 
 # defaults
 SIM ?= icarus
-FST ?=
+FST ?= -fst
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../rtl
 PROJECT_SOURCES = modulator.v cos_lut.v

@@ -3,13 +3,12 @@
 module tt_um_modulator (
   input wire clk,
   input wire rst_n,
-  input wire enable,  
+  input wire enable,
   input wire data_in,
+  input wire analog_test,
 
-  // Inverted logic because DAC is driven by
-  // CMOS inverters acting as switches
-  output wire [4:0] nB,
-  output wire [6:0] nT
+  output wire [4:0] B,
+  output wire [6:0] T
 );
 
 /*
@@ -67,13 +66,15 @@ end
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
     phase <= 16'b0;
-  end else if (enable_sync) begin
+  end else if (enable_sync && !analog_test) begin
     // 0x800 is the integer code of pi / (2*m) where m = 8 samples / symbol
     if (in_sync) begin
       phase <= phase + IF_OFFSET + 16'h0800;
     end else begin
       phase <= phase + IF_OFFSET - 16'h0800;
     end
+  // end else if (enable_sync && analog_test) begin
+  //   phase <= phase + 16'h0100;
   end
 end
 
@@ -83,31 +84,43 @@ end
    last flop and DAC input due to thermometer decoder
 */
 
-reg [6:0] nT_r;
-reg [4:0] nB_r;
+reg [6:0] T_r;
+reg [4:0] B_r;
+reg [7:0] ramp;
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
-    nT_r <= 7'b1111111;
-    nB_r <= 5'b11111;
+    T_r <= 7'b0;
+    B_r <= 5'b0;
+    ramp <= 8'b0;
+  end else if (analog_test) begin
+    ramp <= ramp + analog_test;
+    T_r <= {
+      (ramp[7:5] >= 3'd7), (ramp[7:5] >= 3'd6),
+      (ramp[7:5] >= 3'd5), (ramp[7:5] >= 3'd4),
+      (ramp[7:5] >= 3'd3), (ramp[7:5] >= 3'd2),
+      (ramp[7:5] >= 3'd1)
+    };
+    B_r <= ramp[4:0];
   end else begin
-    nT_r <= ~{
+    T_r <= {
       (cos_out[7:5] >= 3'd7), (cos_out[7:5] >= 3'd6),
       (cos_out[7:5] >= 3'd5), (cos_out[7:5] >= 3'd4),
       (cos_out[7:5] >= 3'd3), (cos_out[7:5] >= 3'd2),
       (cos_out[7:5] >= 3'd1)
     };
-    nB_r <= ~cos_out[4:0];
+    B_r <= cos_out[4:0];
   end
 end
 
-assign nT = nT_r;
-assign nB = nB_r;
+assign T = T_r;
+assign B = B_r;
 
 /* Total 4 clock cycles of latency:
    * First 2 from the 2 flop synchronizer
    * 1 cycle of latency to wait for phase to update in phase accumulator
    * 1 cycle of latency to wait for T_r, B_r to update to reflect changed phase
+   * This affects the ramp as well
 */
 
 endmodule

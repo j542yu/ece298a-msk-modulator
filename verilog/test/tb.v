@@ -8,7 +8,7 @@ module tb ();
 
   // Dump the signals to a VCD file. You can view it with gtkwave or surfer.
   initial begin
-    $dumpfile("tb.vcd");
+    $dumpfile("tb.fst");
     $dumpvars(0, tb);
     #1;
   end
@@ -18,30 +18,32 @@ module tb ();
   reg rst_n;
   reg enable;
   reg data_in;
-  reg [4:0] nB;
-  reg [7:0] nT;
+  reg [4:0] B;
+  reg [6:0] T;
+  reg analog_test;
 
-`ifdef GL_TEST
-  wire VPWR = 1'b1;
-  wire VGND = 1'b0;
-`endif
+  `ifdef GL_TEST
+    wire VPWR = 1'b1;
+    wire VGND = 1'b0;
+  `endif
 
   // Replace tt_um_example with your module name:
   tt_um_modulator user_project (
 
       // Include power ports for the Gate Level test:
-`ifdef GL_TEST
-      .VPWR(VPWR),
-      .VGND(VGND),
-`endif
+    `ifdef GL_TEST
+          .VPWR(VPWR),
+          .VGND(VGND),
+    `endif
 
     .clk(clk),
     .rst_n(rst_n),
     .enable(enable),
     .data_in(data_in),
+    .analog_test(analog_test),
 
-    .nB(nB),
-    .nT(nT)
+    .B(B),
+    .T(T)
   );
 
 endmodule
