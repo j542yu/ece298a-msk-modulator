@@ -72,17 +72,11 @@ C {code_shown.sym} 80 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
   set wr_vecnames
   dc Vcode 0 255 1
 
-  * convert to equivalent DAC voltage without
-  * attenuation from buffer to test DNL and INL
-  * with same script
-  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
-  wrdata tb_analog_top.txt v(veq)
+  wrdata tb_analog_top_parax.txt v(parax_out)
 
   tran 0.1n 5.2u
-  * define again since starting tran so ngspice will
-  * wipe out veq defined for the dc run
-  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
-  write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) v(veq) v(x3.vref)
+  let veq = 1.65 - 1.5*(v(parax_out) - 1.65)
+  write tb_analog_top_parax.raw
 .endc
 "}
 C {devices/code_shown.sym} 70 -670 0 0 {name=MODELS only_toplevel=true
@@ -121,9 +115,9 @@ BT5 T[5] 0 V = v(code) > 191.5 ? v(VDD) : 0
 BT6 T[6] 0 V = v(code) > 223.5 ? v(VDD) : 0"}
 C {dac_5_3.sym} 1460 -1040 0 0 {name=x2
 spice_ignore=false}
-C {ipin.sym} 1310 -1050 0 0 {name=x15 lab="B_ideal[4:0]"
+C {ipin.sym} 1310 -1050 0 0 {name=x15 lab="B[4:0]"
 spice_ignore=false}
-C {ipin.sym} 1310 -1030 0 0 {name=x16 lab="T_ideal[6:0]"
+C {ipin.sym} 1310 -1030 0 0 {name=x16 lab="T[6:0]"
 spice_ignore=false}
 C {lab_pin.sym} 1610 -1050 0 1 {name=x17 lab="DAC_SCH_OUT"
 spice_ignore=false}

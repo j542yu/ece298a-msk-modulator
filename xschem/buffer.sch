@@ -106,13 +106,9 @@ model=ppolyf_u_1k
 spiceprefix=X
 m=1}
 C {lab_pin.sym} 150 -260 0 0 {name=p10 lab=VDD}
-C {symbols/cap_mim_2f0fF.sym} 420 -230 2 0 {name=C3
-W=54.8e-6
-L=27.4e-6
-model=cap_mim_2f0fF
-spiceprefix=X
-m=1}
 C {lab_pin.sym} 270 -180 0 0 {name=p9 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 250 -230 0 0 {name=p11 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 420 -180 0 0 {name=p12 sig_type=std_logic lab=VSS}
 C {iopin.sym} 460 -520 0 0 {name=p13 sig_type=std_logic lab=LOOP_1}
+C {momcap_3p0_parax.sym} 420 -230 0 0 {name=x2}
+C {lab_pin.sym} 400 -230 0 0 {name=p14 sig_type=std_logic lab=VSS}

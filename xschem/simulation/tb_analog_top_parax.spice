@@ -1,12 +1,10 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_analog_top_parax.sch
-**.subckt tb_analog_top_parax B_ideal[4],B_ideal[3],B_ideal[2],B_ideal[1],B_ideal[0]
-*+ T_ideal[6],T_ideal[5],T_ideal[4],T_ideal[3],T_ideal[2],T_ideal[1],T_ideal[0]
-*.ipin B_ideal[4],B_ideal[3],B_ideal[2],B_ideal[1],B_ideal[0]
-*.ipin T_ideal[6],T_ideal[5],T_ideal[4],T_ideal[3],T_ideal[2],T_ideal[1],T_ideal[0]
+**.subckt tb_analog_top_parax B[4],B[3],B[2],B[1],B[0] T[6],T[5],T[4],T[3],T[2],T[1],T[0]
+*.ipin B[4],B[3],B[2],B[1],B[0]
+*.ipin T[6],T[5],T[4],T[3],T[2],T[1],T[0]
 x1 B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] VDD DAC_PARAX_OUT GND
 + dac_5_3_switch_parax
-x2 DAC_SCH_OUT B_ideal[4] B_ideal[3] B_ideal[2] B_ideal[1] B_ideal[0] T_ideal[6] T_ideal[5]
-+ T_ideal[4] T_ideal[3] T_ideal[2] T_ideal[1] T_ideal[0] GND dac_5_3
+x2 DAC_SCH_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] GND dac_5_3
 x3 VDD GND DAC_PARAX_OUT PARAX_OUT PARAX_OUT buffer_parax
 VDD VDD GND 3.3
 Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
@@ -31,17 +29,11 @@ Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
   set wr_vecnames
   dc Vcode 0 255 1
 
-  * convert to equivalent DAC voltage without
-  * attenuation from buffer to test DNL and INL
-  * with same script
-  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
-  wrdata tb_analog_top.txt v(veq)
+  wrdata tb_analog_top.txt v(parax_out)
 
   tran 0.1n 5.2u
-  * define again since starting tran so ngspice will
-  * wipe out veq defined for the dc run
-  let veq = 1.65 - 1.5*(v(no_parax_out) - 1.65)
-  write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) v(veq) v(x3.vref)
+  let veq = 1.65 - 1.5*(v(parax_out) - 1.65)
+  write tb_analog_top_parax.raw
 .endc
 
 

@@ -22,9 +22,10 @@ has approx 350 ohm/sq} 540 -230 0 0 0.2 0.2 {}
 T {Approx. Cc >= 0.22*CL for 60 deg PM. 
 Assuming 5 pF parasitic cap at output 
 pin with ~1 pF of routing, so 
-CL = 6 pF and Cc = 1.5 pF (MIM cap, 2fF/um^2)} 700 -230 0 0 0.2 0.2 {}
-T {Dummies at edge of
-matched input diff pair} 110 -840 0 0 0.3 0.3 {}
+CL = 6 pF and Cc = 1.5 pF (MOM cap)} 700 -230 0 0 0.2 0.2 {}
+T {Dummies not shown since version used
+for LVS is op_amp_no_cap.sch since LVS
+extraction doesn't recognize the MOM caps} 200 -790 0 0 0.5 0.5 {}
 N 320 -310 450 -310 {
 lab=n2}
 N 280 -390 280 -340 {
@@ -107,32 +108,6 @@ N 490 -450 490 -420 {
 lab=tail}
 N 490 -450 520 -450 {
 lab=tail}
-N 130 -780 130 -750 {
-lab=#net2}
-N 130 -780 170 -780 {
-lab=#net2}
-N 360 -780 360 -750 {
-lab=#net3}
-N 320 -780 360 -780 {
-lab=#net3}
-N 170 -750 320 -750 {
-lab=tail}
-N 170 -720 320 -720 {
-lab=n2}
-N 550 -740 550 -710 {
-lab=VSS}
-N 510 -710 550 -710 {
-lab=VSS}
-N 620 -740 620 -710 {
-lab=VSS}
-N 620 -710 660 -710 {
-lab=VSS}
-N 510 -790 510 -770 {
-lab=n2}
-N 660 -790 660 -770 {
-lab=n2}
-N 550 -710 620 -710 {
-lab=VSS}
 C {iopin.sym} 490 -630 0 1 {name=p11 lab=VDD}
 C {iopin.sym} 500 -220 0 1 {name=p12 lab=VSS}
 C {ipin.sym} 560 -420 0 1 {name=p13 lab=VPLUS}
@@ -278,68 +253,5 @@ C {lab_pin.sym} 830 -530 2 1 {name=p16 sig_type=std_logic lab=vb}
 C {lab_pin.sym} 520 -370 2 1 {name=p17 sig_type=std_logic lab=n1}
 C {lab_pin.sym} 350 -330 2 0 {name=p18 sig_type=std_logic lab=n2}
 C {lab_pin.sym} 400 -490 2 1 {name=p20 sig_type=std_logic lab=tail}
-C {momcap_1p5_parax.sym} 740 -370 3 0 {}
+C {momcap_1p5_parax.sym} 740 -370 3 0 {name=Cc}
 C {lab_pin.sym} 740 -350 0 1 {name=p21 sig_type=std_logic lab=VSS}
-C {symbols/pfet_03v3.sym} 150 -750 0 0 {name=XM11
-L=0.7u
-W=16u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=pfet_03v3
-spiceprefix=X
-}
-C {symbols/pfet_03v3.sym} 340 -750 0 1 {name=XM12
-L=0.7u
-W=16u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=pfet_03v3
-spiceprefix=X
-}
-C {lab_pin.sym} 170 -720 0 1 {name=p22 lab=n2}
-C {lab_pin.sym} 170 -750 2 0 {name=p26 sig_type=std_logic lab=tail}
-C {symbols/nfet_03v3.sym} 530 -740 0 1 {name=XM9
-L=0.7u
-W=16u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=nfet_03v3
-spiceprefix=X
-}
-C {symbols/nfet_03v3.sym} 640 -740 0 0 {name=XM10
-L=0.7u
-W=16u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=nfet_03v3
-spiceprefix=X
-}
-C {lab_pin.sym} 510 -790 2 0 {name=p23 sig_type=std_logic lab=n2}
-C {lab_pin.sym} 660 -790 2 1 {name=p24 sig_type=std_logic lab=n2}
-C {lab_pin.sym} 550 -730 0 1 {name=p25 sig_type=std_logic lab=VSS}
-C {lab_pin.sym} 660 -740 0 1 {name=p27 sig_type=std_logic lab=VSS}
-C {lab_pin.sym} 510 -740 0 0 {name=p28 sig_type=std_logic lab=VSS}
