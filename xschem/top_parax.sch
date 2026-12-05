@@ -5,13 +5,6 @@ K {}
 V {}
 S {}
 E {}
-T {Tying VREF to ua[1] in layout so that
-can provide extra decoupling cap if
-VREF (voltage divided from VAPWR) is too noisy
-
-And also can override voltage divider
-since power supply would have lower impedance
-than the voltage divider (50 kOhm)} 430 -1350 0 0 0.3 0.3 {}
 C {title.sym} 180 -50 0 0 {name=l1 author="Judy Yu, Gracia Xia"}
 C {tt_um_modulator.sym} 280 -410 0 0 {name=x1}
 C {analog_top_parax.sym} 700 -410 0 0 {name=x2}
@@ -40,12 +33,13 @@ C {lab_pin.sym} 530 -290 0 0 {name=p22 sig_type=std_logic lab=t4}
 C {lab_pin.sym} 530 -260 0 0 {name=p23 sig_type=std_logic lab=t5}
 C {lab_pin.sym} 530 -230 0 0 {name=p24 sig_type=std_logic lab=t6}
 C {opin.sym} 860 -560 0 0 {name=p25 sig_type=std_logic lab=ua[0]}
-C {lab_pin.sym} 790 -190 0 1 {name=p26 sig_type=std_logic lab=VAPWR}
+C {lab_pin.sym} 760 -190 0 0 {name=p26 sig_type=std_logic lab=VAPWR}
 C {iopin.sym} 340 -190 0 1 {name=p27 sig_type=std_logic lab=VAPWR}
 C {iopin.sym} 370 -190 0 0 {name=p28 sig_type=std_logic lab=VGND}
-C {lab_pin.sym} 760 -190 0 0 {name=p29 sig_type=std_logic lab=VGND}
+C {lab_pin.sym} 790 -190 0 1 {name=p29 sig_type=std_logic lab=VGND}
 C {ipin.sym} 110 -560 0 0 {name=p30 sig_type=std_logic lab=ui_in[0]}
 C {ipin.sym} 110 -270 0 0 {name=p31 sig_type=std_logic lab=ui_in[1]}
 C {ipin.sym} 110 -250 0 0 {name=p32 sig_type=std_logic lab=clk}
 C {ipin.sym} 110 -230 0 0 {name=p33 sig_type=std_logic lab=rst_n}
 C {ipin.sym} 110 -520 0 0 {name=p34 sig_type=std_logic lab=ui_in[2]}
+C {opin.sym} 210 -190 3 1 {name=p35 sig_type=std_logic lab=uo_out[0]}

@@ -7,7 +7,7 @@ S {}
 E {}
 L 9 1140 -1450 1140 -700 {}
 B 2 800 -650 1600 -250 {flags=graph
-y1=-1.3e-05
+y1=0
 y2=3.4
 ypos1=0
 ypos2=2
@@ -28,7 +28,7 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=0}
+hilight_wave=2}
 T {Expected output for comparison (no parax)} 1260 -1300 0 0 0.4 0.4 {}
 T {SPICE from extracted parasitics} 390 -1410 0 0 0.4 0.4 {}
 N 240 -850 240 -830 {
@@ -89,15 +89,15 @@ C {code_shown.sym} 70 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
   set wr_singlescale
   set wr_vecnames
   dc Vcode 0 255 1
-
-  wrdata tb_analog_top_parax.txt v(parax_out)
+  let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
+  wrdata tb_analog_top_parax.txt v(veq)
 
   tran 1n 5.2u
   let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
   write tb_analog_top_parax.raw all
 .endc
 "}
-C {code.sym} 640 -660 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----
+C {code.sym} 620 -450 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----
 
 B0 B[0] 0 V = v(VDD)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
 B1 B[1] 0 V = v(VDD)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))

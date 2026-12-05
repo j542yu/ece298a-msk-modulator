@@ -64,7 +64,7 @@ hilight_wave=0
 
 color=12
 node=dac_ideal}
-C {tt_um_modulator_parax.sym} 300 -1290 0 0 {name=x1}
+C {tt_um_modulator.sym} 300 -1290 0 0 {name=x1}
 C {vsource.sym} 360 -1040 0 1 {name=V1 value=3.3 savecurrent=false}
 C {gnd.sym} 360 -1010 0 1 {name=l1 lab=GND}
 C {ipin.sym} 130 -1440 0 0 {name=p1 lab=data_in}
@@ -124,3 +124,5 @@ value="
 .lib $::180MCU_MODELS/sm141064.ngspice mimcap_typical
 * .lib $::180MCU_MODELS/sm141064.ngspice res_statistical
 "}
+C {ipin.sym} 130 -1400 0 0 {name=p17 lab=analog_test}
+C {lab_pin.sym} 230 -1070 0 1 {name=p18 sig_type=std_logic lab=output_valid}

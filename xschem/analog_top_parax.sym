@@ -55,8 +55,8 @@ sim_pinnumber=11}
 B 5 -172.5 177.5 -167.5 182.5 {name=t6 dir=in
 sim_pinnumber=12}
 B 5 157.5 -152.5 162.5 -147.5 {name=VOUT dir=out sim_pinnumber=13}
-B 5 57.5 217.5 62.5 222.5 {name=VAPWR dir=inout sim_pinnumber=14}
-B 5 87.5 217.5 92.5 222.5 {name=VGND dir=inout sim_pinnumber=15}
+B 5 57.5 217.5 62.5 222.5 {name=VAPWR dir=out sim_pinnumber=14}
+B 5 87.5 217.5 92.5 222.5 {name=VGND dir=out sim_pinnumber=15}
 T {b0} -145 -154 0 0 0.2 0.2 {}
 T {b1} -145 -124 0 0 0.2 0.2 {}
 T {b2} -145 -94 0 0 0.2 0.2 {}
@@ -67,10 +67,10 @@ T {t1} -145 26 0 0 0.2 0.2 {}
 T {t2} -145 56 0 0 0.2 0.2 {}
 T {t3} -145 86 0 0 0.2 0.2 {}
 T {t4} -145 116 0 0 0.2 0.2 {}
-T {t5]} -145 146 0 0 0.2 0.2 {}
+T {t5} -145 146 0 0 0.2 0.2 {}
 T {t6} -145 176 0 0 0.2 0.2 {}
 T {@symname} -47.5 14 0 0 0.3 0.3 {}
 T {VOUT} 135 -154 0 1 0.2 0.2 {}
 T {@name} 125 -192 0 0 0.2 0.2 {}
-T {VAPWR} 56 195 3 0 0.2 0.2 {}
-T {VGND} 86 195 3 0 0.2 0.2 {}
+T {VAPWR} 64 195 1 1 0.2 0.2 {}
+T {VGND} 94 195 1 1 0.2 0.2 {}

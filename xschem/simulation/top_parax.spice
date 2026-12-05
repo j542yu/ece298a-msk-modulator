@@ -1,0 +1,24 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/top_parax.sch
+**.subckt top_parax ua[0] VAPWR VGND ui_in[0] ui_in[1] clk rst_n ui_in[2] uo_out[0]
+*.opin ua[0]
+*.iopin VAPWR
+*.iopin VGND
+*.ipin ui_in[0]
+*.ipin ui_in[1]
+*.ipin clk
+*.ipin rst_n
+*.ipin ui_in[2]
+*.ipin uo_out[0]
+x1 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 VGND VAPWR ui_in[2] clk ui_in[0] ui_in[1] uo_out[0] rst_n
++ tt_um_modulator
+x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 ua[0] VAPWR VGND analog_top_parax
+**.ends
+
+* expanding   symbol:  tt_um_modulator.sym # of pins=20
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_modulator.sym
+.include ../../mag/spice/tt_um_modulator.lvs.spice
+
+* expanding   symbol:  analog_top_parax.sym # of pins=15
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/analog_top_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/analog_top_fixed_parax.spice
+.end

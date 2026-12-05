@@ -31,6 +31,9 @@ T {rst_n} -125 36 0 0 0.2 0.2 {}
 B 5 147.5 -22.5 152.5 -17.5 {name=VGND sig_type=std_logic dir=inout}
 L 7 130 -20 150 -20 {}
 T {VGND} 125 -24 0 1 0.2 0.2 {}
-B 5 147.5 -2.5 152.5 2.5 {name=VAPWR sig_type=std_logic dir=inout}
-L 7 130 0 150 0 {}
-T {VAPWR} 125 -4 0 1 0.2 0.2 {}
+B 5 147.5 -2.5 152.5 2.5 {name=uo_out[0] sig_type=std_logic dir=out}
+L 4 130 0 150 0 {}
+T {uo_out[0]} 125 -4 0 1 0.2 0.2 {}
+B 5 147.5 17.5 152.5 22.5 {name=VAPWR sig_type=std_logic dir=inout}
+L 7 130 20 150 20 {}
+T {VAPWR} 125 16 0 1 0.2 0.2 {}

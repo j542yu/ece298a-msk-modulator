@@ -35,8 +35,8 @@ x1 B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] parax_out VDD GND
   set wr_singlescale
   set wr_vecnames
   dc Vcode 0 255 1
-
-  wrdata tb_analog_top_parax.txt v(parax_out)
+  let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
+  wrdata tb_analog_top_parax.txt v(veq)
 
   tran 1n 5.2u
   let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
