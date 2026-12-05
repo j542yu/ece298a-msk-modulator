@@ -6,7 +6,7 @@ UNITS DISTANCE MICRONS 2000 ;
 DIEAREA ( 0 0 ) ( 420000 320000 ) ;
 COMPONENTS 0 ;
 END COMPONENTS
-PINS 17 ;
+PINS 18 ;
     - clk + NET clk + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
@@ -27,6 +27,10 @@ PINS 17 ;
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 332900 319000 ) N ;
+    - output_valid + NET output_valid + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 244700 319000 ) N ;
     - B[1] + NET B[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
@@ -80,12 +84,13 @@ SPECIALNETS 2 ;
     - VDD + USE POWER ;
     - VSS + USE GROUND ;
 END SPECIALNETS
-NETS 17 ;
+NETS 18 ;
     - clk ( PIN clk ) + USE SIGNAL ;
     - rst_n ( PIN rst_n ) + USE SIGNAL ;
     - data_in ( PIN data_in ) + USE SIGNAL ;
     - enable ( PIN enable ) + USE SIGNAL ;
     - analog_test ( PIN analog_test ) + USE SIGNAL ;
+    - output_valid ( PIN output_valid ) + USE SIGNAL ;
     - B[1] ( PIN B[1] ) + USE SIGNAL ;
     - B[0] ( PIN B[0] ) + USE SIGNAL ;
     - T[6] ( PIN T[6] ) + USE SIGNAL ;
