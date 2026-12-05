@@ -82,8 +82,8 @@ always @(posedge clk or negedge rst_n) begin
     end else begin
       phase <= phase + IF_OFFSET - 16'h0800;
     end
-  // end else if (analog_sync) begin
-  //   ramp <= ramp + analog_sync;
+  end else if (analog_sync) begin
+    ramp <= ramp + {7'b0, {analog_sync}};
   end
 end
 
