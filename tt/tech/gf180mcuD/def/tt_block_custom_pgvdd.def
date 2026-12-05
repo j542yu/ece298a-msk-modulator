@@ -3,74 +3,74 @@ DIVIDERCHAR "/" ;
 BUSBITCHARS "[]" ;
 DESIGN tt_um_modulator ;
 UNITS DISTANCE MICRONS 2000 ;
-DIEAREA ( 0 0 ) ( 210000 400000 ) ;
+DIEAREA ( 0 0 ) ( 380000 240000 ) ;
 COMPONENTS 0 ;
 END COMPONENTS
 PINS 16 ;
     - clk + NET clk + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 181700 399000 ) N ;
+        + PLACED ( 351700 239000 ) N ;
     - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 167000 399000 ) N ;
+        + PLACED ( 337000 239000 ) N ;
     - data_in + NET data_in + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 152300 399000 ) N ;
+        + PLACED ( 322300 239000 ) N ;
     - enable + NET enable + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 137600 399000 ) N ;
-    - T[6] + NET T[6] + DIRECTION OUTPUT + USE SIGNAL
+        + PLACED ( 307600 239000 ) N ;
+    - nT[6] + NET nT[6] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 28300 1000 ) N ;
-    - T[5] + NET T[5] + DIRECTION OUTPUT + USE SIGNAL
+    - nT[5] + NET nT[5] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 37300 1000 ) N ;
-    - T[4] + NET T[4] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 58900 1000 ) N ;
+    - nT[4] + NET nT[4] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 46300 1000 ) N ;
-    - T[3] + NET T[3] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 89500 1000 ) N ;
+    - nT[3] + NET nT[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 55300 1000 ) N ;
-    - T[2] + NET T[2] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 120100 1000 ) N ;
+    - nT[2] + NET nT[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 64300 1000 ) N ;
-    - T[1] + NET T[1] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 150700 1000 ) N ;
+    - nT[1] + NET nT[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 73300 1000 ) N ;
-    - T[0] + NET T[0] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 181300 1000 ) N ;
+    - nT[0] + NET nT[0] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 82300 1000 ) N ;
-    - B[4] + NET B[4] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 211900 1000 ) N ;
+    - nB[4] + NET nB[4] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 91300 1000 ) N ;
-    - B[3] + NET B[3] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 242500 1000 ) N ;
+    - nB[3] + NET nB[3] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 120300 1000 ) N ;
-    - B[2] + NET B[2] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 273100 1000 ) N ;
+    - nB[2] + NET nB[2] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 149300 1000 ) N ;
-    - B[1] + NET B[1] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 303700 1000 ) N ;
+    - nB[1] + NET nB[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 178300 1000 ) N ;
-    - B[0] + NET B[0] + DIRECTION OUTPUT + USE SIGNAL
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 334300 1000 ) N ;
+    - nB[0] + NET nB[0] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
-        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 207300 1000 ) N ;
+        + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 364900 1000 ) N ;
 END PINS
 SPECIALNETS 2 ;
     - VDD + USE POWER ;
@@ -81,17 +81,17 @@ NETS 16 ;
     - rst_n ( PIN rst_n ) + USE SIGNAL ;
     - data_in ( PIN data_in ) + USE SIGNAL ;
     - enable ( PIN enable ) + USE SIGNAL ;
-    - T[6] ( PIN T[6] ) + USE SIGNAL ;
-    - T[5] ( PIN T[5] ) + USE SIGNAL ;
-    - T[4] ( PIN T[4] ) + USE SIGNAL ;
-    - T[3] ( PIN T[3] ) + USE SIGNAL ;
-    - T[2] ( PIN T[2] ) + USE SIGNAL ;
-    - T[1] ( PIN T[1] ) + USE SIGNAL ;
-    - T[0] ( PIN T[0] ) + USE SIGNAL ;
-    - B[4] ( PIN B[4] ) + USE SIGNAL ;
-    - B[3] ( PIN B[3] ) + USE SIGNAL ;
-    - B[2] ( PIN B[2] ) + USE SIGNAL ;
-    - B[1] ( PIN B[1] ) + USE SIGNAL ;
-    - B[0] ( PIN B[0] ) + USE SIGNAL ;
+    - nT[6] ( PIN nT[6] ) + USE SIGNAL ;
+    - nT[5] ( PIN nT[5] ) + USE SIGNAL ;
+    - nT[4] ( PIN nT[4] ) + USE SIGNAL ;
+    - nT[3] ( PIN nT[3] ) + USE SIGNAL ;
+    - nT[2] ( PIN nT[2] ) + USE SIGNAL ;
+    - nT[1] ( PIN nT[1] ) + USE SIGNAL ;
+    - nT[0] ( PIN nT[0] ) + USE SIGNAL ;
+    - nB[4] ( PIN nB[4] ) + USE SIGNAL ;
+    - nB[3] ( PIN nB[3] ) + USE SIGNAL ;
+    - nB[2] ( PIN nB[2] ) + USE SIGNAL ;
+    - nB[1] ( PIN nB[1] ) + USE SIGNAL ;
+    - nB[0] ( PIN nB[0] ) + USE SIGNAL ;
 END NETS
 END DESIGN

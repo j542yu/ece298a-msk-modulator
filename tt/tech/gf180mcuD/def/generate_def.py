@@ -21,7 +21,7 @@ TILE_NAME = "custom"
 TT_DIR = SCRIPT_DIR.parent.parent.parent.parent
 OUTPUT_FILE =  "tt_block_custom_pgvdd.def"
 
-PIN_LAYER = "Metal4"
+PIN_LAYER = "Metal2"
 
 # Default pin dimensions in microns:
 # (width along edge, depth perpendicular to edge)
@@ -41,7 +41,7 @@ DEFAULT_PIN_SIZE = {
 # ============================================================
 
 # Pin names support bus notation:
-#   "B[4:0]" expands to B[4], B[3], ..., B[0]
+#   "nB[4:0]" expands to nB[4], nB[3], ..., nB[0]
 #
 # Each pin has a direction:
 #   INPUT, OUTPUT, INOUT
@@ -57,8 +57,8 @@ PINS = {
     ],
 
     "bottom": [
-        {"name": "T[6:0]", "direction": "OUTPUT", "spacing": 4.5},
-        {"name": "B[4:0]", "direction": "OUTPUT", "spacing": 14.5},
+        {"name": "nT[6:0]", "direction": "OUTPUT"},
+        {"name": "nB[4:0]", "direction": "OUTPUT"},
     ],
 
     "left": [],
@@ -84,13 +84,15 @@ SIDE_CONFIG = {
         "spacing": 7.35,
         "clearance": 14,
         "size": (0.3, 1.0),
+        "pin_layer": "Metal4"
     },
 
     "bottom": {
         "alignment": "left",
-        "spacing": 7.35,
+        "spacing": 15.3,
         "clearance": 14,
         "size": (0.3, 1.0),
+        "pin_layer": "Metal2"
     },
 
     "left": {
@@ -98,6 +100,7 @@ SIDE_CONFIG = {
         "spacing": 14.3,
         "clearance": 8,
         "size": (1.0, 0.3),
+        "pin_layer": "Metal4"
     },
 
     "right": {
@@ -105,6 +108,7 @@ SIDE_CONFIG = {
         "spacing": 14.3,
         "clearance": 8,
         "size": (1.0, 0.3),
+        "pin_layer": "Metal4"
     },
 }
 
@@ -177,8 +181,8 @@ def expand_pin_name(name):
     Expand bus notation into individual pin names.
 
     Examples:
-        B[4:0] -> B[4], B[3], B[2], B[1], B[0]
-        T[0:3] -> T[0], T[1], T[2], T[3]
+        nB[4:0] -> nB[4], nB[3], nB[2], nB[1], nB[0]
+        nT[0:3] -> nT[0], nT[1], nT[2], nT[3]
 
     Non-bus names are returned unchanged.
     """
@@ -205,10 +209,10 @@ def expand_pins():
     Expand all buses and return pins grouped by side.
 
     Each resulting pin is represented by:
-        (name, direction, spacing)
+        (name, direction, spacing, pin_layer)
 
-    Spacing is inherited from the bus definition.
-    If unspecified, use the side's default spacing.
+    Spacing and pin_layer are inherited from PINS definition.
+    If unspecified, use the side's default.
     """
 
     expanded = {}
@@ -224,9 +228,14 @@ def expand_pins():
                 SIDE_CONFIG[side]["spacing"]
             )
 
+            pin_layer = pin.get(
+                "pin_layer",
+                SIDE_CONFIG[side]["pin_layer"]
+            )
+
             for name in names:
                 expanded[side].append(
-                    (name, pin["direction"].upper(), spacing)
+                    (name, pin["direction"].upper(), spacing, pin_layer)
                 )
 
     return expanded
@@ -341,7 +350,7 @@ def generate_pin_section(expanded_pins, width_um, height_um):
         half_width = to_def_units(pin_width / 2)
         half_depth = to_def_units(pin_depth / 2)
 
-        for (name, direction, spacing), (x, y) in zip(pins, positions):
+        for (name, direction, _, pin_layer), (x, y) in zip(pins, positions):
             x_def = to_def_units(x)
             y_def = to_def_units(y)
 
@@ -350,7 +359,7 @@ def generate_pin_section(expanded_pins, width_um, height_um):
                 f"    - {name} + NET {name} "
                 f"+ DIRECTION {direction} + USE SIGNAL\n"
                 f"      + PORT\n"
-                f"        + LAYER {PIN_LAYER} "
+                f"        + LAYER {pin_layer} "
                 f"( -{half_width} -{half_depth} ) "
                 f"( {half_width} {half_depth} )\n"
                 f"        + PLACED ( {x_def} {y_def} ) N ;"
@@ -379,7 +388,7 @@ def generate_nets_section(expanded_pins):
     all_names = []
 
     for side in ("top", "bottom", "left", "right"):
-        for name, _, _ in expanded_pins[side]:
+        for name, _, _, _ in expanded_pins[side]:
             all_names.append(name)
 
     lines = [f"NETS {len(all_names)} ;"]

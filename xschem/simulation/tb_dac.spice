@@ -1,10 +1,17 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_dac.sch
-**.subckt tb_dac DAC_PARAX_OUT B_5_3[4],B_5_3[3],B_5_3[2],B_5_3[1],B_5_3[0]
-*+ T_5_3[6],T_5_3[5],T_5_3[4],T_5_3[3],T_5_3[2],T_5_3[1],T_5_3[0] DAC_SCH_OUT
-*.opin DAC_PARAX_OUT
-*.ipin B_5_3[4],B_5_3[3],B_5_3[2],B_5_3[1],B_5_3[0]
-*.ipin T_5_3[6],T_5_3[5],T_5_3[4],T_5_3[3],T_5_3[2],T_5_3[1],T_5_3[0]
-*.opin DAC_SCH_OUT
+**.subckt tb_dac nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6
+*.ipin nb0
+*.ipin nb1
+*.ipin nb2
+*.ipin nb3
+*.ipin nb4
+*.ipin nt0
+*.ipin nt1
+*.ipin nt2
+*.ipin nt3
+*.ipin nt4
+*.ipin nt5
+*.ipin nt6
 x2 B_5_3[0] B_5_3[1] B_5_3[2] B_5_3[3] B_5_3[4] T_5_3[0] T_5_3[1] T_5_3[2] T_5_3[3] T_5_3[4]
 + T_5_3[5] T_5_3[6] DAC_PARAX_OUT GND dac_5_3_parax
 * tap: B_5_3[4:0] --> B_5_3[0]
@@ -21,18 +28,45 @@ x2 B_5_3[0] B_5_3[1] B_5_3[2] B_5_3[3] B_5_3[4] T_5_3[0] T_5_3[1] T_5_3[2] T_5_3
 * tap: T_5_3[6:0] --> T_5_3[6]
 x1 DAC_SCH_OUT B_5_3[4] B_5_3[3] B_5_3[2] B_5_3[1] B_5_3[0] T_5_3[6] T_5_3[5] T_5_3[4] T_5_3[3]
 + T_5_3[2] T_5_3[1] T_5_3[0] GND dac_5_3
+* tap: B_5_3[4:0] --> B_5_3[0]
+* tap: B_5_3[4:0] --> B_5_3[1]
+* tap: B_5_3[4:0] --> B_5_3[2]
+* tap: B_5_3[4:0] --> B_5_3[3]
+* tap: B_5_3[4:0] --> B_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[0]
+* tap: T_5_3[6:0] --> T_5_3[1]
+* tap: T_5_3[6:0] --> T_5_3[2]
+* tap: T_5_3[6:0] --> T_5_3[3]
+* tap: T_5_3[6:0] --> T_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[5]
+* tap: T_5_3[6:0] --> T_5_3[6]
+x3 nb0 B_5_3[0] vhi GND dff_outstage
+x4 nb1 B_5_3[1] vhi GND dff_outstage
+x5 nb2 B_5_3[2] vhi GND dff_outstage
+x6 nb3 B_5_3[3] vhi GND dff_outstage
+x7 nb4 B_5_3[4] vhi GND dff_outstage
+x8 nt0 T_5_3[0] vhi GND dff_outstage
+x9 nt1 T_5_3[1] vhi GND dff_outstage
+x10 nt2 T_5_3[2] vhi GND dff_outstage
+x11 nt3 T_5_3[3] vhi GND dff_outstage
+x12 nt4 T_5_3[4] vhi GND dff_outstage
+x13 nt5 T_5_3[5] vhi GND dff_outstage
+x14 nt6 T_5_3[6] vhi GND dff_outstage
 **** begin user architecture code
 
 .option wnflag=1
 
 .control
-    tran 1n 7us
-    write tb_dac.raw
+  set wr_singlescale
+  set wr_vecnames
+  dc Vcode 0 255 1
+  wrdata dac_dc_parax.txt v(dac_parax_out)
+
+  write tb_dac_dc_parax.raw
+  tran 0.1n 5.2u
+  write tb_dac_tran_parax.raw
 .endc
 
-
-
-.include stimuli/dac_ramp_sampling-50.0MHz_3.3V_5_3.spice
 
 
 .include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
@@ -42,6 +76,26 @@ x1 DAC_SCH_OUT B_5_3[4] B_5_3[3] B_5_3[2] B_5_3[1] B_5_3[0] T_5_3[6] T_5_3[5] T_
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+
+
+* ---- DC linearity stimulus: code -> bits ----
+
+Vcode code 0 dc 0 PWL(0 -0.5 5.12u 255.5)
+Vhi   vhi  0 dc 3.3
+
+BN0 nb0 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
+BN1 nb1 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
+BN2 nb2 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
+BN3 nb3 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
+BN4 nb4 0 V = v(vhi) - v(vhi)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
+
+BTN0 nt0 0 V = v(code) > 31.5  ? 0 : v(vhi)
+BTN1 nt1 0 V = v(code) > 63.5  ? 0 : v(vhi)
+BTN2 nt2 0 V = v(code) > 95.5  ? 0 : v(vhi)
+BTN3 nt3 0 V = v(code) > 127.5 ? 0 : v(vhi)
+BTN4 nt4 0 V = v(code) > 159.5 ? 0 : v(vhi)
+BTN5 nt5 0 V = v(code) > 191.5 ? 0 : v(vhi)
+BTN6 nt6 0 V = v(code) > 223.5 ? 0 : v(vhi)
 
 **** end user architecture code
 **.ends
@@ -89,6 +143,10 @@ XR5 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 XR7 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 .ends
 
+
+* expanding   symbol:  dff_outstage.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dff_outstage.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/dff_outstage.spice
 
 * expanding   symbol:  dac_sub_r2r.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sym

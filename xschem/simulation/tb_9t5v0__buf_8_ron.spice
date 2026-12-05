@@ -1,0 +1,38 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_9t5v0__buf_8_ron.sch
+**.subckt tb_9t5v0__buf_8_ron
+Vdd VDD GND 3.3
+Vg G GND 0
+Iload GND Q 0
+x1 G Q VDD GND 9t5v0__buf_8
+**** begin user architecture code
+
+.include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+* .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+
+
+.control
+  * gate low -> Q low (NMOS on), DAC pushes current into Q
+  dc Iload 0 100u 5u
+  let ron_lo = deriv(v(Q))
+  print ron_lo[0] ron_lo[14]
+
+  * gate high -> Q high (PMOS on), DAC pulls current out of Q
+  alter Vg dc = 3.3
+  dc Iload 0 -100u -5u
+  let ron_hi = deriv(v(Q))
+  print ron_hi[0] ron_hi[14]
+.endc
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  9t5v0__buf_8.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/9t5v0__buf_8.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/9t5v0__buf_8.spice
+.GLOBAL GND
+.end

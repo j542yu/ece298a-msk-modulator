@@ -1,0 +1,87 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796064529
+<< pwell >>
+rect -442 -410 442 410
+<< nmos >>
+rect -192 -200 -52 200
+rect 52 -200 192 200
+<< ndiff >>
+rect -280 187 -192 200
+rect -280 -187 -267 187
+rect -221 -187 -192 187
+rect -280 -200 -192 -187
+rect -52 187 52 200
+rect -52 -187 -23 187
+rect 23 -187 52 187
+rect -52 -200 52 -187
+rect 192 187 280 200
+rect 192 -187 221 187
+rect 267 -187 280 187
+rect 192 -200 280 -187
+<< ndiffc >>
+rect -267 -187 -221 187
+rect -23 -187 23 187
+rect 221 -187 267 187
+<< psubdiff >>
+rect -418 314 418 386
+rect -418 270 -346 314
+rect -418 -270 -405 270
+rect -359 -270 -346 270
+rect 346 270 418 314
+rect -418 -314 -346 -270
+rect 346 -270 359 270
+rect 405 -270 418 270
+rect 346 -314 418 -270
+rect -418 -386 418 -314
+<< psubdiffcont >>
+rect -405 -270 -359 270
+rect 359 -270 405 270
+<< polysilicon >>
+rect -192 279 -52 292
+rect -192 233 -179 279
+rect -65 233 -52 279
+rect -192 200 -52 233
+rect 52 279 192 292
+rect 52 233 65 279
+rect 179 233 192 279
+rect 52 200 192 233
+rect -192 -233 -52 -200
+rect -192 -279 -179 -233
+rect -65 -279 -52 -233
+rect -192 -292 -52 -279
+rect 52 -233 192 -200
+rect 52 -279 65 -233
+rect 179 -279 192 -233
+rect 52 -292 192 -279
+<< polycontact >>
+rect -179 233 -65 279
+rect 65 233 179 279
+rect -179 -279 -65 -233
+rect 65 -279 179 -233
+<< metal1 >>
+rect -405 270 -359 281
+rect -190 233 -179 279
+rect -65 233 -54 279
+rect 54 233 65 279
+rect 179 233 190 279
+rect 359 270 405 281
+rect -267 187 -221 198
+rect -267 -198 -221 -187
+rect -23 187 23 198
+rect -23 -198 23 -187
+rect 221 187 267 198
+rect 221 -198 267 -187
+rect -405 -281 -359 -270
+rect -190 -279 -179 -233
+rect -65 -279 -54 -233
+rect 54 -279 65 -233
+rect 179 -279 190 -233
+rect 359 -281 405 -270
+<< properties >>
+string FIXED_BBOX -382 -350 382 350
+string gencell nfet_03v3
+string library gf180mcu
+string parameters w 2 l 0.7 m 1 nf 2 diffcov 100 polycov 100 guard 1 glc 1 grc 1 gtc 0 gbc 0 tbcov 100 rlcov 100 topc 1 botc 1 poverlap 0 doverlap 1 lmin 0.28 wmin 0.22 class mosfet full_metal 0 compatible {nfet_03v3 nfet_05v0 nfet_06v0 nfet_06v0_nvt}
+<< end >>

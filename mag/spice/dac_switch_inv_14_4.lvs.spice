@@ -1,0 +1,35 @@
+* NGSPICE file created from dac_switch_inv_14_4.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_8PLMMP a_n52_n200# a_n418_n386# a_52_n292# a_n192_n292# a_192_n200#
++ a_n280_n200#
+X0 a_192_n200# a_52_n292# a_n52_n200# a_n418_n386# nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=35200,976
+X1 a_n52_n200# a_n192_n292# a_n280_n200# a_n418_n386# nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+**devattr s=35200,976 d=20800,504
+.ends
+
+.subckt pfet_03v3_LVWE58 a_418_n292# a_174_n292# a_802_n200# a_n890_n200# a_n662_n200#
++ a_n558_n292# a_662_n292# a_n314_n292# a_n70_n292# a_558_n200# a_314_n200# w_n1052_n410#
++ a_70_n200# a_n802_n292# a_n174_n200# a_n418_n200#
+X0 a_n418_n200# a_n558_n292# a_n662_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X1 a_70_n200# a_n70_n292# a_n174_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X2 a_314_n200# a_174_n292# a_70_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X3 a_558_n200# a_418_n292# a_314_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X4 a_n662_n200# a_n802_n292# a_n890_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+**devattr s=35200,976 d=20800,504
+X5 a_n174_n200# a_n314_n292# a_n418_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X6 a_802_n200# a_662_n292# a_558_n200# w_n1052_n410# pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=35200,976
+.ends
+
+.subckt dac_switch_inv_14_4_no_parax NOT_IN VSS VDD IN
+Xnfet_03v3_8PLMMP_0 NOT_IN VSS IN IN VSS VSS nfet_03v3_8PLMMP
+Xpfet_03v3_LVWE58_0 IN IN NOT_IN VDD NOT_IN IN IN IN IN VDD NOT_IN VDD VDD IN NOT_IN
++ VDD pfet_03v3_LVWE58
+.ends
+

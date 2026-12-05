@@ -28,7 +28,7 @@ unitx=1
 logx=0
 logy=0
 hilight_wave=1}
-N 470 -690 530 -690 {
+N 470 -660 470 -640 {
 lab=GND}
 C {launcher.sym} 740 -70 0 0 {name=h5
 descr="load waves" 
@@ -46,14 +46,14 @@ value="
 .lib $::180MCU_MODELS/sm141064.ngspice mimcap_typical
 * .lib $::180MCU_MODELS/sm141064.ngspice res_statistical
 "}
-C {vsource.sym} 470 -640 0 1 {name=V1 value=3.3 savecurrent=false}
-C {gnd.sym} 470 -610 0 1 {name=l1 lab=GND}
-C {ipin.sym} 170 -710 0 0 {name=p1 lab=data_in}
-C {ipin.sym} 170 -690 0 0 {name=p2 lab=enable}
-C {ipin.sym} 170 -670 0 0 {name=p3 lab=clk}
-C {ipin.sym} 170 -650 0 0 {name=p4 lab=rst_n}
-C {gnd.sym} 530 -690 0 0 {name=l2 lab=GND}
-C {tt_um_ece298a_msk_modulator_no_parax.sym} 320 -680 0 0 {name=x1}
+C {vsource.sym} 60 -600 0 1 {name=V1 value=3.3 savecurrent=false}
+C {gnd.sym} 60 -570 0 1 {name=l1 lab=GND}
+C {ipin.sym} 170 -720 0 0 {name=p1 lab=data_in}
+C {ipin.sym} 170 -700 0 0 {name=p2 lab=enable}
+C {ipin.sym} 170 -680 0 0 {name=p3 lab=clk}
+C {ipin.sym} 170 -660 0 0 {name=p4 lab=rst_n}
+C {gnd.sym} 470 -640 0 0 {name=l2 lab=GND}
+C {tt_um_ece298a_msk_modulator_no_parax_separated_switch.sym} 320 -680 0 0 {name=x1}
 C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
@@ -61,4 +61,7 @@ C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnf
     write tb_mixed_layout_no_parax.raw
 .endc
 "}
-C {lab_pin.sym} 470 -710 0 1 {name=p5 sig_type=std_logic lab=dac_no_parax_out}
+C {lab_pin.sym} 470 -720 0 1 {name=p5 sig_type=std_logic lab=dac_no_parax_out}
+C {lab_pin.sym} 470 -700 0 1 {name=p6 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 60 -630 0 1 {name=p7 sig_type=std_logic lab=VDD}
+C {lab_pin.sym} 470 -680 0 1 {name=p8 sig_type=std_logic lab=VDD}

@@ -1,0 +1,225 @@
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+Flattening unmatched subcell ppolyf_u_1k_932AWZ in circuit dac_sub_r2r (0)(1 instance)
+
+Class dac_sub_r2r (0):  Merged 3 series devices.
+Class dac_sub_r2r (0):  Merged 1 parallel devices.
+Class dac_sub_r2r (1):  Merged 3 series devices.
+Class dac_sub_r2r (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: dac_sub_r2r                     |Circuit 2: dac_sub_r2r                     
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k (6->2)                         |ppolyf_u_1k (6->2)                         
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_sub_r2r                     |Circuit 2: dac_sub_r2r                     
+-------------------------------------------|-------------------------------------------
+VSUBS                                      |VGND **Mismatch**                          
+R_node_in                                  |R_node_in                                  
+in                                         |in                                         
+R_node_out                                 |R_node_out                                 
+---------------------------------------------------------------------------------------
+Cell pin lists for dac_sub_r2r and dac_sub_r2r altered to match.
+Device classes dac_sub_r2r and dac_sub_r2r are equivalent.
+Flattening unmatched subcell nfet_03v3_8PLMMP in circuit dac_switch_inv_14_4 (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_LVWE58 in circuit dac_switch_inv_14_4 (0)(1 instance)
+
+Class dac_switch_inv_14_4 (0):  Merged 7 parallel devices.
+Subcircuit summary:
+Circuit 1: dac_switch_inv_14_4             |Circuit 2: dac_switch_inv_14_4             
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (2->1)                           |nfet_03v3 (1)                              
+pfet_03v3 (7->1)                           |pfet_03v3 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_switch_inv_14_4             |Circuit 2: dac_switch_inv_14_4             
+-------------------------------------------|-------------------------------------------
+NOT_IN                                     |NOT_IN                                     
+IN                                         |IN                                         
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dac_switch_inv_14_4 and dac_switch_inv_14_4 are equivalent.
+Flattening unmatched subcell nfet_03v3_8BLMMP in circuit dac_switch_inv_28_8 (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_LVQE58 in circuit dac_switch_inv_28_8 (0)(1 instance)
+
+Class dac_switch_inv_28_8 (0):  Merged 7 parallel devices.
+Subcircuit summary:
+Circuit 1: dac_switch_inv_28_8             |Circuit 2: dac_switch_inv_28_8             
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (2->1)                           |nfet_03v3 (1)                              
+pfet_03v3 (7->1)                           |pfet_03v3 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_switch_inv_28_8             |Circuit 2: dac_switch_inv_28_8             
+-------------------------------------------|-------------------------------------------
+NOT_IN                                     |NOT_IN                                     
+IN                                         |IN                                         
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dac_switch_inv_28_8 and dac_switch_inv_28_8 are equivalent.
+Flattening unmatched subcell pfet_03v3_GG55YP in circuit dac_switch_inv_56_16 (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_8BL9PP in circuit dac_switch_inv_56_16 (0)(1 instance)
+
+Class dac_switch_inv_56_16 (0):  Merged 16 parallel devices.
+Subcircuit summary:
+Circuit 1: dac_switch_inv_56_16            |Circuit 2: dac_switch_inv_56_16            
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (14->1)                          |pfet_03v3 (1)                              
+nfet_03v3 (4->1)                           |nfet_03v3 (1)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_switch_inv_56_16            |Circuit 2: dac_switch_inv_56_16            
+-------------------------------------------|-------------------------------------------
+NOT_IN                                     |NOT_IN                                     
+IN                                         |IN                                         
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dac_switch_inv_56_16 and dac_switch_inv_56_16 are equivalent.
+Flattening unmatched subcell ppolyf_u_1k_93PAWZ in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_LP5GLD in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell dac_therm_3_bits in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell dac_sub_therm1 in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_932AWZ in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell dac_sub_therm2 in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_9KEAWZ in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell dac_r2r_5_bits in circuit dac_5_3 (0)(1 instance)
+Flattening unmatched subcell dac_sub_therm in circuit dac_5_3 (1)(7 instances)
+
+Class dac_5_3 (0):  Merged 2 parallel devices.
+Class dac_5_3 (0):  Merged 8 series devices.
+Class dac_5_3 (1):  Merged 2 parallel devices.
+Class dac_5_3 (1):  Merged 8 series devices.
+Subcircuit summary:
+Circuit 1: dac_5_3                         |Circuit 2: dac_5_3                         
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k (19->9)                        |ppolyf_u_1k (19->9)                        
+dac_sub_r2r (5)                            |dac_sub_r2r (5)                            
+Number of devices: 14                      |Number of devices: 14                      
+Number of nets: 19                         |Number of nets: 19                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_5_3                         |Circuit 2: dac_5_3                         
+-------------------------------------------|-------------------------------------------
+DAC_OUT                                    |DAC_OUT                                    
+B[0]                                       |B[0]                                       
+B[3]                                       |B[3]                                       
+B[1]                                       |B[1]                                       
+B[2]                                       |B[2]                                       
+B[4]                                       |B[4]                                       
+T[3]                                       |T[3]                                       
+T[2]                                       |T[2]                                       
+T[1]                                       |T[1]                                       
+T[0]                                       |T[0]                                       
+T[4]                                       |T[4]                                       
+T[6]                                       |T[6]                                       
+T[5]                                       |T[5]                                       
+VGND                                       |VGND                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dac_5_3 and dac_5_3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: dac_5_3_switch                  |Circuit 2: dac_5_3_switch                  
+-------------------------------------------|-------------------------------------------
+dac_switch_inv_14_4 (3)                    |dac_switch_inv_14_4 (3)                    
+dac_switch_inv_28_8 (1)                    |dac_switch_inv_28_8 (1)                    
+dac_switch_inv_56_16 (8)                   |dac_switch_inv_56_16 (8)                   
+dac_5_3 (1)                                |dac_5_3 (1)                                
+Number of devices: 13                      |Number of devices: 13                      
+Number of nets: 27                         |Number of nets: 27                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: dac_5_3_switch                  |Circuit 2: dac_5_3_switch                  
+-------------------------------------------|-------------------------------------------
+VGND                                       |VGND                                       
+DAC_OUT                                    |DAC_OUT                                    
+nb0                                        |nb0                                        
+nb1                                        |nb1                                        
+nb2                                        |nb2                                        
+nb3                                        |nb3                                        
+nb4                                        |nb4                                        
+nt0                                        |nt0                                        
+nt1                                        |nt1                                        
+nt2                                        |nt2                                        
+nt3                                        |nt3                                        
+nt4                                        |nt4                                        
+nt5                                        |nt5                                        
+nt6                                        |nt6                                        
+VDD_SW                                     |VDD_SW                                     
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes dac_5_3_switch and dac_5_3_switch are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -1,0 +1,11 @@
+W  Ron(chord)
+Wp = 16u   chord = 396.01 ohm
+Wp = 24u   chord = 396.01 ohm
+Wp = 32u   chord = 396.01 ohm
+Wp = 48u   chord = 396.01 ohm
+Wp = 56u   chord = 396.01 ohm
+Wp = 64u   chord = 396.01 ohm
+Wn = 4u   chord = 356.028 ohm
+Wn = 8u   chord = 356.028 ohm
+Wn = 16u   chord = 356.028 ohm
+Wn = 20u   chord = 356.028 ohm

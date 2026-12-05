@@ -130,8 +130,6 @@ def main():
     if EDGE < 0 or EDGE >= DWELL:
         raise ValueError("EDGE must satisfy 0 <= EDGE < DWELL")
 
-    codes = generate_sine_codes()
-
     lines = [
         f"* DAC bits: {NUM_BITS}",
         f"* Number of code intervals: {len(codes)}",
@@ -140,6 +138,21 @@ def main():
         f"* Simulation duration: {len(codes) * DWELL} s",
         ""
     ]
+    
+    print("Inverted logic? (y/n)\n")
+    inverted = int(input())
+    if inverted == "y":
+        lines.append("* Inverted logic (active low)")
+        tmp = V_HIGH
+        V_HIGH = V_LOW
+        V_LOW = tmp
+    elif inverted == "n":
+        lines.append("* Non-inverted logic (active high)")
+    else:
+        print("Please enter \"y\" or \"n\": \n")
+        inverted = int(input())
+
+    codes = generate_sine_codes()
 
     print("Enter positive integer for starting numbering of voltage sources")
     V_start_num = int(input())

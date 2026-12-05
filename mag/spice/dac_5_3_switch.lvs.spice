@@ -1,0 +1,225 @@
+* NGSPICE file created from dac_5_3_switch.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_8PLMMP a_n52_n200# a_n418_n386# a_52_n292# a_n192_n292# a_192_n200#
++ a_n280_n200#
+X0 a_192_n200# a_52_n292# a_n52_n200# a_n418_n386# nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=35200,976
+X1 a_n52_n200# a_n192_n292# a_n280_n200# a_n418_n386# nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+**devattr s=35200,976 d=20800,504
+.ends
+
+.subckt pfet_03v3_LVWE58 a_418_n292# a_174_n292# a_802_n200# a_n890_n200# a_n662_n200#
++ a_n558_n292# a_662_n292# a_n314_n292# a_n70_n292# a_558_n200# a_314_n200# w_n1052_n410#
++ a_70_n200# a_n802_n292# a_n174_n200# a_n418_n200#
+X0 a_n418_n200# a_n558_n292# a_n662_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X1 a_70_n200# a_n70_n292# a_n174_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X2 a_314_n200# a_174_n292# a_70_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X3 a_558_n200# a_418_n292# a_314_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X4 a_n662_n200# a_n802_n292# a_n890_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+**devattr s=35200,976 d=20800,504
+X5 a_n174_n200# a_n314_n292# a_n418_n200# w_n1052_n410# pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=20800,504
+X6 a_802_n200# a_662_n292# a_558_n200# w_n1052_n410# pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+**devattr s=20800,504 d=35200,976
+.ends
+
+.subckt dac_switch_inv_14_4 NOT_IN VDD IN VSS
+Xnfet_03v3_8PLMMP_0 NOT_IN VSS IN IN VSS VSS nfet_03v3_8PLMMP
+Xpfet_03v3_LVWE58_0 IN IN NOT_IN VDD NOT_IN IN IN IN IN VDD NOT_IN VDD VDD IN NOT_IN
++ VDD pfet_03v3_LVWE58
+.ends
+
+.subckt nfet_03v3_8BLMMP a_192_n400# a_n280_n400# a_n52_n400# a_n418_n586# a_52_n492#
++ a_n192_n492#
+X0 a_192_n400# a_52_n492# a_n52_n400# a_n418_n586# nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=70400,1776
+X1 a_n52_n400# a_n192_n492# a_n280_n400# a_n418_n586# nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+**devattr s=70400,1776 d=41600,904
+.ends
+
+.subckt pfet_03v3_LVQE58 a_314_n400# w_n1052_n610# a_70_n400# a_n802_n492# a_n418_n400#
++ a_n174_n400# a_418_n492# a_802_n400# a_174_n492# a_n890_n400# a_n662_n400# a_n558_n492#
++ a_662_n492# a_n314_n492# a_n70_n492# a_558_n400#
+X0 a_n174_n400# a_n314_n492# a_n418_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X1 a_802_n400# a_662_n492# a_558_n400# w_n1052_n610# pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=70400,1776
+X2 a_n418_n400# a_n558_n492# a_n662_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X3 a_70_n400# a_n70_n492# a_n174_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X4 a_314_n400# a_174_n492# a_70_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X5 a_558_n400# a_418_n492# a_314_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X6 a_n662_n400# a_n802_n492# a_n890_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+**devattr s=70400,1776 d=41600,904
+.ends
+
+.subckt dac_switch_inv_28_8 NOT_IN VDD IN VSS
+Xnfet_03v3_8BLMMP_0 VSS VSS NOT_IN VSS IN IN nfet_03v3_8BLMMP
+Xpfet_03v3_LVQE58_0 NOT_IN VDD VDD IN VDD NOT_IN IN NOT_IN IN VDD NOT_IN IN IN IN
++ IN VDD pfet_03v3_LVQE58
+.ends
+
+.subckt pfet_03v3_GG55YP a_436_n400# a_192_n400# a_1516_n492# a_1272_n492# a_n924_n492#
++ a_n680_n492# a_n296_n400# a_n1656_n492# a_1168_n400# a_n52_n400# a_924_n400# a_296_n492#
++ a_n1412_n492# w_n1906_n610# a_680_n400# a_n1028_n400# a_52_n492# a_n784_n400# a_n540_n400#
++ a_1656_n400# a_n1744_n400# a_1028_n492# a_784_n492# a_1412_n400# a_n192_n492# a_n436_n492#
++ a_n1516_n400# a_540_n492# a_n1272_n400# a_n1168_n492#
+X0 a_924_n400# a_784_n492# a_680_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X1 a_1168_n400# a_1028_n492# a_924_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X2 a_n1272_n400# a_n1412_n492# a_n1516_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X3 a_n540_n400# a_n680_n492# a_n784_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X4 a_n1516_n400# a_n1656_n492# a_n1744_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+**devattr s=70400,1776 d=41600,904
+X5 a_436_n400# a_296_n492# a_192_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X6 a_n784_n400# a_n924_n492# a_n1028_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X7 a_1412_n400# a_1272_n492# a_1168_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X8 a_1656_n400# a_1516_n492# a_1412_n400# w_n1906_n610# pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=70400,1776
+X9 a_680_n400# a_540_n492# a_436_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X10 a_192_n400# a_52_n492# a_n52_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X11 a_n1028_n400# a_n1168_n492# a_n1272_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X12 a_n52_n400# a_n192_n492# a_n296_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X13 a_n296_n400# a_n436_n492# a_n540_n400# w_n1906_n610# pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+.ends
+
+.subckt nfet_03v3_8BL9PP a_436_n400# a_192_n400# a_n524_n400# a_n296_n400# a_n52_n400#
++ a_296_n492# a_52_n492# a_n192_n492# a_n436_n492# a_n662_n586#
+X0 a_436_n400# a_296_n492# a_192_n400# a_n662_n586# nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=70400,1776
+X1 a_192_n400# a_52_n492# a_n52_n400# a_n662_n586# nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X2 a_n52_n400# a_n192_n492# a_n296_n400# a_n662_n586# nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+**devattr s=41600,904 d=41600,904
+X3 a_n296_n400# a_n436_n492# a_n524_n400# a_n662_n586# nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+**devattr s=70400,1776 d=41600,904
+.ends
+
+.subckt dac_switch_inv_56_16 NOT_IN IN VDD VSS
+Xpfet_03v3_GG55YP_0 NOT_IN VDD IN IN IN IN VDD IN VDD NOT_IN NOT_IN IN IN VDD VDD
++ NOT_IN IN VDD NOT_IN VDD VDD IN IN NOT_IN IN IN NOT_IN IN VDD IN pfet_03v3_GG55YP
+Xnfet_03v3_8BL9PP_0 VSS NOT_IN VSS NOT_IN VSS IN IN IN IN VSS nfet_03v3_8BL9PP
+.ends
+
+.subckt ppolyf_u_1k_93PAWZ a_n440_4000# a_n440_n4122# a_40_4000# a_40_n4122# VSUBS
+X0 a_n440_4000# a_n440_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X1 a_40_4000# a_40_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+.ends
+
+.subckt ppolyf_u_1k_LP5GLD a_4120_4000# a_n11720_4000# a_n11720_n4122# a_11320_n4122#
++ a_4120_n4122# a_11320_4000# a_n11932_n4334#
+X0 a_n11720_4000# a_n11720_n4122# a_n11932_n4334# ppolyf_u_1k r_width=2u r_length=40u
+X1 a_11320_4000# a_11320_n4122# a_n11932_n4334# ppolyf_u_1k r_width=2u r_length=40u
+X2 a_4120_4000# a_4120_n4122# a_n11932_n4334# ppolyf_u_1k r_width=2u r_length=40u
+.ends
+
+.subckt ppolyf_u_1k_932AWZ a_n440_4000# a_1000_n4122# a_n920_n4122# a_n440_n4122#
++ a_n1400_4000# a_40_4000# a_520_n4122# a_1000_4000# a_n920_4000# a_520_4000# a_n1400_n4122#
++ a_40_n4122# VSUBS
+X0 a_n1400_4000# a_n1400_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X1 a_1000_4000# a_1000_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X2 a_520_4000# a_520_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X3 a_n440_4000# a_n440_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X4 a_n920_4000# a_n920_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X5 a_40_4000# a_40_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+.ends
+
+.subckt dac_sub_therm1 T[4] T[5] T[6] DAC_5_3_OUT VSUBS
+Xppolyf_u_1k_932AWZ_0 m1_1149_8361# T[6] DAC_5_3_OUT DAC_5_3_OUT m1_189_8361# m1_1149_8361#
++ T[5] m1_189_8361# m1_669_8361# m1_669_8361# DAC_5_3_OUT T[4] VSUBS ppolyf_u_1k_932AWZ
+.ends
+
+.subckt ppolyf_u_1k_9KEAWZ a_n440_4000# a_1480_4000# a_1000_n4122# a_n920_n4122# a_n1880_n4122#
++ a_n440_n4122# a_n1400_4000# a_40_4000# a_520_n4122# a_1480_n4122# a_1000_4000# a_n920_4000#
++ a_n1880_4000# a_520_4000# a_n1400_n4122# a_40_n4122# VSUBS
+X0 a_1480_4000# a_1480_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X1 a_n1400_4000# a_n1400_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X2 a_1000_4000# a_1000_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X3 a_n1880_4000# a_n1880_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X4 a_520_4000# a_520_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X5 a_n440_4000# a_n440_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X6 a_n920_4000# a_n920_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+X7 a_40_4000# a_40_n4122# VSUBS ppolyf_u_1k r_width=2u r_length=40u
+.ends
+
+.subckt dac_sub_therm2 T[0] T[1] T[2] T[3] DAC_5_3_OUT VSUBS
+Xppolyf_u_1k_9KEAWZ_0 m1_1629_8361# m1_189_8361# DAC_5_3_OUT T[2] T[0] T[3] m1_669_8361#
++ m1_1629_8361# DAC_5_3_OUT DAC_5_3_OUT m1_669_8361# m1_1149_8361# m1_189_8361# m1_1149_8361#
++ T[1] DAC_5_3_OUT VSUBS ppolyf_u_1k_9KEAWZ
+.ends
+
+.subckt dac_therm_3_bits dac_sub_therm1_0/T[5] dac_sub_therm1_0/T[6] dac_sub_therm1_0/T[4]
++ dac_sub_therm2_0/DAC_5_3_OUT dac_sub_therm2_0/T[0] dac_sub_therm2_0/T[1] dac_sub_therm2_0/T[2]
++ dac_sub_therm2_0/T[3] VSUBS
+Xdac_sub_therm1_0 dac_sub_therm1_0/T[4] dac_sub_therm1_0/T[5] dac_sub_therm1_0/T[6]
++ dac_sub_therm2_0/DAC_5_3_OUT VSUBS dac_sub_therm1
+Xdac_sub_therm2_0 dac_sub_therm2_0/T[0] dac_sub_therm2_0/T[1] dac_sub_therm2_0/T[2]
++ dac_sub_therm2_0/T[3] dac_sub_therm2_0/DAC_5_3_OUT VSUBS dac_sub_therm2
+.ends
+
+.subckt dac_sub_r2r in R_node_out R_node_in VSUBS
+Xppolyf_u_1k_932AWZ_0 net1 R_node_out R_node_in R_node_in net3 net1 R_node_out net3
++ net2 net2 R_node_in in VSUBS ppolyf_u_1k_932AWZ
+.ends
+
+.subckt dac_r2r_5_bits dac_sub_r2r_2/in dac_sub_r2r_4/in dac_sub_r2r_1/R_node_in dac_sub_r2r_1/in
++ dac_sub_r2r_3/R_node_in dac_sub_r2r_2/R_node_in dac_sub_r2r_3/in dac_sub_r2r_0/in
++ dac_sub_r2r_4/R_node_out dac_sub_r2r_4/R_node_in dac_sub_r2r_0/R_node_in VSUBS
+Xdac_sub_r2r_0 dac_sub_r2r_0/in dac_sub_r2r_1/R_node_in dac_sub_r2r_0/R_node_in VSUBS
++ dac_sub_r2r
+Xdac_sub_r2r_1 dac_sub_r2r_1/in dac_sub_r2r_2/R_node_in dac_sub_r2r_1/R_node_in VSUBS
++ dac_sub_r2r
+Xdac_sub_r2r_2 dac_sub_r2r_2/in dac_sub_r2r_3/R_node_in dac_sub_r2r_2/R_node_in VSUBS
++ dac_sub_r2r
+Xdac_sub_r2r_3 dac_sub_r2r_3/in dac_sub_r2r_4/R_node_in dac_sub_r2r_3/R_node_in VSUBS
++ dac_sub_r2r
+Xdac_sub_r2r_4 dac_sub_r2r_4/in dac_sub_r2r_4/R_node_out dac_sub_r2r_4/R_node_in VSUBS
++ dac_sub_r2r
+.ends
+
+.subckt dac_5_3 B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] VGND DAC_OUT
+Xppolyf_u_1k_93PAWZ_0 2R_0G|2R_0G VGND 2R_0G|2R_0G 2R_0G|2R_01|2R_02|2R_0 VGND ppolyf_u_1k_93PAWZ
+Xppolyf_u_1k_LP5GLD_0 VGND VGND VGND VGND VGND VGND VGND ppolyf_u_1k_LP5GLD
+Xdac_therm_3_bits_0 T[5] T[6] T[4] DAC_OUT T[0] T[1] T[2] T[3] VGND dac_therm_3_bits
+Xdac_r2r_5_bits_0 B[2] B[4] 2R_01|2R_02|2R_11|2R_12|2R_1 B[1] 2R_21|2R22|2R_31|2R_32|2R_3
++ 2R_11|2R_12|2R_21|2R_22|2R_2 B[3] B[0] DAC_OUT 2R_31|2R_32|2R_41|2R_42|2R_4 2R_0G|2R_01|2R_02|2R_0
++ VGND dac_r2r_5_bits
+.ends
+
+.subckt dac_5_3_switch_no_parax nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 VDD_SW DAC_OUT
++ VGND
+Xdac_switch_inv_14_4_0 dac_5_3_0/B[2] VDD_SW nb2 VGND dac_switch_inv_14_4
+Xdac_switch_inv_14_4_1 dac_5_3_0/B[1] VDD_SW nb1 VGND dac_switch_inv_14_4
+Xdac_switch_inv_14_4_2 dac_5_3_0/B[0] VDD_SW nb0 VGND dac_switch_inv_14_4
+Xdac_switch_inv_28_8_0 dac_5_3_0/B[3] VDD_SW nb3 VGND dac_switch_inv_28_8
+Xdac_switch_inv_56_16_0 dac_5_3_0/T[6] nt6 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_1 dac_5_3_0/T[5] nt5 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_2 dac_5_3_0/T[4] nt4 VDD_SW VGND dac_switch_inv_56_16
+Xdac_5_3_0 dac_5_3_0/B[0] dac_5_3_0/B[1] dac_5_3_0/B[2] dac_5_3_0/B[3] dac_5_3_0/B[4]
++ dac_5_3_0/T[0] dac_5_3_0/T[1] dac_5_3_0/T[2] dac_5_3_0/T[3] dac_5_3_0/T[4] dac_5_3_0/T[5]
++ dac_5_3_0/T[6] VGND DAC_OUT dac_5_3
+Xdac_switch_inv_56_16_3 dac_5_3_0/T[3] nt3 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_4 dac_5_3_0/T[2] nt2 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_5 dac_5_3_0/T[1] nt1 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_6 dac_5_3_0/T[0] nt0 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_7 dac_5_3_0/B[4] nb4 VDD_SW VGND dac_switch_inv_56_16
+.ends
+
