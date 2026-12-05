@@ -95,30 +95,21 @@ end
 
 reg [6:0] T_r;
 reg [4:0] B_r;
-// reg [7:0] out;
+wire [7:0] out;
+assign out = (cos_out & {8{!analog_sync}}) | (ramp & {8{analog_sync}});
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
     T_r <= 7'b0;
     B_r <= 5'b0;
-    // out <= 8'b0;
-  end else if (analog_sync) begin
-    ramp <= ramp + analog_sync;
-    T_r <= {
-      (ramp[7:5] >= 3'd7), (ramp[7:5] >= 3'd6),
-      (ramp[7:5] >= 3'd5), (ramp[7:5] >= 3'd4),
-      (ramp[7:5] >= 3'd3), (ramp[7:5] >= 3'd2),
-      (ramp[7:5] >= 3'd1)
-    };
-    B_r <= ramp[4:0];
   end else begin
     T_r <= {
-      (cos_out[7:5] >= 3'd7), (cos_out[7:5] >= 3'd6),
-      (cos_out[7:5] >= 3'd5), (cos_out[7:5] >= 3'd4),
-      (cos_out[7:5] >= 3'd3), (cos_out[7:5] >= 3'd2),
-      (cos_out[7:5] >= 3'd1)
+      (out[7:5] >= 3'd7), (out[7:5] >= 3'd6),
+      (out[7:5] >= 3'd5), (out[7:5] >= 3'd4),
+      (out[7:5] >= 3'd3), (out[7:5] >= 3'd2),
+      (out[7:5] >= 3'd1)
     };
-    B_r <= cos_out[4:0];
+    B_r <= out[4:0];
   end
 end
 
