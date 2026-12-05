@@ -84,7 +84,7 @@ C {dac_5_3_switch.sym} 290 -1040 0 0 {name=x1}
 C {ipin.sym} 360 -900 3 0 {name=p1 lab=VDD}
 C {gnd.sym} 320 -900 0 1 {name=l2 lab=GND}
 C {lab_pin.sym} 440 -1150 0 1 {name=p2 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
-C {buffer.sym} 800 -1050 0 0 {name=x3}
+C {buffer_parax.sym} 800 -1050 0 0 {name=x3}
 C {lab_pin.sym} 650 -1080 0 0 {name=p3 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
 C {ipin.sym} 950 -1040 2 0 {name=p4 lab=VDD}
 C {gnd.sym} 950 -1020 0 0 {name=l1 lab=GND}
@@ -104,7 +104,7 @@ C {code_shown.sym} 70 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
 
   wrdata tb_analog_top.txt v(no_parax_out)
 
-  tran 4n 5.2u
+  tran 1n 5.2u
   let veq = 3.3 - (1.5*(1.65 - v(no_parax_out)) + 1.65)
   write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) v(veq)
 .endc

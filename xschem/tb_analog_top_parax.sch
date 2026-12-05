@@ -7,8 +7,8 @@ S {}
 E {}
 L 9 1140 -1450 1140 -700 {}
 B 2 800 -650 1600 -250 {flags=graph
-y1=-0.0072
-y2=3.3
+y1=-1.3e-05
+y2=3.4
 ypos1=0
 ypos2=2
 divy=5
@@ -20,7 +20,7 @@ divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
-node="no_parax_out
+node="parax_out
 dac_sch_out
 veq"
 color="4 10 6"
@@ -28,7 +28,7 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=2}
+hilight_wave=0}
 T {Expected output for comparison (no parax)} 1260 -1300 0 0 0.4 0.4 {}
 T {SPICE from extracted parasitics} 410 -1320 0 0 0.4 0.4 {}
 N 120 -850 120 -830 {
@@ -78,7 +78,7 @@ value="
 "}
 C {launcher.sym} 1440 -190 0 0 {name=h5
 descr="load waves" 
-tclcommand="xschem raw_read $netlist_dir/tb_analog_top.raw tran"
+tclcommand="xschem raw_read $netlist_dir/tb_analog_top_parax.raw tran"
 }
 C {dac_5_3_switch_parax.sym} 290 -1040 0 0 {name=x1}
 C {ipin.sym} 360 -900 3 0 {name=p1 lab=VDD}
@@ -104,9 +104,9 @@ C {code_shown.sym} 70 -460 0 0 {name=SIM only_toplevel=false value=".option wnfl
 
   wrdata tb_analog_top_parax.txt v(parax_out)
 
-  tran 4n 5.2u
+  tran 1n 5.2u
   let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
-  write tb_analog_top_parax.raw v(parax_out) v(dac_sch_out) v(veq)
+  write tb_analog_top_parax.raw all
 .endc
 "}
 C {code.sym} 640 -660 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----

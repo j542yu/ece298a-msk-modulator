@@ -6,15 +6,15 @@ V {}
 S {}
 E {}
 B 2 800 -650 1600 -250 {flags=graph
-y1=1.444
-y2=2.46776
+y1=-4.1e-05
+y2=3.4
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=1.99375e-06
-x2=3.54315e-06
+x1=0
+x2=5.2e-06
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -26,7 +26,7 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=0}
+hilight_wave=1}
 N 120 -850 120 -830 {
 lab=Vhi}
 N 230 -850 230 -830 {

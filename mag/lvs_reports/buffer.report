@@ -81,32 +81,30 @@ Flattening unmatched subcell diff_pair_sub in circuit buffer (0)(4 instances)
 Flattening unmatched subcell pfet_03v3_LV2LQ7 in circuit buffer (0)(4 instances)
 Flattening unmatched subcell op_amp_no_cap in circuit buffer_no_cap (1)(1 instance)
 
-Class buffer (0):  Merged 149 parallel devices.
+Class buffer (0):  Merged 150 parallel devices.
 Class buffer (0):  Merged 11 series devices.
-Class buffer_no_cap (1):  Merged 1 parallel devices.
+Class buffer_no_cap (1):  Merged 2 parallel devices.
 Subcircuit summary:
 Circuit 1: buffer                          |Circuit 2: buffer_no_cap                   
 -------------------------------------------|-------------------------------------------
 ppolyf_u_1k (16->5)                        |ppolyf_u_1k (5)                            
 ppolyf_u (1)                               |ppolyf_u (1)                               
-pfet_03v3 (134->7)                         |pfet_03v3 (7)                              
+pfet_03v3 (134->6)                         |pfet_03v3 (7->6)                           
 nfet_03v3 (26->4)                          |nfet_03v3 (5->4)                           
-Number of devices: 17                      |Number of devices: 17                      
-Number of nets: 14                         |Number of nets: 14                         
+Number of devices: 16                      |Number of devices: 16                      
+Number of nets: 12                         |Number of nets: 12                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
-Resolving symmetries by pin name.
-Resolving symmetries by net name.
-Netlists match with 2 symmetries.
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: buffer                          |Circuit 2: buffer_no_cap                   
 -------------------------------------------|-------------------------------------------
+VOUT                                       |VOUT                                       
 VDD                                        |VDD                                        
 LOOP_1                                     |LOOP_1                                     
 VIN                                        |VIN                                        
 VSS                                        |VSS                                        
-VOUT                                       |VOUT                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes buffer and buffer_no_cap are equivalent.

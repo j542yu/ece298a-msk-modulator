@@ -1,13 +1,13 @@
 * NGSPICE file created from buffer.ext - technology: gf180mcuD
 
-.subckt momcap_1p5 via_stack_0[9]/m1_n28_0# via_stack_1[9]/m1_n28_0#
+.subckt momcap_1p5 B top bot
 .ends
 
 .subckt ppolyf_u_1k_8PFVHA a_n412_n1674# a_n200_1340# a_n200_n1462#
 X0 a_n200_1340# a_n200_n1462# a_n412_n1674# ppolyf_u_1k r_width=2u r_length=13.4u
 .ends
 
-.subckt momcap_3p0 via_stack_1[9]/m1_n28_0# via_stack_0[9]/m1_n28_0#
+.subckt momcap_3p0 top bot B
 .ends
 
 .subckt ppolyf_u_1k_8WFFNK a_n200_1000# a_n200_n1122# a_n412_n1334#
@@ -411,19 +411,18 @@ Xpfet_03v3_LV2LQ7 VMINUS VPLUS M1_M2_S VMINUS M2_D M1_M2_S VMINUS M2_D M1_M2_S p
 + VMINUS VPLUS M1_D M1_M2_S VPLUS M1_D VPLUS pfet_03v3_LV2LQ7/w_n1098_n1778# pfet_03v3_LV2LQ7
 .ends
 
-.subckt diff_pair M2_D VPLUS M1_D M1_M2_S VMINUS
-Xpfet_03v3_FG5JXA_0 M1_D m1_115_111# m1_8280_40# M1_D m1_8280_40# m1_115_111# M1_M2_S
-+ pfet_03v3_FG5JXA
+.subckt diff_pair M1_D M2_D VPLUS M1_M2_S VMINUS
+Xpfet_03v3_FG5JXA_0 M1_D M1_M2_S M1_M2_S M1_D M1_M2_S M1_M2_S M1_M2_S pfet_03v3_FG5JXA
 Xdiff_pair_sub_0 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
 Xdiff_pair_sub_1 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
 Xdiff_pair_sub_2 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
 Xdiff_pair_sub_3 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
 .ends
 
-.subckt op_amp VMINUS VDD m8_0/Vb OUT m6_0/n1 m5_0/M5_D m1_6630_810# diff_pair_0/M1_D
+.subckt op_amp VMINUS VDD momcap_1p5_0/top OUT m6_0/n1 m5_0/M5_D m8_0/Vb diff_pair_0/M1_D
 + VSS VPLUS
-Xmomcap_1p5_0 m1_6630_810# OUT momcap_1p5
-Xppolyf_u_XZJMVZ_0 m6_0/n1 m1_6630_810# VSS ppolyf_u_XZJMVZ
+Xmomcap_1p5_0 VSS momcap_1p5_0/top OUT momcap_1p5
+Xppolyf_u_XZJMVZ_0 m6_0/n1 momcap_1p5_0/top VSS ppolyf_u_XZJMVZ
 Xm8_0 VDD m8_0/Vb m8
 Xppolyf_u_1k_GPRG7D_0 VSS m8_0/Vb m1_n5080_4800# m1_n5560_9480# m1_n6050_4800# m1_n6050_4800#
 + m1_n5560_9480# m1_n5080_4800# VSS ppolyf_u_1k_GPRG7D
@@ -431,18 +430,18 @@ Xm6_0 m6_0/n1 VSS OUT m6
 Xmirror_pair_0 diff_pair_0/M1_D m6_0/n1 VSS mirror_pair
 Xm7_0 VDD OUT m8_0/Vb m7
 Xm5_0 VDD m5_0/M5_D m8_0/Vb m5
-Xdiff_pair_0 m6_0/n1 VPLUS diff_pair_0/M1_D m5_0/M5_D VMINUS diff_pair
+Xdiff_pair_0 diff_pair_0/M1_D m6_0/n1 VPLUS m5_0/M5_D VMINUS diff_pair
 .ends
 
 .subckt buffer VDD VSS VIN VOUT LOOP_1
-Xmomcap_1p5_0 VMINUS LOOP_1 momcap_1p5
+Xmomcap_1p5_0 VSS VMINUS LOOP_1 momcap_1p5
 Xppolyf_u_1k_8PFVHA_0 VSS LOOP_1 VMINUS ppolyf_u_1k_8PFVHA
-Xmomcap_3p0_0 VSS VPLUS momcap_3p0
+Xmomcap_3p0_0 VPLUS VSS VSS momcap_3p0
 Xppolyf_u_1k_8WFFNK_0 VMINUS VIN VSS ppolyf_u_1k_8WFFNK
 Xppolyf_u_1k_9MK4VZ_0 m1_6580_8060# m1_7040_12210# VSS m1_7570_8060# VSS m1_8030_12190#
 + m1_7040_12210# VPLUS m1_7570_8060# m1_6580_8060# m1_8030_12190# ppolyf_u_1k_9MK4VZ
 Xppolyf_u_1k_9MK4VZ_1 m1_870_14210# m1_5060_14680# m1_880_13230# m1_880_13230# VSS
 + m1_5070_13700# m1_5070_13700# m1_5060_14680# m1_870_14210# VDD VPLUS ppolyf_u_1k_9MK4VZ
-Xop_amp_0 VMINUS VDD Vb VOUT n1 tail Rz_Cc n2 VSS VPLUS op_amp
+Xop_amp_0 VMINUS VDD Rz_Cc VOUT n1 tail Vb n2 VSS VPLUS op_amp
 .ends
 

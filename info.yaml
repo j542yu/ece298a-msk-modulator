@@ -2,14 +2,14 @@
 project:
   title:        "MSK Modulator"      # Project title
   author:       "Judy Yu, Gracia Xia"      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  discord:      "judy5923, _theendisnear"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Minimum Shift Keying Modulator"      # One line description of what your project does
   language:     "Analog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x2"          # Analog tile
-  analog_pins: 1
+  analog_pins: 2
   uses_3v3: true
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:

@@ -1,0 +1,19 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp_no_cap.sch
+.subckt op_amp_no_cap VDD VSS VPLUS VMINUS OUT
+*.PININFO VDD:B VSS:B VPLUS:I VMINUS:I OUT:O
+XM1 n2 VMINUS tail tail pfet_03v3 L=0.7u W=256u nf=16 m=1
+XM2 n1 VPLUS tail tail pfet_03v3 L=0.7u W=256u nf=16 m=1
+XM3 n2 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 m=1
+XM4 n1 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 m=1
+XM5 tail vb VDD VDD pfet_03v3 L=0.7u W=288u nf=16 m=1
+XM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 m=1
+XM7 OUT vb VDD VDD pfet_03v3 L=0.7u W=1440u nf=80 m=1
+XM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 m=1
+XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
+XR1 net1 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
+XM11 n2 tail tail tail pfet_03v3 L=0.7u W=16u nf=1 m=1
+XM12 n2 tail tail tail pfet_03v3 L=0.7u W=16u nf=1 m=1
+XM9 n2 VSS VSS VSS nfet_03v3 L=0.7u W=16u nf=1 m=1
+XM10 n2 VSS VSS VSS nfet_03v3 L=0.7u W=16u nf=1 m=1
+.ends
+.end
