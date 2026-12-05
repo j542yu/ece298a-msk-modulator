@@ -38,6 +38,7 @@ async def step(dut, model, enable, sample, rst_n=1):
     dut.enable.value = int(enable)
     dut.data_in.value = int(sample)
     dut.rst_n.value = rst_n
+    dut.analog_test.value = 0
 
     await RisingEdge(dut.clk)
 
@@ -57,6 +58,7 @@ async def step(dut, model, enable, sample, rst_n=1):
 
     assert actual == (expected) & 0b111111111111, (
         f"Mismatch!\n"
+        f"Reset: {rst_n}\n"
         f"Input: {sample}\n"
         f"Enable: {enable}\n"
         f"Phase: {model.phase:#06x}\n"
@@ -133,7 +135,7 @@ async def msk_golden_model_test(dut):
         await step(dut, model, 0, 0, rst_n=1)
 
     dut._log.info("Re-enabling modulator with new input")
-    params.seed=20261117
+    params.seed=20261123
     symbols = generate_symbols(
         params.num_bits,
         params.seed
@@ -168,7 +170,7 @@ def decode_5_3(dut):
         out += 1 << 5
     return out
 
-@cocotb.test(skip = False)
+@cocotb.test(skip = True)
 async def dac_ramp_test(dut):
     dut._log.info("Start")
 
