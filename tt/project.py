@@ -27,6 +27,7 @@ PINOUT_KEYS = [
     "enable",
     "rst_n",
     "data_in",
+    "analog_test",
     "B[0]",
     "B[1]",
     "B[2]",

@@ -54,6 +54,7 @@ PINS = {
         {"name": "rst_n",   "direction": "INPUT"},
         {"name": "data_in", "direction": "INPUT"},
         {"name": "enable",  "direction": "INPUT"},
+        {"name": "analog_test",  "direction": "INPUT"},
     ],
 
     "bottom": [
