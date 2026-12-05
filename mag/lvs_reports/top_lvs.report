@@ -2425,6 +2425,7 @@ Flattening unmatched subcell buffer_no_cap in circuit top_lvs (1)(1 instance)
 Flattening unmatched subcell op_amp_no_cap in circuit top_lvs (1)(1 instance)
 
 Cell tt_um_ece298a_msk_modulator (0) disconnected node: ena
+Cell tt_um_ece298a_msk_modulator (0) disconnected node: ua[1]
 Removing zero-valued device r from cell tt_um_ece298a_msk_modulator (0) makes a better match
 Removing zero-valued device r from cell tt_um_ece298a_msk_modulator (0) makes a better match
 Removing zero-valued device r from cell tt_um_ece298a_msk_modulator (0) makes a better match
@@ -2452,10 +2453,12 @@ Removing zero-valued device r from cell tt_um_ece298a_msk_modulator (0) makes a 
 Making another compare attempt.
 
 Cell tt_um_ece298a_msk_modulator (0) disconnected node: ena
+Cell tt_um_ece298a_msk_modulator (0) disconnected node: ua[1]
 Class tt_um_ece298a_msk_modulator (0):  Merged 150 parallel devices.
 Class tt_um_ece298a_msk_modulator (0):  Merged 11 series devices.
 Class top_lvs (1):  Merged 2 parallel devices.
 Cell tt_um_ece298a_msk_modulator (0) disconnected node: ena
+Cell tt_um_ece298a_msk_modulator (0) disconnected node: ua[1]
 Subcircuit summary:
 Circuit 1: tt_um_ece298a_msk_modulator     |Circuit 2: top_lvs                         
 -------------------------------------------|-------------------------------------------
@@ -2482,6 +2485,7 @@ ui_in[1]                                   |ui_in[1]
 rst_n                                      |rst_n                                      
 VAPWR                                      |VAPWR                                      
 ena                                        |(no matching pin)                          
+ua[1]                                      |(no matching pin)                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes tt_um_ece298a_msk_modulator and top_lvs are equivalent.

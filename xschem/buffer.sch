@@ -23,6 +23,14 @@ and 1.65 - (2/3)*(3.3 - 1.65) = 0.165V for Vin = 3.3V
 From tb_dac_rout.sch, found that ROUT_DAC = 5.1k
 so by setting XR3 ~= 5k and XR2 ~= 6.7k gives G ~= 0.66} 860 -510 0 0 0.3 0.3 { layer=14}
 T {Cut loop to allow loop delay testing} 470 -580 0 0 0.3 0.3 {}
+T {VREF is also port because tying VREF to 
+ua[1] in layout so that can provide extra 
+decoupling cap if VREF (voltage divided 
+from VAPWR) is too noisy
+
+And also can override voltage divider
+since power supply would have lower impedance
+than the voltage divider (50 kOhm)} 860 -710 0 0 0.3 0.3 {}
 N 650 -300 690 -300 {
 lab=VOUT}
 N 670 -460 670 -300 {
@@ -86,7 +94,7 @@ C {iopin.sym} 550 -190 0 0 {name=p3 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 320 -320 0 0 {name=p6 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 410 -500 0 0 {name=p7 sig_type=std_logic lab=VSS}
 C {lab_pin.sym} 210 -240 0 0 {name=p8 sig_type=std_logic lab=VSS}
-C {lab_pin.sym} 350 -280 2 0 {name=p4 sig_type=std_logic lab=VREF}
+C {iopin.sym} 350 -280 2 1 {name=p4 sig_type=std_logic lab=VREF}
 C {symbols/ppolyf_u_1k.sym} 210 -260 3 0 {name=R4
 W=2e-6
 L=100e-6

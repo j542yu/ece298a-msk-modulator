@@ -6,7 +6,7 @@
 *.ipin T[6],T[5],T[4],T[3],T[2],T[1],T[0]
 x1 B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] VDD DAC_NO_PARAX_OUT GND
 + dac_5_3_switch
-x3 VDD GND DAC_NO_PARAX_OUT NO_PARAX_OUT NO_PARAX_OUT buffer_parax
+x3 NO_PARAX_OUT DAC_NO_PARAX_OUT NO_PARAX_OUT net1 VDD GND buffer
 VDD VDD GND 3.3
 Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
 * tap: B[4:0] --> B[0]
@@ -116,9 +116,25 @@ x9 VDD_SW nt6 T_5_3[6] VGND dac_switch_inv_56_16
 .ends
 
 
-* expanding   symbol:  buffer_parax.sym # of pins=5
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer_parax.sym
-.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/buffer_fixed_parax.spice
+* expanding   symbol:  buffer.sym # of pins=6
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer.sch
+.subckt buffer LOOP_1 VIN VOUT VREF VDD VSS
+*.opin VOUT
+*.ipin VIN
+*.iopin VDD
+*.iopin VSS
+*.iopin VREF
+*.iopin LOOP_1
+x1 VOUT VREF net1 VDD VSS op_amp
+XR2 LOOP_1 net1 VSS ppolyf_u_1k r_width=2e-6 r_length=13.4e-6 m=1
+XR3 net1 VIN VSS ppolyf_u_1k r_width=2e-6 r_length=10e-6 m=1
+XR4 VREF VDD VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
+XR5 VREF VSS VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
+x2 VREF VSS VSS momcap_3p0_parax
+xCf LOOP_1 net1 VSS momcap_1p5_parax
+.ends
+
 
 * expanding   symbol:  dac_5_3.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3.sym
@@ -210,6 +226,53 @@ XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=16u nf=4 ad='int((nf+1)/2) * W/nf * 0.
 + sa=0 sb=0 sd=0 m=1
 .ends
 
+
+* expanding   symbol:  op_amp.sym # of pins=5
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sch
+.subckt op_amp OUT VPLUS VMINUS VDD VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin VPLUS
+*.ipin VMINUS
+*.opin OUT
+XXM1 n2 VMINUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 n1 VPLUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM3 n2 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM4 n1 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM5 tail vb VDD VDD pfet_03v3 L=0.7u W=288u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM7 OUT vb VDD VDD pfet_03v3 L=0.7u W=1440u nf=80 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
+XR1 net1 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
+XCc net1 OUT VSS momcap_1p5_parax
+.ends
+
+
+* expanding   symbol:  momcap_3p0_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_3p0_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_3p0_parax_c_only.spice
+
+* expanding   symbol:  momcap_1p5_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_1p5_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax_c_only.spice
 
 * expanding   symbol:  dac_sub_r2r.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sym

@@ -54,17 +54,19 @@ v(x1.x1.tail) = 2.537052e+00
 v(x1.x1.n1) = 8.440109e-01
 v(x1.x1.n2) = 8.434696e-01
 v(x1.x1.vb) = 2.361283e+00} 540 -320 0 0 0.4 0.4 {}
-N 690 -480 740 -480 {
+T {DAC has output resistance of 5.1 kOhm
+See tb_dac_rout.sch} 100 -660 0 0 0.3 0.3 {}
+N 690 -490 740 -490 {
 lab=VOUT}
-N 100 -500 140 -500 {
+N 100 -510 140 -510 {
 lab=VIN}
 N 270 -300 270 -280 {
 lab=VDD}
 N 180 -300 180 -280 {
 lab=VIN}
-N 500 -500 500 -480 {
+N 500 -510 500 -490 {
 lab=#net1}
-N 500 -480 630 -480 {
+N 500 -490 630 -490 {
 lab=#net1}
 C {title.sym} 180 -60 0 0 {name=l2 author="Judy Yu, Gracia Xia"}
 C {code_shown.sym} 880 -310 0 0 {name=OP only_toplevel=false value=".option wnflag=1
@@ -100,15 +102,15 @@ C {launcher.sym} 1530 -720 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_buffer_dc_parax.raw dc"
 }
-C {lab_pin.sym} 740 -480 0 1 {name=p1 sig_type=std_logic lab=VOUT}
-C {lab_pin.sym} 100 -500 0 0 {name=p2 lab=VIN}
-C {parax_cap.sym} 710 -470 0 0 {name=C1 gnd=0 value=5p m=1}
-C {res.sym} 660 -480 1 0 {name=R1
+C {lab_pin.sym} 740 -490 0 1 {name=p1 sig_type=std_logic lab=VOUT}
+C {lab_pin.sym} 100 -510 0 0 {name=p2 lab=VIN}
+C {parax_cap.sym} 710 -480 0 0 {name=C1 gnd=0 value=5p m=1}
+C {res.sym} 660 -490 1 0 {name=R1
 value=500
 footprint=1206
 device=resistor
 m=1}
-C {res.sym} 170 -500 1 0 {name=ROUT_DAC
+C {res.sym} 170 -510 1 0 {name=ROUT_DAC
 value=5100
 footprint=1206
 device=resistor
@@ -120,5 +122,5 @@ C {lab_pin.sym} 180 -300 0 1 {name=p8 sig_type=std_logic lab=VIN}
 C {vsource.sym} 270 -250 0 0 {name=VDD value=3.3 savecurrent=false}
 C {gnd.sym} 270 -220 0 0 {name=l4 lab=GND}
 C {buffer.sym} 350 -470 0 0 {name=x1}
-C {lab_pin.sym} 500 -460 0 1 {name=p4 sig_type=std_logic lab=VDD}
-C {gnd.sym} 500 -440 0 0 {name=l1 lab=GND}
+C {lab_pin.sym} 500 -450 0 1 {name=p4 sig_type=std_logic lab=VDD}
+C {gnd.sym} 500 -430 0 0 {name=l1 lab=GND}

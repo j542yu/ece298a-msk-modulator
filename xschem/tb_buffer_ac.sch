@@ -59,36 +59,38 @@ phu                 =  -9.651622e+01
 (180 + phu) = 8.348378e+01
 t5m                 =  2.310737e+0
 t5m                 =  2.344260e+01} 1470 -730 0 0 0.3 0.3 { layer=6}
+T {DAC has output resistance of 5.1 kOhm
+See tb_dac_rout.sch} 90 -1240 0 0 0.3 0.3 {}
 N 320 -910 320 -890 {
 lab=VDD}
 N 230 -910 230 -890 {
 lab=VIN}
-N 680 -1030 730 -1030 {
+N 680 -1040 730 -1040 {
 lab=VOUT}
-N 580 -1030 580 -1010 {
+N 580 -1040 580 -1020 {
 lab=a}
-N 90 -1090 130 -1090 {
+N 90 -1100 130 -1100 {
 lab=VIN}
-N 490 -1070 560 -1070 {
+N 490 -1080 560 -1080 {
 lab=a}
-N 560 -1070 560 -1030 {
+N 560 -1080 560 -1040 {
 lab=a}
-N 560 -1030 600 -1030 {
+N 560 -1040 600 -1040 {
 lab=a}
-N 600 -1150 640 -1150 {
+N 600 -1160 640 -1160 {
 lab=GND}
-N 490 -1090 600 -1090 {
+N 490 -1100 600 -1100 {
 lab=b}
-N 600 -1030 620 -1030 {
+N 600 -1040 620 -1040 {
 lab=a}
-C {lab_pin.sym} 730 -1030 0 1 {name=p1 sig_type=std_logic lab=VOUT}
-C {lab_pin.sym} 90 -1090 0 0 {name=p2 lab=VIN}
+C {lab_pin.sym} 730 -1040 0 1 {name=p1 sig_type=std_logic lab=VOUT}
+C {lab_pin.sym} 90 -1100 0 0 {name=p2 lab=VIN}
 C {title.sym} 180 -60 0 0 {name=l2 author="Judy Yu, Gracia Xia"}
 C {lab_pin.sym} 320 -910 0 1 {name=p3 sig_type=std_logic lab=VDD}
 C {vsource.sym} 230 -860 0 0 {name=VIN value=1.65 savecurrent=false}
 C {gnd.sym} 230 -830 0 0 {name=l3 lab=GND}
 C {lab_pin.sym} 230 -910 0 1 {name=p8 sig_type=std_logic lab=VIN}
-C {parax_cap.sym} 700 -1020 0 0 {name=C1 gnd=0 value=5p m=1}
+C {parax_cap.sym} 700 -1030 0 0 {name=C1 gnd=0 value=5p m=1}
 C {devices/code_shown.sym} 890 -1130 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="
@@ -100,16 +102,16 @@ value="
 .lib $::180MCU_MODELS/sm141064.ngspice mimcap_typical
 * .lib $::180MCU_MODELS/sm141064.ngspice res_statistical
 "}
-C {res.sym} 650 -1030 1 0 {name=R1
+C {res.sym} 650 -1040 1 0 {name=R1
 value=500
 footprint=1206
 device=resistor
 m=1}
-C {vsource.sym} 600 -1060 0 1 {name=Vp value="dc 0 ac 1" savecurrent=false}
-C {isource.sym} 600 -1120 0 1 {name=Ip value="dc 0 ac 0"}
-C {lab_pin.sym} 600 -1090 2 0 {name=p4 lab=b}
-C {gnd.sym} 640 -1150 0 0 {name=l5 lab=GND}
-C {lab_pin.sym} 580 -1010 0 0 {name=p6 lab=a}
+C {vsource.sym} 600 -1070 0 1 {name=Vp value="dc 0 ac 1" savecurrent=false}
+C {isource.sym} 600 -1130 0 1 {name=Ip value="dc 0 ac 0"}
+C {lab_pin.sym} 600 -1100 2 0 {name=p4 lab=b}
+C {gnd.sym} 640 -1160 0 0 {name=l5 lab=GND}
+C {lab_pin.sym} 580 -1020 0 0 {name=p6 lab=a}
 C {code.sym} 900 -910 0 0 {name=AC_TEST only_toplevel=false value=".option wnflag=1
 
 .control
@@ -147,7 +149,7 @@ write tb_buffer_ac.raw db(T) T db(ac1.tv)
 .endc"}
 C {vsource.sym} 320 -860 0 0 {name=VDD value=3.3 savecurrent=false}
 C {gnd.sym} 320 -830 0 0 {name=l4 lab=GND}
-C {res.sym} 160 -1090 1 0 {name=ROUT_DAC
+C {res.sym} 160 -1100 1 0 {name=ROUT_DAC
 value=5100
 footprint=1206
 device=resistor
@@ -157,5 +159,5 @@ descr="load waves"
 tclcommand="xschem raw_read $netlist_dir/tb_buffer_ac.raw ac"
 }
 C {buffer.sym} 340 -1060 0 0 {name=x2}
-C {lab_pin.sym} 490 -1050 0 1 {name=p5 sig_type=std_logic lab=VDD}
-C {gnd.sym} 490 -1030 0 0 {name=l1 lab=GND}
+C {lab_pin.sym} 490 -1040 0 1 {name=p5 sig_type=std_logic lab=VDD}
+C {gnd.sym} 490 -1020 0 0 {name=l1 lab=GND}

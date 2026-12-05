@@ -3769,7 +3769,7 @@ Xm5_0 VDD m5_0/M5_D m8_0/Vb m5
 Xdiff_pair_0 diff_pair_0/M1_D m6_0/n1 VPLUS m5_0/M5_D VMINUS diff_pair
 .ends
 
-.subckt buffer VIN VOUT LOOP_1 VSS VDD
+.subckt buffer VIN VOUT LOOP_1 VPLUS VSS VDD
 Xmomcap_1p5_0 VSS VMINUS LOOP_1 momcap_1p5
 Xppolyf_u_1k_8PFVHA_0 VSS LOOP_1 VMINUS ppolyf_u_1k_8PFVHA
 Xmomcap_3p0_0 VPLUS VSS VSS momcap_3p0
@@ -3781,12 +3781,12 @@ Xppolyf_u_1k_9MK4VZ_1 m1_870_14210# m1_5060_14680# m1_880_13230# m1_880_13230# V
 Xop_amp_0 VMINUS Rz_Cc VOUT n1 tail Vb n2 VSS VDD VPLUS op_amp
 .ends
 
-.subckt top m4_49460_64862# m4_50916_64862# buffer_0/VDD tt_um_modulator_0/clk tt_um_modulator_0/data_in
-+ m4_358_n10# m4_45092_64862# m4_43636_64862# m4_55284_64862# m4_48004_64862# m4_53828_64862#
-+ m4_17830_n10# m4_44038_n10# m4_46548_64862# tt_um_modulator_0/rst_n m4_64020_64862#
-+ tt_um_modulator_0/VPWR m4_56740_64862# buffer_0/VOUT m4_9094_n10# tt_um_modulator_0/enable
-+ m4_39268_64862# m4_52774_n10# m4_42180_64862# m4_35302_n10# m4_26566_n10# m4_52372_64862#
-+ m4_40724_64862# m4_37812_64862# VSUBS
+.subckt top m4_49460_64862# buffer_0/VPLUS m4_50916_64862# buffer_0/VDD tt_um_modulator_0/clk
++ tt_um_modulator_0/data_in m4_358_n10# m4_45092_64862# m4_43636_64862# m4_55284_64862#
++ m4_48004_64862# m4_53828_64862# m4_17830_n10# m4_44038_n10# m4_46548_64862# tt_um_modulator_0/rst_n
++ m4_64020_64862# tt_um_modulator_0/VPWR m4_56740_64862# buffer_0/VOUT m4_9094_n10#
++ tt_um_modulator_0/enable m4_39268_64862# m4_52774_n10# m4_42180_64862# m4_35302_n10#
++ m4_26566_n10# m4_52372_64862# m4_40724_64862# m4_37812_64862# VSUBS
 Xdac_5_3_switch_0 dac_5_3_switch_0/nb0 dac_5_3_switch_0/nb1 dac_5_3_switch_0/nb2 dac_5_3_switch_0/nb3
 + dac_5_3_switch_0/nb4 dac_5_3_switch_0/nt0 dac_5_3_switch_0/nt1 dac_5_3_switch_0/nt2
 + dac_5_3_switch_0/nt3 dac_5_3_switch_0/nt4 dac_5_3_switch_0/nt5 dac_5_3_switch_0/nt6
@@ -3796,14 +3796,20 @@ Xtt_um_modulator_0 dac_5_3_switch_0/nb0 dac_5_3_switch_0/nb1 dac_5_3_switch_0/nb
 + dac_5_3_switch_0/nt2 dac_5_3_switch_0/nt3 dac_5_3_switch_0/nt4 dac_5_3_switch_0/nt5
 + dac_5_3_switch_0/nt6 tt_um_modulator_0/clk tt_um_modulator_0/data_in tt_um_modulator_0/enable
 + tt_um_modulator_0/rst_n tt_um_modulator_0/VPWR VSUBS tt_um_modulator
-Xbuffer_0 buffer_0/VIN buffer_0/VOUT buffer_0/VOUT VSUBS buffer_0/VDD buffer
+Xbuffer_0 buffer_0/VIN buffer_0/VOUT buffer_0/VOUT buffer_0/VPLUS VSUBS buffer_0/VDD
++ buffer
 .ends
 
-.subckt tt_um_ece298a_msk_modulator clk ena rst_n ua[0] ui_in[0] ui_in[1]
+.subckt tt_um_ece298a_msk_modulator clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4] ua[5]
++ ua[6] ua[7] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7]
++ uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7]
++ uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7]
++ uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7]
++ uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7]
 + VDPWR VAPWR VGND
-Xtop_0 ui_in[7] ui_in[6] VAPWR clk ui_in[0] ua[7] uio_in[2] uio_in[3] ui_in[3] uio_in[0]
-+ ui_in[4] ua[5] ua[2] uio_in[1] rst_n ena VDPWR ui_in[2] ua[0] ua[6] ui_in[1] uio_in[6]
-+ ua[1] uio_in[4] ua[3] ua[4] ui_in[5] uio_in[5] uio_in[7] uo_out[0] top
+Xtop_0 ui_in[7] ua[1] ui_in[6] VAPWR clk ui_in[0] ua[7] uio_in[2] uio_in[3] ui_in[3]
++ uio_in[0] ui_in[4] ua[5] ua[2] uio_in[1] rst_n ena VDPWR ui_in[2] ua[0] ua[6] ui_in[1]
++ uio_in[6] ua[1] uio_in[4] ua[3] ua[4] ui_in[5] uio_in[5] uio_in[7] uo_out[0] top
 R0 uio_oe[6] uio_oe[7] 0.000000
 R1 uio_out[3] uio_out[4] 0.000000
 R2 uo_out[0] uo_out[1] 0.000000

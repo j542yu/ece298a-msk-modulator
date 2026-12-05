@@ -7,7 +7,8 @@
 
 module tt_um_ece298a_msk_modulator (
     input wire        VGND,
-    input wire        VPWR,
+    input wire        VDPWR,
+    input wire        VAPWR,
     
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs

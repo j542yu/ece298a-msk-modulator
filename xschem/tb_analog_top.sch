@@ -35,7 +35,7 @@ N 120 -850 120 -830 {
 lab=VDD}
 N 240 -850 240 -830 {
 lab=code}
-N 950 -1080 950 -1060 {
+N 950 -1090 950 -1070 {
 lab=NO_PARAX_OUT}
 N 110 -1150 140 -1150 {
 lab=B[0]}
@@ -84,10 +84,10 @@ C {dac_5_3_switch.sym} 290 -1040 0 0 {name=x1}
 C {ipin.sym} 360 -900 3 0 {name=p1 lab=VDD}
 C {gnd.sym} 320 -900 0 1 {name=l2 lab=GND}
 C {lab_pin.sym} 440 -1150 0 1 {name=p2 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
-C {buffer_parax.sym} 800 -1050 0 0 {name=x3}
-C {lab_pin.sym} 650 -1080 0 0 {name=p3 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
-C {ipin.sym} 950 -1040 2 0 {name=p4 lab=VDD}
-C {gnd.sym} 950 -1020 0 0 {name=l1 lab=GND}
+C {buffer.sym} 800 -1050 0 0 {name=x3}
+C {lab_pin.sym} 650 -1090 0 0 {name=p3 sig_type=std_logic lab=DAC_NO_PARAX_OUT}
+C {ipin.sym} 950 -1030 2 0 {name=p4 lab=VDD}
+C {gnd.sym} 950 -1010 0 0 {name=l1 lab=GND}
 C {vsource.sym} 120 -800 0 0 {name=VDD value=3.3 savecurrent=false}
 C {gnd.sym} 120 -770 0 1 {name=l4 lab=GND}
 C {lab_pin.sym} 120 -850 0 0 {name=p5 lab=VDD}
