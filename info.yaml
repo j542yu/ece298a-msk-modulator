@@ -54,8 +54,8 @@ pinout:
   uio[7]: ""
 
   # Analog
-  ua[0]: "tx_out"
-  ua[1]: ""
+  ua[0]: "TX Out"
+  ua[1]: "Op-amp Vref (optional)"
   ua[2]: ""
   ua[3]: ""
   ua[4]: ""
