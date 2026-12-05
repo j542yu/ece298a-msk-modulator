@@ -1,0 +1,46 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_buffer_dc_parax.sch
+**.subckt tb_buffer_dc_parax
+C1 VOUT 0 5p m=1
+R1 VOUT net1 500 m=1
+ROUT_DAC net2 VIN 5100 m=1
+VIN VIN GND 1.65
+VDD VDD GND 3.3
+x1 VDD GND net2 net1 net1 buffer_parax
+**** begin user architecture code
+
+.option wnflag=1
+
+.control
+  op
+  show m : id vgs vds vth vdsat gm gds
+  print v(vout) v(x1.tail) v(x1.n1) v(x1.n2) v(x1.vb)
+.endc
+
+
+
+.include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+* .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+
+
+.option wnflag=1
+
+.control
+  dc VIN 0 3.3 0.001
+  let deriv_vout = deriv(v(vout))
+  write tb_buffer_dc_parax.raw all
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  buffer_parax.sym # of pins=5
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/buffer_fixed_parax.spice
+.GLOBAL GND
+.end

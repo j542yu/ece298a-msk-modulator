@@ -1,0 +1,415 @@
+* NGSPICE file created from op_amp.ext - technology: gf180mcuD
+
+.subckt momcap_1p5 via_stack_0[9]/m1_n28_0# via_stack_1[9]/m1_n28_0#
+.ends
+
+.subckt ppolyf_u_XZJMVZ a_n200_n302# a_n200_200# w_n416_n518#
+X0 a_n200_200# a_n200_n302# w_n416_n518# ppolyf_u r_width=2u r_length=2u
+.ends
+
+.subckt pfet_03v3_LVU2Y7 a_192_n1800# a_n296_n1800# w_n686_n2010# a_n52_n1800# a_n436_n1892#
++ a_52_n1892# a_296_n1892# a_n192_n1892# a_436_n1800# a_n524_n1800#
+X0 a_192_n1800# a_52_n1892# a_n52_n1800# w_n686_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X1 a_436_n1800# a_296_n1892# a_192_n1800# w_n686_n2010# pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=316800,7376
+X2 a_n296_n1800# a_n436_n1892# a_n524_n1800# w_n686_n2010# pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+**devattr s=316800,7376 d=187200,3704
+X3 a_n52_n1800# a_n192_n1892# a_n296_n1800# w_n686_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+.ends
+
+.subckt m8 VDD Vb
+Xpfet_03v3_LVU2Y7_0 Vb Vb VDD VDD Vb Vb Vb Vb VDD VDD pfet_03v3_LVU2Y7
+.ends
+
+.subckt ppolyf_u_1k_GPRG7D a_n920_2200# a_520_2200# a_40_n2322# a_n440_2200# a_n920_n2322#
++ a_n440_n2322# a_40_2200# a_520_n2322# a_n1132_n2534#
+X0 a_520_2200# a_520_n2322# a_n1132_n2534# ppolyf_u_1k r_width=2u r_length=22u
+X1 a_n440_2200# a_n440_n2322# a_n1132_n2534# ppolyf_u_1k r_width=2u r_length=22u
+X2 a_n920_2200# a_n920_n2322# a_n1132_n2534# ppolyf_u_1k r_width=2u r_length=22u
+X3 a_40_2200# a_40_n2322# a_n1132_n2534# ppolyf_u_1k r_width=2u r_length=22u
+.ends
+
+.subckt nfet_03v3_XPLHKA a_n2476_n1600# a_2388_n1600# a_52_n1692# a_2144_n1600# a_n1168_n1692#
++ a_296_n1692# a_1656_n1600# a_1272_n1692# a_680_n1600# a_n2248_n1600# a_1028_n1692#
++ a_n192_n1692# a_1412_n1600# a_436_n1600# a_n2004_n1600# a_n1760_n1600# a_n1900_n1692#
++ a_n784_n1600# a_n1516_n1600# a_n924_n1692# a_n2388_n1692# a_n540_n1600# a_n2614_n1786#
++ a_1168_n1600# a_2248_n1692# a_n2144_n1692# a_192_n1600# a_2004_n1692# a_n1656_n1692#
++ a_784_n1692# a_1760_n1692# a_n1272_n1600# a_n680_n1692# a_n1412_n1692# a_n52_n1600#
++ a_n296_n1600# a_n1028_n1600# a_1516_n1692# a_540_n1692# a_1900_n1600# a_924_n1600#
++ a_n436_n1692#
+X0 a_436_n1600# a_296_n1692# a_192_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X1 a_1168_n1600# a_1028_n1692# a_924_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X2 a_n2004_n1600# a_n2144_n1692# a_n2248_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X3 a_n540_n1600# a_n680_n1692# a_n784_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X4 a_n1272_n1600# a_n1412_n1692# a_n1516_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X5 a_924_n1600# a_784_n1692# a_680_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X6 a_2388_n1600# a_2248_n1692# a_2144_n1600# a_n2614_n1786# nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=281600,6576
+X7 a_n1028_n1600# a_n1168_n1692# a_n1272_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X8 a_n296_n1600# a_n436_n1692# a_n540_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X9 a_n52_n1600# a_n192_n1692# a_n296_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X10 a_1412_n1600# a_1272_n1692# a_1168_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X11 a_1656_n1600# a_1516_n1692# a_1412_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X12 a_n1760_n1600# a_n1900_n1692# a_n2004_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X13 a_192_n1600# a_52_n1692# a_n52_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X14 a_680_n1600# a_540_n1692# a_436_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X15 a_2144_n1600# a_2004_n1692# a_1900_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X16 a_n2248_n1600# a_n2388_n1692# a_n2476_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+**devattr s=281600,6576 d=166400,3304
+X17 a_n784_n1600# a_n924_n1692# a_n1028_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X18 a_n1516_n1600# a_n1656_n1692# a_n1760_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X19 a_1900_n1600# a_1760_n1692# a_1656_n1600# a_n2614_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+.ends
+
+.subckt m6 n1 VSS OUT
+Xnfet_03v3_XPLHKA_0 VSS VSS n1 OUT n1 n1 OUT n1 OUT OUT n1 n1 VSS VSS VSS OUT n1 OUT
++ VSS n1 n1 VSS VSS OUT n1 n1 OUT n1 n1 n1 n1 OUT n1 n1 VSS OUT VSS n1 n1 VSS VSS
++ n1 nfet_03v3_XPLHKA
+.ends
+
+.subckt nfet_03v3_8F9Z4P a_52_n1692# a_296_n1692# a_680_n1600# a_n768_n1600# a_n192_n1692#
++ a_436_n1600# a_n540_n1600# a_192_n1600# a_n680_n1692# a_n906_n1786# a_n52_n1600#
++ a_n296_n1600# a_540_n1692# a_n436_n1692#
+X0 a_436_n1600# a_296_n1692# a_192_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X1 a_n540_n1600# a_n680_n1692# a_n768_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+**devattr s=281600,6576 d=166400,3304
+X2 a_n296_n1600# a_n436_n1692# a_n540_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X3 a_n52_n1600# a_n192_n1692# a_n296_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X4 a_192_n1600# a_52_n1692# a_n52_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X5 a_680_n1600# a_540_n1692# a_436_n1600# a_n906_n1786# nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=281600,6576
+.ends
+
+.subckt mirror_pair M3_D M4_D VSS
+Xnfet_03v3_8F9Z4P_0 M3_D M3_D VSS VSS M3_D M3_D M3_D VSS VSS VSS M4_D VSS VSS M3_D
++ nfet_03v3_8F9Z4P
+.ends
+
+.subckt pfet_03v3_GG5KCQ a_6152_n1892# a_n2144_n1892# a_n3608_n1892# a_n7512_n1892#
++ a_7616_n1892# a_2248_n1892# a_n4932_n1800# a_1168_n1800# a_5072_n1800# a_6536_n1800#
++ a_n7128_n1800# a_192_n1800# a_3712_n1892# a_2632_n1800# a_n3224_n1800# a_2004_n1892#
++ a_n4096_n1892# a_n9464_n1892# a_9568_n1892# a_n6884_n1800# a_8488_n1800# a_n1656_n1892#
++ a_n5560_n1892# a_5664_n1892# a_4584_n1800# a_n2980_n1800# a_784_n1892# a_n9080_n1800#
++ a_n5176_n1800# a_1760_n1892# a_9324_n1892# a_n5316_n1892# a_n9220_n1892# a_n6640_n1800#
++ a_n2736_n1800# a_n1272_n1800# a_8244_n1800# a_9708_n1800# a_n680_n1892# a_n1412_n1892#
++ a_5420_n1892# a_1516_n1892# a_n8976_n1892# a_n296_n1800# a_4340_n1800# a_5804_n1800#
++ a_n52_n1800# a_540_n1892# a_n1028_n1800# a_n436_n1892# a_924_n1800# a_1900_n1800#
++ a_8000_n1800# a_n7268_n1892# a_n8592_n1800# a_n4688_n1800# a_n3364_n1892# a_n4828_n1892#
++ a_n8732_n1892# a_7372_n1892# a_8836_n1892# a_3468_n1892# a_2388_n1800# a_6292_n1800#
++ a_7756_n1800# a_n8348_n1800# a_4932_n1892# a_52_n1892# a_7128_n1892# a_n7024_n1892#
++ a_3852_n1800# a_6048_n1800# a_n5908_n1800# a_n4444_n1800# a_n3120_n1892# a_3224_n1892#
++ a_n9796_n1800# a_2144_n1800# a_3608_n1800# a_7512_n1800# a_n8104_n1800# a_n2876_n1892#
++ a_n6780_n1892# a_6884_n1892# a_n4200_n1800# a_n6396_n1800# a_2980_n1892# a_9080_n1892#
++ a_5176_n1892# a_n1168_n1892# a_n5072_n1892# a_n6536_n1892# a_n7860_n1800# a_n3956_n1800#
++ a_n2492_n1800# a_4096_n1800# a_9464_n1800# a_296_n1892# a_n2632_n1892# a_6640_n1892#
++ a_2736_n1892# a_1272_n1892# a_1656_n1800# a_5560_n1800# a_n7616_n1800# a_n6152_n1800#
++ a_n2248_n1800# a_n192_n1892# a_680_n1800# a_1028_n1892# a_9220_n1800# a_n8488_n1892#
++ a_n3712_n1800# a_5316_n1800# a_436_n1800# a_n4584_n1892# a_8592_n1892# a_1412_n1800#
++ a_4688_n1892# a_n2004_n1800# a_8976_n1800# a_n9568_n1800# a_8348_n1892# a_n8244_n1892#
++ a_n9708_n1892# w_n9958_n2010# a_n5664_n1800# a_7268_n1800# a_n4340_n1892# a_n5804_n1892#
++ a_5908_n1892# a_4444_n1892# a_n1760_n1800# a_3364_n1800# a_4828_n1800# a_8732_n1800#
++ a_n9324_n1800# a_n1900_n1892# a_n8000_n1892# a_8104_n1892# a_n784_n1800# a_7024_n1800#
++ a_n5420_n1800# a_n1516_n1800# a_n924_n1892# a_4200_n1892# a_n2388_n1892# a_n6292_n1892#
++ a_n7756_n1892# a_6396_n1892# a_3120_n1800# a_n3852_n1892# a_7860_n1892# a_n540_n1800#
++ a_3956_n1892# a_2492_n1892# a_n6048_n1892# a_2876_n1800# a_6780_n1800# a_n8836_n1800#
++ a_n7372_n1800# a_n3468_n1800#
+X0 a_1412_n1800# a_1272_n1892# a_1168_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X1 a_n2492_n1800# a_n2632_n1892# a_n2736_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X2 a_n1760_n1800# a_n1900_n1892# a_n2004_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X3 a_8244_n1800# a_8104_n1892# a_8000_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X4 a_n8348_n1800# a_n8488_n1892# a_n8592_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X5 a_8732_n1800# a_8592_n1892# a_8488_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X6 a_8976_n1800# a_8836_n1892# a_8732_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X7 a_n6884_n1800# a_n7024_n1892# a_n7128_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X8 a_6536_n1800# a_6396_n1892# a_6292_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X9 a_192_n1800# a_52_n1892# a_n52_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X10 a_680_n1800# a_540_n1892# a_436_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X11 a_n7616_n1800# a_n7756_n1892# a_n7860_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X12 a_6048_n1800# a_5908_n1892# a_5804_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X13 a_8000_n1800# a_7860_n1892# a_7756_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X14 a_n5420_n1800# a_n5560_n1892# a_n5664_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X15 a_5804_n1800# a_5664_n1892# a_5560_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X16 a_3608_n1800# a_3468_n1892# a_3364_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X17 a_4340_n1800# a_4200_n1892# a_4096_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X18 a_n4688_n1800# a_n4828_n1892# a_n4932_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X19 a_n4444_n1800# a_n4584_n1892# a_n4688_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X20 a_2144_n1800# a_2004_n1892# a_1900_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X21 a_5072_n1800# a_4932_n1892# a_4828_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X22 a_n2248_n1800# a_n2388_n1892# a_n2492_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X23 a_2632_n1800# a_2492_n1892# a_2388_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X24 a_2876_n1800# a_2736_n1892# a_2632_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X25 a_n9080_n1800# a_n9220_n1892# a_n9324_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X26 a_n3712_n1800# a_n3852_n1892# a_n3956_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X27 a_n784_n1800# a_n924_n1892# a_n1028_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X28 a_9220_n1800# a_9080_n1892# a_8976_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X29 a_9464_n1800# a_9324_n1892# a_9220_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X30 a_n1516_n1800# a_n1656_n1892# a_n1760_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X31 a_1900_n1800# a_1760_n1892# a_1656_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X32 a_7268_n1800# a_7128_n1892# a_7024_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X33 a_n8104_n1800# a_n8244_n1892# a_n8348_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X34 a_436_n1800# a_296_n1892# a_192_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X35 a_n8836_n1800# a_n8976_n1892# a_n9080_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X36 a_n5908_n1800# a_n6048_n1892# a_n6152_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X37 a_6292_n1800# a_6152_n1892# a_6048_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X38 a_n6640_n1800# a_n6780_n1892# a_n6884_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X39 a_n7372_n1800# a_n7512_n1892# a_n7616_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X40 a_7024_n1800# a_6884_n1892# a_6780_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X41 a_n5176_n1800# a_n5316_n1892# a_n5420_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X42 a_n4932_n1800# a_n5072_n1892# a_n5176_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X43 a_4828_n1800# a_4688_n1892# a_4584_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X44 a_5560_n1800# a_5420_n1892# a_5316_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X45 a_n2980_n1800# a_n3120_n1892# a_n3224_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X46 a_3364_n1800# a_3224_n1892# a_3120_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X47 a_1168_n1800# a_1028_n1892# a_924_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X48 a_4096_n1800# a_3956_n1892# a_3852_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X49 a_n540_n1800# a_n680_n1892# a_n784_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X50 a_n2004_n1800# a_n2144_n1892# a_n2248_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X51 a_n2736_n1800# a_n2876_n1892# a_n2980_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X52 a_3120_n1800# a_2980_n1892# a_2876_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X53 a_8488_n1800# a_8348_n1892# a_8244_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X54 a_n9568_n1800# a_n9708_n1892# a_n9796_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+**devattr s=316800,7376 d=187200,3704
+X55 a_n9324_n1800# a_n9464_n1892# a_n9568_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X56 a_n1272_n1800# a_n1412_n1892# a_n1516_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X57 a_n7128_n1800# a_n7268_n1892# a_n7372_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X58 a_7512_n1800# a_7372_n1892# a_7268_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X59 a_7756_n1800# a_7616_n1892# a_7512_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X60 a_n7860_n1800# a_n8000_n1892# a_n8104_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X61 a_924_n1800# a_784_n1892# a_680_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X62 a_5316_n1800# a_5176_n1892# a_5072_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X63 a_n8592_n1800# a_n8732_n1892# a_n8836_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X64 a_n6396_n1800# a_n6536_n1892# a_n6640_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X65 a_n6152_n1800# a_n6292_n1892# a_n6396_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X66 a_6780_n1800# a_6640_n1892# a_6536_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X67 a_n4200_n1800# a_n4340_n1892# a_n4444_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X68 a_n3956_n1800# a_n4096_n1892# a_n4200_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X69 a_4584_n1800# a_4444_n1892# a_4340_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X70 a_n5664_n1800# a_n5804_n1892# a_n5908_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X71 a_2388_n1800# a_2248_n1892# a_2144_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X72 a_n3468_n1800# a_n3608_n1892# a_n3712_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X73 a_n3224_n1800# a_n3364_n1892# a_n3468_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X74 a_3852_n1800# a_3712_n1892# a_3608_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X75 a_n1028_n1800# a_n1168_n1892# a_n1272_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X76 a_n296_n1800# a_n436_n1892# a_n540_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X77 a_n52_n1800# a_n192_n1892# a_n296_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X78 a_1656_n1800# a_1516_n1892# a_1412_n1800# w_n9958_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X79 a_9708_n1800# a_9568_n1892# a_9464_n1800# w_n9958_n2010# pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=316800,7376
+.ends
+
+.subckt m7 VDD OUT Vb
+Xpfet_03v3_GG5KCQ_0 Vb Vb Vb Vb Vb Vb VDD OUT OUT OUT OUT OUT Vb OUT OUT Vb Vb Vb
++ Vb VDD OUT Vb Vb Vb OUT VDD Vb OUT OUT Vb Vb Vb Vb OUT OUT OUT VDD VDD Vb Vb Vb
++ Vb Vb OUT VDD VDD VDD Vb VDD Vb VDD VDD OUT Vb OUT OUT Vb Vb Vb Vb Vb Vb VDD VDD
++ VDD VDD Vb Vb Vb Vb VDD OUT VDD VDD Vb Vb VDD OUT OUT OUT OUT Vb Vb Vb OUT VDD Vb
++ Vb Vb Vb Vb Vb VDD VDD VDD OUT OUT Vb Vb Vb Vb Vb OUT OUT OUT OUT OUT Vb OUT Vb
++ VDD Vb OUT VDD VDD Vb Vb VDD Vb VDD OUT OUT Vb Vb Vb VDD OUT VDD Vb Vb Vb Vb OUT
++ VDD VDD VDD VDD Vb Vb Vb OUT OUT VDD VDD Vb Vb Vb Vb Vb Vb OUT Vb Vb VDD Vb Vb Vb
++ VDD VDD VDD VDD VDD pfet_03v3_GG5KCQ
+.ends
+
+.subckt pfet_03v3_GG5K2Q a_1168_n1800# a_192_n1800# w_n2150_n2010# a_n1656_n1892#
++ a_1760_n1892# a_784_n1892# a_n1272_n1800# a_n680_n1892# a_n296_n1800# a_1516_n1892#
++ a_n1412_n1892# a_924_n1800# a_n52_n1800# a_n1028_n1800# a_540_n1892# a_n436_n1892#
++ a_1900_n1800# a_52_n1892# a_n1988_n1800# a_n1168_n1892# a_1272_n1892# a_296_n1892#
++ a_1656_n1800# a_680_n1800# a_n192_n1892# a_1028_n1892# a_436_n1800# a_1412_n1800#
++ a_n1760_n1800# a_n1900_n1892# a_n784_n1800# a_n1516_n1800# a_n924_n1892# a_n540_n1800#
+X0 a_1412_n1800# a_1272_n1892# a_1168_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X1 a_n1760_n1800# a_n1900_n1892# a_n1988_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+**devattr s=316800,7376 d=187200,3704
+X2 a_192_n1800# a_52_n1892# a_n52_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X3 a_680_n1800# a_540_n1892# a_436_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X4 a_n784_n1800# a_n924_n1892# a_n1028_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X5 a_n1516_n1800# a_n1656_n1892# a_n1760_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X6 a_1900_n1800# a_1760_n1892# a_1656_n1800# w_n2150_n2010# pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=316800,7376
+X7 a_436_n1800# a_296_n1892# a_192_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X8 a_1168_n1800# a_1028_n1892# a_924_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X9 a_n540_n1800# a_n680_n1892# a_n784_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X10 a_n1272_n1800# a_n1412_n1892# a_n1516_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X11 a_924_n1800# a_784_n1892# a_680_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X12 a_n1028_n1800# a_n1168_n1892# a_n1272_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X13 a_n296_n1800# a_n436_n1892# a_n540_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X14 a_n52_n1800# a_n192_n1892# a_n296_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X15 a_1656_n1800# a_1516_n1892# a_1412_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+.ends
+
+.subckt m5 VDD M5_D Vb
+Xpfet_03v3_GG5K2Q_0 M5_D M5_D VDD Vb Vb Vb M5_D Vb M5_D Vb Vb VDD VDD VDD Vb Vb VDD
++ Vb VDD Vb Vb Vb M5_D M5_D Vb Vb VDD VDD M5_D Vb M5_D VDD Vb VDD pfet_03v3_GG5K2Q
+.ends
+
+.subckt pfet_03v3_FG5JXA a_3852_n1600# a_n4184_n1600# a_4096_n1600# a_n3956_n1600#
++ a_3956_n1692# a_n4096_n1692# w_n4346_n1810#
+X0 a_4096_n1600# a_3956_n1692# a_3852_n1600# w_n4346_n1810# pfet_03v3 ad=7.04p pd=32.88u as=8.32p ps=33.04u w=16u l=0.7u
+**devattr s=332800,6608 d=281600,6576
+X1 a_n3956_n1600# a_n4096_n1692# a_n4184_n1600# w_n4346_n1810# pfet_03v3 ad=8.32p pd=33.04u as=7.04p ps=32.88u w=16u l=0.7u
+**devattr s=281600,6576 d=332800,6608
+.ends
+
+.subckt pfet_03v3_LV2LQ7 a_52_n1692# a_296_n1692# a_680_n1600# a_n192_n1692# a_436_n1600#
++ a_n784_n1600# a_n924_n1692# a_n540_n1600# a_192_n1600# a_n1012_n1600# a_784_n1692#
++ a_n680_n1692# a_n52_n1600# a_n296_n1600# a_540_n1692# a_924_n1600# a_n436_n1692#
++ w_n1098_n1778#
+X0 a_436_n1600# a_296_n1692# a_192_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X1 a_n540_n1600# a_n680_n1692# a_n784_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X2 a_924_n1600# a_784_n1692# a_680_n1600# w_n1098_n1778# pfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=281600,6576
+X3 a_n296_n1600# a_n436_n1692# a_n540_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X4 a_n52_n1600# a_n192_n1692# a_n296_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X5 a_192_n1600# a_52_n1692# a_n52_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X6 a_680_n1600# a_540_n1692# a_436_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X7 a_n784_n1600# a_n924_n1692# a_n1012_n1600# w_n1098_n1778# pfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+**devattr s=281600,6576 d=166400,3304
+.ends
+
+.subckt diff_pair_sub M1_M2_S M2_D VMINUS VPLUS pfet_03v3_LV2LQ7/a_n1012_n1600# M1_D
++ pfet_03v3_LV2LQ7/w_n1098_n1778#
+Xpfet_03v3_LV2LQ7 VMINUS VPLUS M1_M2_S VMINUS M2_D M1_M2_S VMINUS M2_D M1_M2_S pfet_03v3_LV2LQ7/a_n1012_n1600#
++ VMINUS VPLUS M1_D M1_M2_S VPLUS M1_D VPLUS pfet_03v3_LV2LQ7/w_n1098_n1778# pfet_03v3_LV2LQ7
+.ends
+
+.subckt diff_pair M1_D M2_D VPLUS M1_M2_S VMINUS
+Xpfet_03v3_FG5JXA_0 M1_D m1_115_111# m1_8280_40# M1_D m1_8280_40# m1_115_111# M1_M2_S
++ pfet_03v3_FG5JXA
+Xdiff_pair_sub_0 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
+Xdiff_pair_sub_1 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
+Xdiff_pair_sub_2 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
+Xdiff_pair_sub_3 M1_M2_S M2_D VMINUS VPLUS M1_D M1_D M1_M2_S diff_pair_sub
+.ends
+
+.subckt op_amp VMINUS VSS VDD OUT VPLUS
+Xmomcap_1p5_0 m1_6630_810# OUT momcap_1p5
+Xppolyf_u_XZJMVZ_0 m6_0/n1 m1_6630_810# VSS ppolyf_u_XZJMVZ
+Xm8_0 VDD m8_0/Vb m8
+Xppolyf_u_1k_GPRG7D_0 VSS m8_0/Vb m1_n5080_4800# m1_n5560_9480# m1_n6050_4800# m1_n6050_4800#
++ m1_n5560_9480# m1_n5080_4800# VSS ppolyf_u_1k_GPRG7D
+Xm6_0 m6_0/n1 VSS OUT m6
+Xmirror_pair_0 diff_pair_0/M1_D m6_0/n1 VSS mirror_pair
+Xm7_0 VDD OUT m8_0/Vb m7
+Xm5_0 VDD m5_0/M5_D m8_0/Vb m5
+Xdiff_pair_0 diff_pair_0/M1_D m6_0/n1 VPLUS m5_0/M5_D VMINUS diff_pair
+.ends
+

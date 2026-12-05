@@ -1,0 +1,39 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+Flattening unmatched subcell pfet_03v3_GG5K2Q in circuit m5 (0)(1 instance)
+
+Class m5 (0):  Merged 15 parallel devices.
+Subcircuit summary:
+Circuit 1: m5                              |Circuit 2: m5                              
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (16->1)                          |pfet_03v3 (1)                              
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: m5                              |Circuit 2: m5                              
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+M5_D                                       |M5_D                                       
+Vb                                         |vb                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes m5 and m5 are equivalent.
+
+Final result: Circuits match uniquely.
+.

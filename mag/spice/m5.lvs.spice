@@ -1,0 +1,47 @@
+* NGSPICE file created from m5.ext - technology: gf180mcuD
+
+.subckt pfet_03v3_GG5K2Q a_1168_n1800# a_192_n1800# w_n2150_n2010# a_n1656_n1892#
++ a_1760_n1892# a_784_n1892# a_n1272_n1800# a_n680_n1892# a_n296_n1800# a_1516_n1892#
++ a_n1412_n1892# a_924_n1800# a_n52_n1800# a_n1028_n1800# a_540_n1892# a_n436_n1892#
++ a_1900_n1800# a_52_n1892# a_n1988_n1800# a_n1168_n1892# a_1272_n1892# a_296_n1892#
++ a_1656_n1800# a_680_n1800# a_n192_n1892# a_1028_n1892# a_436_n1800# a_1412_n1800#
++ a_n1760_n1800# a_n1900_n1892# a_n784_n1800# a_n1516_n1800# a_n924_n1892# a_n540_n1800#
+X0 a_1412_n1800# a_1272_n1892# a_1168_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X1 a_n1760_n1800# a_n1900_n1892# a_n1988_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+**devattr s=316800,7376 d=187200,3704
+X2 a_192_n1800# a_52_n1892# a_n52_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X3 a_680_n1800# a_540_n1892# a_436_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X4 a_n784_n1800# a_n924_n1892# a_n1028_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X5 a_n1516_n1800# a_n1656_n1892# a_n1760_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X6 a_1900_n1800# a_1760_n1892# a_1656_n1800# w_n2150_n2010# pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=316800,7376
+X7 a_436_n1800# a_296_n1892# a_192_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X8 a_1168_n1800# a_1028_n1892# a_924_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X9 a_n540_n1800# a_n680_n1892# a_n784_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X10 a_n1272_n1800# a_n1412_n1892# a_n1516_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X11 a_924_n1800# a_784_n1892# a_680_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X12 a_n1028_n1800# a_n1168_n1892# a_n1272_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X13 a_n296_n1800# a_n436_n1892# a_n540_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X14 a_n52_n1800# a_n192_n1892# a_n296_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X15 a_1656_n1800# a_1516_n1892# a_1412_n1800# w_n2150_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+.ends
+
+.subckt m5 VDD M5_D Vb
+Xpfet_03v3_GG5K2Q_0 M5_D M5_D VDD Vb Vb Vb M5_D Vb M5_D Vb Vb VDD VDD VDD Vb Vb VDD
++ Vb VDD Vb Vb Vb M5_D M5_D Vb Vb VDD VDD M5_D Vb M5_D VDD Vb VDD pfet_03v3_GG5K2Q
+.ends
+

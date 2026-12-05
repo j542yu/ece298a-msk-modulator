@@ -14,7 +14,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "python_expe
 from rtl_golden_model import *
 
 def get_dut_output(dut):
-    return (int(dut.nT.value) << 5) | int(dut.nB.value)
+    return (int(dut.T.value) << 5) | int(dut.B.value)
 
 def encode_5_3(cos_code):
     cos_out_7_5 = cos_code >> 5
@@ -38,6 +38,7 @@ async def step(dut, model, enable, sample, rst_n=1):
     dut.enable.value = int(enable)
     dut.data_in.value = int(sample)
     dut.rst_n.value = rst_n
+    dut.analog_test.value = 0
 
     await RisingEdge(dut.clk)
 
@@ -55,8 +56,9 @@ async def step(dut, model, enable, sample, rst_n=1):
     # Get actual output
     actual = get_dut_output(dut)
 
-    assert actual == (~expected) & 0b111111111111, (
+    assert actual == (expected) & 0b111111111111, (
         f"Mismatch!\n"
+        f"Reset: {rst_n}\n"
         f"Input: {sample}\n"
         f"Enable: {enable}\n"
         f"Phase: {model.phase:#06x}\n"
@@ -133,7 +135,7 @@ async def msk_golden_model_test(dut):
         await step(dut, model, 0, 0, rst_n=1)
 
     dut._log.info("Re-enabling modulator with new input")
-    params.seed=20261117
+    params.seed=20261123
     symbols = generate_symbols(
         params.num_bits,
         params.seed
@@ -147,3 +149,48 @@ async def msk_golden_model_test(dut):
                 enable=1,
                 sample=int(symbol)
             )
+
+def decode_5_3(dut):
+    T = int(dut.T.value)
+    B = int(dut.B.value)
+    out = B
+    if (T == 0b1111111):
+        out += 7 << 5
+    elif (T == 0b111111):
+        out += 6 << 5
+    elif (T == 0b11111):
+        out += 5 << 5
+    elif (T == 0b1111):
+        out += 4 << 5
+    elif (T == 0b111):
+        out += 3 << 5
+    elif (T == 0b11):
+        out += 2 << 5
+    elif (T == 0b1):
+        out += 1 << 5
+    return out
+
+@cocotb.test(skip = False)
+async def dac_ramp_test(dut):
+    dut._log.info("Start")
+
+    # Set the clock period to 20 ns (50 MHz)
+    clock = Clock(dut.clk, 20, unit="ns")
+    cocotb.start_soon(clock.start())
+
+    # Reset
+    dut._log.info("Reset")
+    dut.enable.value = 1
+    dut.data_in.value = 0
+    dut.analog_test.value = 0
+    dut.rst_n.value = 0
+    await ClockCycles(dut.clk, 10)
+    dut.rst_n.value = 1
+
+    dut._log.info("Ramp")
+    
+    dut.analog_test.value = 1
+    await ClockCycles(dut.clk, 5)
+    for i in range(257):
+        dut._log.info(decode_5_3(dut))
+        await ClockCycles(dut.clk, 1)

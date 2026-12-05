@@ -1,13 +1,17 @@
 /*
- * Copyright (c) 2024 Gracia Xia, Judy Yu
+ * Copyright (c) 2024 Judy Yu, Gracia Xia
  * SPDX-License-Identifier: Apache-2.0
  */
 
 `default_nettype none
 
+// Just a stub to keep TT tools happy but ports match
+// those of actual subcells that were then connected
+// in layout in ../mag/top.mag
 module tt_um_ece298a_msk_modulator (
     input wire        VGND,
-    input wire        VPWR,
+    input wire        VDPWR,
+    input wire        VAPWR,
     
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -22,13 +26,12 @@ module tt_um_ece298a_msk_modulator (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  // Enable output
-  assign uio_oe[0] = VPWR;
-  assign uio_oe[1] = VPWR;
-  assign uio_oe[2] = VPWR;
-  assign uio_oe[3] = VPWR;
-
-  // Enable input
+  // Match how it's tied in GDS
+  // Doesn't really matter since the IO ports are not used
+  assign uio_oe[0] = VGND;
+  assign uio_oe[1] = VGND;
+  assign uio_oe[2] = VGND;
+  assign uio_oe[3] = VGND;
   assign uio_oe[4] = VGND;
   assign uio_oe[5] = VGND;
   assign uio_oe[6] = VGND;
@@ -36,39 +39,85 @@ module tt_um_ece298a_msk_modulator (
 
   wire [4:0] B;
   wire [6:0] T;
-  assign uio_out[3:0] = T[6:3];
-  assign uo_out = {T[2:0], B};
+  wire dac_out;
 
-  modulator modulator_inst(
+  // --- digital --- //
+  tt_um_modulator modulator_inst(
     .clk(clk),
     .rst_n(rst_n),
     .enable(ui_in[1]),
-    .in(ui_in[0]),
+    .data_in(ui_in[0]),
 
     .B(B),
     .T(T),
+    
+    // set for ramp output to test DAC
+    .analog_test(ui_in[2]),
 
-    .VDD(VPWR),
-    .VSS(VGND)
+    .VPWR(VDPWR),
+    .VGND(VGND)
+  );
+  
+  // --- analog --- //
+  
+  // R-2R and thermometer segmented DAC
+  // with analog switches (CMOS inverters)
+  dac_5_3_switch dac_inst(
+    // buffer is op-amp in inverting config
+    // so digital still outputs active high 
+    // since output will get negated again later
+    .nb0(B[0]),
+    .nb1(B[1]),
+    .nb2(B[2]),
+    .nb3(B[3]),
+    .nb4(B[4]),
+    .nt0(T[0]),
+    .nt1(T[1]),
+    .nt2(T[2]),
+    .nt3(T[3]),
+    .nt4(T[4]),
+    .nt5(T[5]),
+    .nt6(T[6]),
+    
+    .VDD_SW(VAPWR),
+    .VGND(VGND),
+    
+    .DAC_OUT(dac_out)
   );
 
-  dac dac_inst(
-    .B(B), // maps to layout pins B[0]..B[4]
-    .T(T), // maps to T[0]..T[6]
-
-    .dac_out(ua[0]),
-
-    .VGND(VGND)
+  buffer buffer_inst(
+    .VDD(VAPWR),
+    .VSS(VGND),
+    .VIN(dac_out),
+    .VOUT(ua[0]),
+    
+    // cut in feedback loop to measure
+    // loop delay in NGspice but connected
+    // with VOUT in layout
+    .LOOP_1(ua[0])
   );
 
   // Tie unused outputs to VGND
+  assign uio_out[0] = VGND;
+  assign uio_out[1] = VGND;
+  assign uio_out[2] = VGND;
+  assign uio_out[3] = VGND;
   assign uio_out[4] = VGND;
   assign uio_out[5] = VGND;
   assign uio_out[6] = VGND;
   assign uio_out[7] = VGND;
+  
+  assign uo_out[0] = VGND;
+  assign uo_out[1] = VGND;
+  assign uo_out[2] = VGND;
+  assign uo_out[3] = VGND;
+  assign uo_out[4] = VGND;
+  assign uo_out[5] = VGND;
+  assign uo_out[6] = VGND;
+  assign uo_out[7] = VGND;
     
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, ui_in[7:2], uio_in[7:0], 1'b0};
+  wire _unused = &{ena, ui_in[7:3], uio_in[7:0], 1'b0};
                    
 
 endmodule

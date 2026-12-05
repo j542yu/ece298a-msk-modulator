@@ -1,0 +1,8 @@
+* NGSPICE file created from momcap_3p0_parax.ext - technology: gf180mcuD
+
+.subckt momcap_3p0_parax top bot B
+C0 top bot 3.13494p
+C1 bot B 0.11028p
+C2 top B 0.12207p
+.ends
+

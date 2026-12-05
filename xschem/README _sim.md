@@ -1,4 +1,4 @@
-# Simulating Ron
+# Driving the DAC + Simulating Ron
 
 ## Test Bench
 To obtain the value of Ron, an ideal current source is placed at the output of the switch (inverter).

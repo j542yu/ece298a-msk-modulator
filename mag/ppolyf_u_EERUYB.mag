@@ -1,0 +1,51 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796137693
+<< nwell >>
+rect -416 -518 416 518
+<< nsubdiff >>
+rect -392 422 392 494
+rect -392 378 -320 422
+rect -392 -378 -379 378
+rect -333 -378 -320 378
+rect 320 378 392 422
+rect -392 -422 -320 -378
+rect 320 -378 333 378
+rect 379 -378 392 378
+rect 320 -422 392 -378
+rect -392 -494 392 -422
+<< nsubdiffcont >>
+rect -379 -378 -333 378
+rect 333 -378 379 378
+<< polysilicon >>
+rect -200 289 200 302
+rect -200 243 -187 289
+rect 187 243 200 289
+rect -200 200 200 243
+rect -200 -243 200 -200
+rect -200 -289 -187 -243
+rect 187 -289 200 -243
+rect -200 -302 200 -289
+<< polycontact >>
+rect -187 243 187 289
+rect -187 -289 187 -243
+<< ppolyres >>
+rect -200 -200 200 200
+<< metal1 >>
+rect -379 435 379 481
+rect -379 378 -333 435
+rect 333 378 379 435
+rect -198 243 -187 289
+rect 187 243 198 289
+rect -198 -289 -187 -243
+rect 187 -289 198 -243
+rect -379 -435 -333 -378
+rect 333 -435 379 -378
+rect -379 -481 379 -435
+<< properties >>
+string FIXED_BBOX -356 -458 356 458
+string gencell ppolyf_u
+string library gf180mcu
+string parameters w 2.0 l 2.0 m 1 nx 1 wmin 0.80 lmin 1.00 class resistor rho 315 val 326.424 dummy 0 dw 0.07 term 0.0 sterm 0.0 caplen 0.4 snake 0 glc 1 grc 1 gtc 0 gbc 0 roverlap 0 endcov 100 full_metal 1
+<< end >>

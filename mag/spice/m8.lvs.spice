@@ -1,0 +1,18 @@
+* NGSPICE file created from m8.ext - technology: gf180mcuD
+
+.subckt pfet_03v3_LVU2Y7 a_192_n1800# a_n296_n1800# w_n686_n2010# a_n52_n1800# a_n436_n1892#
++ a_52_n1892# a_296_n1892# a_n192_n1892# a_436_n1800# a_n524_n1800#
+X0 a_192_n1800# a_52_n1892# a_n52_n1800# w_n686_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+X1 a_436_n1800# a_296_n1892# a_192_n1800# w_n686_n2010# pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=316800,7376
+X2 a_n296_n1800# a_n436_n1892# a_n524_n1800# w_n686_n2010# pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+**devattr s=316800,7376 d=187200,3704
+X3 a_n52_n1800# a_n192_n1892# a_n296_n1800# w_n686_n2010# pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+**devattr s=187200,3704 d=187200,3704
+.ends
+
+.subckt m8 VDD Vb
+Xpfet_03v3_LVU2Y7_0 Vb Vb VDD VDD Vb Vb Vb Vb VDD VDD pfet_03v3_LVU2Y7
+.ends
+

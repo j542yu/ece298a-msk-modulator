@@ -60,10 +60,10 @@ X6 a_n662_n400# a_n802_n492# a_n890_n400# w_n1052_n610# pfet_03v3 ad=1.04p pd=4.
 **devattr s=70400,1776 d=41600,904
 .ends
 
-.subckt dac_switch_inv_28_8 NOT_IN VDD IN VSS
-Xnfet_03v3_8BLMMP_0 VSS VSS NOT_IN VSS IN IN nfet_03v3_8BLMMP
-Xpfet_03v3_LVQE58_0 NOT_IN VDD VDD IN VDD NOT_IN IN NOT_IN IN VDD NOT_IN IN IN IN
-+ IN VDD pfet_03v3_LVQE58
+.subckt dac_switch_inv_28_8 VDD IN m2_1340_n40# VSS
+Xnfet_03v3_8BLMMP_0 VSS VSS m2_1340_n40# VSS IN IN nfet_03v3_8BLMMP
+Xpfet_03v3_LVQE58_0 m2_1340_n40# VDD VDD IN VDD m2_1340_n40# IN m2_1340_n40# IN VDD
++ m2_1340_n40# IN IN IN IN VDD pfet_03v3_LVQE58
 .ends
 
 .subckt pfet_03v3_GG55YP a_436_n400# a_192_n400# a_1516_n492# a_1272_n492# a_n924_n492#
@@ -113,10 +113,11 @@ X3 a_n296_n400# a_n436_n492# a_n524_n400# a_n662_n586# nfet_03v3 ad=1.04p pd=4.5
 **devattr s=70400,1776 d=41600,904
 .ends
 
-.subckt dac_switch_inv_56_16 NOT_IN IN VDD VSS
-Xpfet_03v3_GG55YP_0 NOT_IN VDD IN IN IN IN VDD IN VDD NOT_IN NOT_IN IN IN VDD VDD
-+ NOT_IN IN VDD NOT_IN VDD VDD IN IN NOT_IN IN IN NOT_IN IN VDD IN pfet_03v3_GG55YP
-Xnfet_03v3_8BL9PP_0 VSS NOT_IN VSS NOT_IN VSS IN IN IN IN VSS nfet_03v3_8BL9PP
+.subckt dac_switch_inv_56_16 IN m2_366_n40# VDD VSS
+Xpfet_03v3_GG55YP_0 m2_366_n40# VDD IN IN IN IN VDD IN VDD m2_366_n40# m2_366_n40#
++ IN IN VDD VDD m2_366_n40# IN VDD m2_366_n40# VDD VDD IN IN m2_366_n40# IN IN m2_366_n40#
++ IN VDD IN pfet_03v3_GG55YP
+Xnfet_03v3_8BL9PP_0 VSS m2_366_n40# VSS m2_366_n40# VSS IN IN IN IN VSS nfet_03v3_8BL9PP
 .ends
 
 .subckt ppolyf_u_1k_93PAWZ a_n440_4000# a_n440_n4122# a_40_4000# a_40_n4122# VSUBS
@@ -204,22 +205,22 @@ Xdac_r2r_5_bits_0 B[2] B[4] 2R_01|2R_02|2R_11|2R_12|2R_1 B[1] 2R_21|2R22|2R_31|2
 + VGND dac_r2r_5_bits
 .ends
 
-.subckt dac_5_3_switch_no_parax nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 VDD_SW DAC_OUT
+.subckt dac_5_3_switch nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 VDD_SW DAC_OUT
 + VGND
 Xdac_switch_inv_14_4_0 dac_5_3_0/B[2] VDD_SW nb2 VGND dac_switch_inv_14_4
 Xdac_switch_inv_14_4_1 dac_5_3_0/B[1] VDD_SW nb1 VGND dac_switch_inv_14_4
 Xdac_switch_inv_14_4_2 dac_5_3_0/B[0] VDD_SW nb0 VGND dac_switch_inv_14_4
-Xdac_switch_inv_28_8_0 dac_5_3_0/B[3] VDD_SW nb3 VGND dac_switch_inv_28_8
-Xdac_switch_inv_56_16_0 dac_5_3_0/T[6] nt6 VDD_SW VGND dac_switch_inv_56_16
-Xdac_switch_inv_56_16_1 dac_5_3_0/T[5] nt5 VDD_SW VGND dac_switch_inv_56_16
-Xdac_switch_inv_56_16_2 dac_5_3_0/T[4] nt4 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_28_8_0 VDD_SW nb3 dac_5_3_0/B[3] VGND dac_switch_inv_28_8
+Xdac_switch_inv_56_16_0 nt6 dac_5_3_0/T[6] VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_1 nt5 dac_5_3_0/T[5] VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_2 nt4 dac_5_3_0/T[4] VDD_SW VGND dac_switch_inv_56_16
 Xdac_5_3_0 dac_5_3_0/B[0] dac_5_3_0/B[1] dac_5_3_0/B[2] dac_5_3_0/B[3] dac_5_3_0/B[4]
 + dac_5_3_0/T[0] dac_5_3_0/T[1] dac_5_3_0/T[2] dac_5_3_0/T[3] dac_5_3_0/T[4] dac_5_3_0/T[5]
 + dac_5_3_0/T[6] VGND DAC_OUT dac_5_3
-Xdac_switch_inv_56_16_3 dac_5_3_0/T[3] nt3 VDD_SW VGND dac_switch_inv_56_16
-Xdac_switch_inv_56_16_4 dac_5_3_0/T[2] nt2 VDD_SW VGND dac_switch_inv_56_16
-Xdac_switch_inv_56_16_5 dac_5_3_0/T[1] nt1 VDD_SW VGND dac_switch_inv_56_16
-Xdac_switch_inv_56_16_6 dac_5_3_0/T[0] nt0 VDD_SW VGND dac_switch_inv_56_16
-Xdac_switch_inv_56_16_7 dac_5_3_0/B[4] nb4 VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_3 nt3 dac_5_3_0/T[3] VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_4 nt2 dac_5_3_0/T[2] VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_5 nt1 dac_5_3_0/T[1] VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_6 nt0 dac_5_3_0/T[0] VDD_SW VGND dac_switch_inv_56_16
+Xdac_switch_inv_56_16_7 nb4 dac_5_3_0/B[4] VDD_SW VGND dac_switch_inv_56_16
 .ends
 

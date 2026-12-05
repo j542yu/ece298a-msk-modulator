@@ -1,0 +1,306 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_analog_top.sch
+**.subckt tb_analog_top VDD VDD B[4],B[3],B[2],B[1],B[0] T[6],T[5],T[4],T[3],T[2],T[1],T[0]
+*.ipin VDD
+*.ipin VDD
+*.ipin B[4],B[3],B[2],B[1],B[0]
+*.ipin T[6],T[5],T[4],T[3],T[2],T[1],T[0]
+x1 B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] VDD DAC_NO_PARAX_OUT GND
++ dac_5_3_switch
+x3 NO_PARAX_OUT DAC_NO_PARAX_OUT NO_PARAX_OUT net1 VDD GND buffer
+VDD VDD GND 3.3
+Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
+* tap: B[4:0] --> B[0]
+* tap: B[4:0] --> B[1]
+* tap: B[4:0] --> B[2]
+* tap: B[4:0] --> B[3]
+* tap: B[4:0] --> B[4]
+* tap: T[6:0] --> T[0]
+* tap: T[6:0] --> T[1]
+* tap: T[6:0] --> T[2]
+* tap: T[6:0] --> T[3]
+* tap: T[6:0] --> T[4]
+* tap: T[6:0] --> T[5]
+* tap: T[6:0] --> T[6]
+x2 DAC_SCH_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] GND dac_5_3
+**** begin user architecture code
+
+.include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+* .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+
+
+.option wnflag=1
+
+.control
+  set wr_singlescale
+  set wr_vecnames
+  dc Vcode 0 255 1
+
+  wrdata tb_analog_top.txt v(no_parax_out)
+
+  tran 1n 5.2u
+  let veq = 3.3 - (1.5*(1.65 - v(no_parax_out)) + 1.65)
+  write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) v(veq)
+.endc
+
+
+
+* ---- DC linearity stimulus: code -> bits ----
+
+B0 B[0] 0 V = v(VDD)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
+B1 B[1] 0 V = v(VDD)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
+B2 B[2] 0 V = v(VDD)*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
+B3 B[3] 0 V = v(VDD)*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
+B4 B[4] 0 V = v(VDD)*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
+
+BT0 T[0] 0 V = v(code) > 31.5  ? v(VDD) : 0
+BT1 T[1] 0 V = v(code) > 63.5  ? v(VDD) : 0
+BT2 T[2] 0 V = v(code) > 95.5  ? v(VDD) : 0
+BT3 T[3] 0 V = v(code) > 127.5 ? v(VDD) : 0
+BT4 T[4] 0 V = v(code) > 159.5 ? v(VDD) : 0
+BT5 T[5] 0 V = v(code) > 191.5 ? v(VDD) : 0
+BT6 T[6] 0 V = v(code) > 223.5 ? v(VDD) : 0
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  dac_5_3_switch.sym # of pins=15
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_switch.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_switch.sch
+.subckt dac_5_3_switch nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 VDD_SW DAC_OUT VGND
+*.iopin VDD_SW
+*.ipin nb0
+*.ipin nb1
+*.ipin nb2
+*.ipin nb3
+*.ipin nb4
+*.ipin nt0
+*.ipin nt1
+*.ipin nt2
+*.ipin nt3
+*.ipin nt4
+*.ipin nt5
+*.ipin nt6
+*.opin DAC_OUT
+*.iopin VGND
+x1 DAC_OUT B[4] B[3] B[2] B[1] B[0] T_5_3[6] T_5_3[5] T_5_3[4] T_5_3[3] T_5_3[2] T_5_3[1] T_5_3[0]
++ VGND dac_5_3
+x19 VDD_SW nb0 B[0] VGND dac_switch_inv_14_4
+x20 VDD_SW nb1 B[1] VGND dac_switch_inv_14_4
+x21 VDD_SW nb2 B[2] VGND dac_switch_inv_14_4
+x22 VDD_SW nb3 B[3] VGND dac_switch_inv_28_8
+x23 VDD_SW nb4 B[4] VGND dac_switch_inv_56_16
+x3 VDD_SW nt0 T_5_3[0] VGND dac_switch_inv_56_16
+x4 VDD_SW nt1 T_5_3[1] VGND dac_switch_inv_56_16
+x5 VDD_SW nt2 T_5_3[2] VGND dac_switch_inv_56_16
+x6 VDD_SW nt3 T_5_3[3] VGND dac_switch_inv_56_16
+x7 VDD_SW nt4 T_5_3[4] VGND dac_switch_inv_56_16
+x8 VDD_SW nt5 T_5_3[5] VGND dac_switch_inv_56_16
+x9 VDD_SW nt6 T_5_3[6] VGND dac_switch_inv_56_16
+* tap: B[4:0] --> B[0]
+* tap: B[4:0] --> B[1]
+* tap: B[4:0] --> B[2]
+* tap: B[4:0] --> B[3]
+* tap: B[4:0] --> B[4]
+* tap: T_5_3[6:0] --> T_5_3[0]
+* tap: T_5_3[6:0] --> T_5_3[1]
+* tap: T_5_3[6:0] --> T_5_3[2]
+* tap: T_5_3[6:0] --> T_5_3[3]
+* tap: T_5_3[6:0] --> T_5_3[4]
+* tap: T_5_3[6:0] --> T_5_3[5]
+* tap: T_5_3[6:0] --> T_5_3[6]
+.ends
+
+
+* expanding   symbol:  buffer.sym # of pins=6
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer.sch
+.subckt buffer LOOP_1 VIN VOUT VREF VDD VSS
+*.opin VOUT
+*.ipin VIN
+*.iopin VDD
+*.iopin VSS
+*.iopin VREF
+*.iopin LOOP_1
+x1 VOUT VREF net1 VDD VSS op_amp
+XR2 LOOP_1 net1 VSS ppolyf_u_1k r_width=2e-6 r_length=13.4e-6 m=1
+XR3 net1 VIN VSS ppolyf_u_1k r_width=2e-6 r_length=10e-6 m=1
+XR4 VREF VDD VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
+XR5 VREF VSS VSS ppolyf_u_1k r_width=2e-6 r_length=100e-6 m=1
+x2 VREF VSS VSS momcap_3p0_parax
+xCf LOOP_1 net1 VSS momcap_1p5_parax
+.ends
+
+
+* expanding   symbol:  dac_5_3.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3.sch
+.subckt dac_5_3 DAC_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] VGND
+*.ipin B[4],B[3],B[2],B[1],B[0]
+*.ipin T[6],T[5],T[4],T[3],T[2],T[1],T[0]
+*.opin DAC_OUT
+*.iopin VGND
+x1 net2 net1 B[0] VGND dac_sub_r2r
+x2 net3 net2 B[1] VGND dac_sub_r2r
+x3 net4 net3 B[2] VGND dac_sub_r2r
+x4 net5 net4 B[3] VGND dac_sub_r2r
+x5 DAC_OUT net5 B[4] VGND dac_sub_r2r
+* tap: B[4:0] --> B[0]
+* tap: B[4:0] --> B[1]
+* tap: B[4:0] --> B[2]
+* tap: B[4:0] --> B[3]
+* tap: B[4:0] --> B[4]
+x6 DAC_OUT T[0] VGND dac_sub_therm
+x7 DAC_OUT T[1] VGND dac_sub_therm
+x8 DAC_OUT T[2] VGND dac_sub_therm
+x9 DAC_OUT T[3] VGND dac_sub_therm
+x10 DAC_OUT T[4] VGND dac_sub_therm
+x11 DAC_OUT T[5] VGND dac_sub_therm
+x12 DAC_OUT T[6] VGND dac_sub_therm
+* tap: T[6:0] --> T[0]
+* tap: T[6:0] --> T[1]
+* tap: T[6:0] --> T[2]
+* tap: T[6:0] --> T[3]
+* tap: T[6:0] --> T[4]
+* tap: T[6:0] --> T[5]
+* tap: T[6:0] --> T[6]
+XR2 VGND net6 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR3 net6 net1 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR4 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR5 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR7 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+.ends
+
+
+* expanding   symbol:  dac_switch_inv_14_4.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_14_4.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_14_4.sch
+.subckt dac_switch_inv_14_4 VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XXM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=14u nf=7 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  dac_switch_inv_28_8.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_28_8.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_28_8.sch
+.subckt dac_switch_inv_28_8 VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XXM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=28u nf=7 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=8u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  dac_switch_inv_56_16.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_56_16.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_56_16.sch
+.subckt dac_switch_inv_56_16 VDD IN NOT_IN VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin IN
+*.opin NOT_IN
+XXM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=56u nf=14 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=16u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  op_amp.sym # of pins=5
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/op_amp.sch
+.subckt op_amp OUT VPLUS VMINUS VDD VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin VPLUS
+*.ipin VMINUS
+*.opin OUT
+XXM1 n2 VMINUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM2 n1 VPLUS tail tail pfet_03v3 L=0.7u W=256u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM3 n2 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM4 n1 n2 VSS VSS nfet_03v3 L=0.7u W=32u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM5 tail vb VDD VDD pfet_03v3 L=0.7u W=288u nf=16 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM6 OUT n1 VSS VSS nfet_03v3 L=0.7u W=320u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM7 OUT vb VDD VDD pfet_03v3 L=0.7u W=1440u nf=80 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XR2 VSS vb VSS ppolyf_u_1k r_width=2e-6 r_length=88e-6 m=1
+XR1 net1 n1 VSS ppolyf_u r_width=2e-6 r_length=2e-6 m=1
+XCc net1 OUT VSS momcap_1p5_parax
+.ends
+
+
+* expanding   symbol:  momcap_3p0_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_3p0_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_3p0_parax_c_only.spice
+
+* expanding   symbol:  momcap_1p5_parax.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/momcap_1p5_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax_c_only.spice
+
+* expanding   symbol:  dac_sub_r2r.sym # of pins=4
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sch
+.subckt dac_sub_r2r R_node_out R_node_in in VGND
+*.ipin in
+*.iopin R_node_out
+*.iopin R_node_in
+*.iopin VGND
+XR7 in net1 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR1 net1 R_node_in VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR2 net2 R_node_in VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR3 R_node_out net2 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR4 net3 R_node_in VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR5 R_node_out net3 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+.ends
+
+
+* expanding   symbol:  dac_sub_therm.sym # of pins=3
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_therm.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_therm.sch
+.subckt dac_sub_therm R_node in VGND
+*.ipin in
+*.iopin R_node
+*.iopin VGND
+XR7 in net1 VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+XR1 net1 R_node VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
+.ends
+
+.GLOBAL GND
+.end

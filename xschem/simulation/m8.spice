@@ -1,0 +1,6 @@
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/m8.sch
+.subckt m8 VDD vb
+*.PININFO VDD:B vb:B
+XM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 m=1
+.ends
+.end

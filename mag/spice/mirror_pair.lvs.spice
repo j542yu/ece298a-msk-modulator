@@ -1,0 +1,24 @@
+* NGSPICE file created from mirror_pair.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_8F9Z4P a_52_n1692# a_296_n1692# a_680_n1600# a_n768_n1600# a_n192_n1692#
++ a_436_n1600# a_n540_n1600# a_192_n1600# a_n680_n1692# a_n906_n1786# a_n52_n1600#
++ a_n296_n1600# a_540_n1692# a_n436_n1692#
+X0 a_436_n1600# a_296_n1692# a_192_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X1 a_n540_n1600# a_n680_n1692# a_n768_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+**devattr s=281600,6576 d=166400,3304
+X2 a_n296_n1600# a_n436_n1692# a_n540_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X3 a_n52_n1600# a_n192_n1692# a_n296_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X4 a_192_n1600# a_52_n1692# a_n52_n1600# a_n906_n1786# nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=166400,3304
+X5 a_680_n1600# a_540_n1692# a_436_n1600# a_n906_n1786# nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+**devattr s=166400,3304 d=281600,6576
+.ends
+
+.subckt mirror_pair M3_D M4_D VSS
+Xnfet_03v3_8F9Z4P_0 M3_D M3_D VSS VSS M3_D M3_D M3_D VSS VSS VSS M4_D VSS VSS M3_D
++ nfet_03v3_8F9Z4P
+.ends
+
