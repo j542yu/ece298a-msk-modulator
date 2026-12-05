@@ -1,22 +1,32 @@
 #!/usr/bin/env python3
 """
 fix_extresist_caps.py: remove the double-counted capacitance that Magic's
-extresist adds to ground on resistor-split nets
+extresist adds to ground on resistor-split nets.
 
-See ../mom_cap/README.md (assuming current directory is mag/scripts)
+Why: when extresist splits a net into segments, it spreads the net's TOTAL
+capacitance (coupling + substrate) to ground along the segments, while
+ext2spice still writes the coupling caps. Each coupling cap is then counted
+twice (once net-to-net, once net-to-ground). For a MOM cap that is ~1.5 pF.
 
-For every net, the true capacitance to ground is taken from a
+How: for every net, the true capacitance to ground is taken from a
 capacitance-only extraction of the same layout. Each grounded cap on that
 net's segments in the RC netlist is scaled so their sum matches it.
 Resistors and net-to-net coupling caps are left unchanged.
 
-Usage: assuming running from the mag/ directory (so ../ from this file)
-  python3 scripts/fix_extresist_caps.py ./spice/buffer_parax.spice ./spice/buffer_parax_c_only.spice -o ./spice/buffer_fixed_parax.spice
+Net names are matched hierarchically and case-insensitively:
+  buffer_0.Vb.t11, buffer_0.Vb.n3, buffer_0/Vb, BUFFER_0/VB  ->  buffer_0.vb
+so extractions of higher-level cells work (the segment suffix .nNNN / .tNNN
+is stripped, '/' and '.' are treated as the same hierarchy separator).
+
+Usage: (assuming running from mag/, not mag/scripts/)
+  python3 fix_extresist_caps.py ./spice/analog_top_parax.spice ./spice/analog_top_parax_c_only.spice -o ./spice/analog_top_fixed_parax.spice
+  python3 fix_extresist_caps.py /spice/analog_top_parax.spice ./spice/analog_top_parax_c_only.spice -o ./spice/analog_top_fixed_parax.spice --ground VGND VSUBS
 """
 import argparse, re, sys
 from collections import defaultdict
 
 SUFFIX = {"a": 1e-18, "f": 1e-15, "p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3}
+DEFAULT_GROUND = ["VSS", "VGND", "GND", "VSUBS", "0"]
 
 def to_float(s):
     m = re.fullmatch(r"([-+0-9.eE]+)([afpnum]?)", s.strip(), re.I)
@@ -24,9 +34,14 @@ def to_float(s):
         raise ValueError(f"cannot parse value '{s}'")
     return float(m[1]) * SUFFIX.get(m[2].lower(), 1.0)
 
-def base(node):
-    # LOOP_1.n6241 -> LOOP_1 ; LOOP_1.t0 -> LOOP_1 ; x/y.n3 -> x/y
-    return re.sub(r"\.[nt]\d+$", "", node)
+SEG = re.compile(r"\.[nt]\d+$", re.I)
+
+def net_of(node):
+    """Hierarchical net name without extresist segment suffix, normalised."""
+    n = node.strip().lower().replace("/", ".")
+    while SEG.search(n):
+        n = SEG.sub("", n)
+    return n
 
 def read_lines(path):
     """Join SPICE '+' continuation lines."""
@@ -40,70 +55,70 @@ def read_lines(path):
     return out
 
 def cap_fields(line):
-    t = line.split()
-    if len(t) >= 4 and t[0][:1].upper() == "C" and not line.lstrip().startswith("*"):
+    s = line.lstrip()
+    if not s or s[0] in "*$.":
+        return None
+    t = s.split()
+    if len(t) >= 4 and t[0][0].upper() == "C":
         try:
             return t, to_float(t[3])
         except ValueError:
             return None
     return None
 
+def make_is_gnd(names):
+    g = {n.lower() for n in names}
+    # a ground net may appear with a hierarchy prefix (buffer_0.vss) - treat the
+    # last component as the name only for local supply nets of subcells
+    def is_gnd(node):
+        n = net_of(node)
+        return n in g or n.split(".")[-1] in g
+    return is_gnd
+
+def grounded_totals(lines, is_gnd):
+    tot = defaultdict(float)
+    for line in lines:
+        f = cap_fields(line)
+        if not f:
+            continue
+        t, v = f
+        a, b = t[1], t[2]
+        if is_gnd(a) and not is_gnd(b):
+            tot[net_of(b)] += v
+        elif is_gnd(b) and not is_gnd(a):
+            tot[net_of(a)] += v
+    return tot
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rc", help="netlist from extraction WITH extresist")
     ap.add_argument("conly", help="netlist from extraction WITHOUT extresist (capacitance only)")
     ap.add_argument("-o", "--out", required=True)
-    ap.add_argument("--ground", nargs="+", default=["VSS", "VSUBS", "0", "GND"],
-                    help="net names treated as ground (default: VSS VSUBS 0 GND)")
+    ap.add_argument("--ground", nargs="+", default=DEFAULT_GROUND,
+                    help=f"net names treated as ground (default: {' '.join(DEFAULT_GROUND)}); "
+                         "matched case-insensitively, with or without a hierarchy prefix")
+    ap.add_argument("--min-change", type=float, default=0.05,
+                    help="only list nets whose grounded cap changes by more than this fraction (default 0.05)")
     a = ap.parse_args()
-    gnd = {g.upper() for g in a.ground}
-    is_gnd = lambda n: base(n).upper() in gnd
+    is_gnd = make_is_gnd(a.ground)
 
-    # 1. true capacitance to ground per net, from the C-only netlist
-    target = defaultdict(float)
-    for line in read_lines(a.conly):
-        f = cap_fields(line)
-        if not f:
-            continue
-        t, v = f
-        n1, n2 = t[1], t[2]
-        if is_gnd(n1) and not is_gnd(n2):
-            target[base(n2)] += v
-        elif is_gnd(n2) and not is_gnd(n1):
-            target[base(n1)] += v
-
-    # 2. grounded capacitance per net in the RC netlist
+    target = grounded_totals(read_lines(a.conly), is_gnd)
     lines = read_lines(a.rc)
-    have = defaultdict(float)
-    for line in lines:
-        f = cap_fields(line)
-        if not f:
-            continue
-        t, v = f
-        n1, n2 = t[1], t[2]
-        if is_gnd(n1) and not is_gnd(n2):
-            have[base(n2)] += v
-        elif is_gnd(n2) and not is_gnd(n1):
-            have[base(n1)] += v
+    have = grounded_totals(lines, is_gnd)
 
-    # 3. scale factors (only for nets present in both; others untouched)
-    scale = {}
-    for net, h in have.items():
-        if net in target and h > 0:
-            scale[net] = target[net] / h
+    scale = {n: target[n] / h for n, h in have.items() if n in target and h > 0}
 
-    # 4. rewrite
     out = []
     for line in lines:
         f = cap_fields(line)
         if f:
             t, v = f
-            n1, n2 = t[1], t[2]
+            a_, b_ = t[1], t[2]
             net = None
-            if is_gnd(n1) and not is_gnd(n2):
-                net = base(n2)
-            elif is_gnd(n2) and not is_gnd(n1):
-                net = base(n1)
+            if is_gnd(a_) and not is_gnd(b_):
+                net = net_of(b_)
+            elif is_gnd(b_) and not is_gnd(a_):
+                net = net_of(a_)
             if net in scale:
                 t[3] = f"{v * scale[net]:.6g}"
                 line = " ".join(t)
@@ -111,14 +126,21 @@ def main():
     open(a.out, "w").write("\n".join(out) + "\n")
 
     # report
-    print(f"{'net':30s} {'RC (pF)':>10s} {'C-only (pF)':>12s} {'scale':>8s}")
-    for net in sorted(scale, key=lambda n: -have[n]):
-        if abs(scale[net] - 1) > 0.05:
-            print(f"{net:30s} {have[net]*1e12:10.3f} {target[net]*1e12:12.3f} {scale[net]:8.3f}")
-    missing = [n for n in have if n not in target]
-    if missing:
-        print(f"\nnote: {len(missing)} net(s) only in the RC netlist were left unchanged "
-              f"(e.g. {', '.join(missing[:5])})", file=sys.stderr)
+    changed = [n for n in scale if abs(scale[n] - 1) > a.min_change]
+    print(f"{len(have)} nets with grounded caps in RC netlist, {len(target)} in C-only, "
+          f"{len(scale)} matched, {len(changed)} changed by >{a.min_change:.0%}\n")
+    if changed:
+        print(f"{'net':40s} {'RC (pF)':>10s} {'C-only (pF)':>12s} {'scale':>8s}")
+        for n in sorted(changed, key=lambda n: -(have[n] - target[n])):
+            print(f"{n:40s} {have[n]*1e12:10.3f} {target[n]*1e12:12.3f} {scale[n]:8.3f}")
+    miss = sorted((n for n in have if n not in target), key=lambda n: -have[n])
+    if miss:
+        print(f"\nWARNING: {len(miss)} net(s) in the RC netlist have no match in the C-only "
+              f"netlist and were left unchanged. Largest:", file=sys.stderr)
+        for n in miss[:10]:
+            print(f"  {n:40s} {have[n]*1e12:10.3f} pF", file=sys.stderr)
+        print("If big ones are listed, check that both netlists come from the same cell and "
+              "hierarchy settings, and that --ground names your ground net.", file=sys.stderr)
     print(f"\nwrote {a.out}")
 
 if __name__ == "__main__":

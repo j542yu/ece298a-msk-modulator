@@ -1,11 +1,12 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_mixed_layout_parax.sch
-**.subckt tb_mixed_layout_parax data_in enable clk rst_n
+**.subckt tb_mixed_layout_parax data_in enable clk rst_n analog_test
 *.ipin data_in
 *.ipin enable
 *.ipin clk
 *.ipin rst_n
-V1 net1 GND 3.3
-x1 clk rst_n dac_parax_out data_in enable net1 GND tt_um_ece298a_msk_modulator_parax
+*.ipin analog_test
+VAPWR VAPWR GND 3.3
+x1 parax_out data_in analog_test enable clk rst_n GND VAPWR top_parax
 **** begin user architecture code
 
 .include ./stimuli/modulator_5_3_stimuli.spice
@@ -31,8 +32,30 @@ x1 clk rst_n dac_parax_out data_in enable net1 GND tt_um_ece298a_msk_modulator_p
 **** end user architecture code
 **.ends
 
-* expanding   symbol:  tt_um_ece298a_msk_modulator_parax.sym # of pins=7
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_ece298a_msk_modulator_parax.sym
-.include ../../mag/spice/tt_um_ece298a_msk_modulator_parax.spice
+* expanding   symbol:  top_parax.sym # of pins=8
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/top_parax.sym
+** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/top_parax.sch
+.subckt top_parax ua[0] ui_in[0] ui_in[2] ui_in[1] clk rst_n VGND VAPWR
+*.opin ua[0]
+*.iopin VAPWR
+*.iopin VGND
+*.ipin ui_in[0]
+*.ipin ui_in[1]
+*.ipin clk
+*.ipin rst_n
+*.ipin ui_in[2]
+x1 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 VGND VAPWR clk ui_in[2] ui_in[0] ui_in[1] rst_n
++ tt_um_modulator
+x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 ua[0] VGND VAPWR analog_top_parax
+.ends
+
+
+* expanding   symbol:  tt_um_modulator.sym # of pins=19
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tt_um_modulator.sym
+.include ../../mag/spice/tt_um_modulator.lvs.spice
+
+* expanding   symbol:  analog_top_parax.sym # of pins=15
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/analog_top_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/analog_top_fixed_parax.spice
 .GLOBAL GND
 .end
