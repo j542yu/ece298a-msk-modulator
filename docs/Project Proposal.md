@@ -8,11 +8,9 @@ Modulation and demodulation are the processes of varying properties of periodic 
 
 ## System Diagram
 
-Two components, a modulator and a test mode that will be used for testing the DAC.
+![block_diagram.png](block_diagram.png)
 
 The block diagram also shows attached synchronization marker detection which is copied from what the LongJiang satellite used for frequency and timing estimation in the receiver. Depending on area availability, we may or may not incorporate that in our design.
-
-![block_diagram.png](block_diagram.png)
 <!-- 
 ### Why it works (or rather, should work…)
 
