@@ -168,7 +168,7 @@ def decode_5_3(dut):
         out += 1 << 5
     return out
 
-@cocotb.test(skip = True)
+@cocotb.test(skip = False)
 async def dac_ramp_test(dut):
     dut._log.info("Start")
 
@@ -188,6 +188,7 @@ async def dac_ramp_test(dut):
     dut._log.info("Ramp")
     
     dut.analog_test.value = 1
-    for i in range(259):
+    await ClockCycles(dut.clk, 5)
+    for i in range(257):
         dut._log.info(decode_5_3(dut))
         await ClockCycles(dut.clk, 1)

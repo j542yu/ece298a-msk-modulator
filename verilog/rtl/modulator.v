@@ -5,7 +5,7 @@ module tt_um_modulator (
   input wire rst_n,
   input wire enable,
   input wire data_in,
-  input wire analog_test,
+  input wire analog_test, // #nable for ramp output
 
   output wire [4:0] B,
   output wire [6:0] T
@@ -39,12 +39,14 @@ parameter IF_OFFSET = 16'h199A;
 
 reg [15:0] phase;
 wire [7:0] cos_out;
+reg [7:0] ramp;
 
 cos_lut lut (.angle_in(phase[15:8]), .cos(cos_out));
 
 // Two stage FF synchronizer to protect against metastability
 reg in_meta, in_sync;
 reg enable_meta, enable_sync;
+reg analog_meta, analog_sync;
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
@@ -53,12 +55,18 @@ always @(posedge clk or negedge rst_n) begin
 
     enable_meta <= 1'b0;
     enable_sync <= 1'b0;
+
+    analog_meta <= 1'b0;
+    analog_sync <= 1'b0;
   end else begin
     in_meta <= data_in;
     in_sync <= in_meta;
 
     enable_meta <= enable;
     enable_sync <= enable_meta;
+
+    analog_meta <= analog_test;
+    analog_sync <= analog_meta;
   end
 end
 
@@ -66,15 +74,16 @@ end
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
     phase <= 16'b0;
-  end else if (enable_sync && !analog_test) begin
+    ramp <= 8'b0;
+  end else if (enable_sync && !analog_sync) begin
     // 0x800 is the integer code of pi / (2*m) where m = 8 samples / symbol
     if (in_sync) begin
       phase <= phase + IF_OFFSET + 16'h0800;
     end else begin
       phase <= phase + IF_OFFSET - 16'h0800;
     end
-  // end else if (enable_sync && analog_test) begin
-  //   phase <= phase + 16'h0100;
+  end else if (analog_sync) begin
+    ramp <= ramp + analog_sync;
   end
 end
 
@@ -86,30 +95,22 @@ end
 
 reg [6:0] T_r;
 reg [4:0] B_r;
-reg [7:0] ramp;
+reg [7:0] out;
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
     T_r <= 7'b0;
     B_r <= 5'b0;
-    ramp <= 8'b0;
-  end else if (analog_test) begin
-    ramp <= ramp + analog_test;
-    T_r <= {
-      (ramp[7:5] >= 3'd7), (ramp[7:5] >= 3'd6),
-      (ramp[7:5] >= 3'd5), (ramp[7:5] >= 3'd4),
-      (ramp[7:5] >= 3'd3), (ramp[7:5] >= 3'd2),
-      (ramp[7:5] >= 3'd1)
-    };
-    B_r <= ramp[4:0];
+    out <= 8'b0;
   end else begin
+    out <= (cos_out & {8{!analog_sync}}) | (ramp & {8{analog_sync}});
     T_r <= {
-      (cos_out[7:5] >= 3'd7), (cos_out[7:5] >= 3'd6),
-      (cos_out[7:5] >= 3'd5), (cos_out[7:5] >= 3'd4),
-      (cos_out[7:5] >= 3'd3), (cos_out[7:5] >= 3'd2),
-      (cos_out[7:5] >= 3'd1)
+      (out[7:5] >= 3'd7), (out[7:5] >= 3'd6),
+      (out[7:5] >= 3'd5), (out[7:5] >= 3'd4),
+      (out[7:5] >= 3'd3), (out[7:5] >= 3'd2),
+      (out[7:5] >= 3'd1)
     };
-    B_r <= cos_out[4:0];
+    B_r <= out[4:0];
   end
 end
 
