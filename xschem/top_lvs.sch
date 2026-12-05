@@ -48,3 +48,5 @@ C {iopin.sym} 370 -300 0 0 {name=p35 lab=VGND}
 C {lab_pin.sym} 750 -420 0 0 {name=p36 lab=VGND}
 C {lab_pin.sym} 1400 -610 0 1 {name=p37 lab=VGND}
 C {lab_pin.sym} 1100 -670 0 0 {name=p33 sig_type=std_logic lab=DAC_OUT}
+C {ipin.sym} 110 -630 0 0 {name=p38 lab=ui_in[2]}
+C {opin.sym} 210 -300 0 1 {name=p39 lab=uo_out[0]}

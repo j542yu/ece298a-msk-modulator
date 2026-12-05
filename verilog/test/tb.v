@@ -8,7 +8,7 @@ module tb ();
 
   // Dump the signals to a VCD file. You can view it with gtkwave or surfer.
   initial begin
-    $dumpfile("tb.fst");
+    $dumpfile("tb.vcd");
     $dumpvars(0, tb);
     #1;
   end
@@ -21,6 +21,7 @@ module tb ();
   reg [4:0] B;
   reg [6:0] T;
   reg analog_test;
+  reg output_valid;
 
   `ifdef GL_TEST
     wire VPWR = 1'b1;
@@ -43,7 +44,9 @@ module tb ();
     .analog_test(analog_test),
 
     .B(B),
-    .T(T)
+    .T(T),
+
+    .output_valid(output_valid)
   );
 
 endmodule

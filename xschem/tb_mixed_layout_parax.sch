@@ -55,13 +55,14 @@ C {ipin.sym} 250 -630 0 0 {name=p4 lab=rst_n}
 C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
-    tran 10n 850ns
+    tran 10n 6us
     write tb_mixed_layout_parax.raw
 .endc
 "}
 C {lab_pin.sym} 550 -710 0 1 {name=p5 sig_type=std_logic lab=parax_out}
 C {top_parax.sym} 400 -670 0 0 {name=x1}
 C {ipin.sym} 250 -690 0 0 {name=p6 lab=analog_test}
-C {lab_pin.sym} 550 -670 0 1 {name=p7 sig_type=std_logic lab=VAPWR}
+C {lab_pin.sym} 550 -650 0 1 {name=p7 sig_type=std_logic lab=VAPWR}
 C {gnd.sym} 660 -690 0 0 {name=l2 lab=GND}
 C {lab_pin.sym} 930 -670 0 1 {name=p8 sig_type=std_logic lab=VAPWR}
+C {lab_pin.sym} 550 -670 0 1 {name=p9 sig_type=std_logic lab=output_valid}

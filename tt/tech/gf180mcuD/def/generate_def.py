@@ -54,7 +54,12 @@ PINS = {
         {"name": "rst_n",   "direction": "INPUT"},
         {"name": "data_in", "direction": "INPUT"},
         {"name": "enable",  "direction": "INPUT"},
-        {"name": "analog_test",  "direction": "INPUT"},
+        {"name": "analog_test", "direction": "INPUT"},
+
+        # Five empty pin slots
+        *[{"name": None} for _ in range(5)],
+
+        {"name": "output_valid", "direction": "OUTPUT"},
     ],
 
     "bottom": [
@@ -206,16 +211,12 @@ def expand_pin_name(name):
         for i in range(start, end + step, step)
     ]
 
-
 def expand_pins():
     """
     Expand all buses and return pins grouped by side.
 
-    Each resulting pin is represented by:
-        (name, direction, spacing, pin_layer)
-
-    Spacing and pin_layer are inherited from PINS definition.
-    If unspecified, use the side's default.
+    Empty slots (name=None) occupy placement space but
+    do not generate physical pins or nets.
     """
 
     expanded = {}
@@ -224,12 +225,20 @@ def expand_pins():
         expanded[side] = []
 
         for pin in pins:
-            names = expand_pin_name(pin["name"])
 
             spacing = pin.get(
                 "spacing",
                 SIDE_CONFIG[side]["spacing"]
             )
+
+            # Preserve empty slots for placement.
+            if pin.get("name") is None:
+                expanded[side].append(
+                    (None, None, spacing, None)
+                )
+                continue
+
+            names = expand_pin_name(pin["name"])
 
             pin_layer = pin.get(
                 "pin_layer",
@@ -329,6 +338,7 @@ def calculate_pin_positions(
 # DEF section generation
 # ============================================================
 
+
 def generate_pin_section(expanded_pins, width_um, height_um):
 
     all_pins = []
@@ -354,10 +364,14 @@ def generate_pin_section(expanded_pins, width_um, height_um):
         half_depth = to_def_units(pin_depth / 2)
 
         for (name, direction, _, pin_layer), (x, y) in zip(pins, positions):
+
+            # Skip empty slots. They still influenced placement.
+            if name is None:
+                continue
+
             x_def = to_def_units(x)
             y_def = to_def_units(y)
 
-            # Layer geometry is centered around placement coordinate.
             entry = (
                 f"    - {name} + NET {name} "
                 f"+ DIRECTION {direction} + USE SIGNAL\n"
@@ -392,7 +406,8 @@ def generate_nets_section(expanded_pins):
 
     for side in ("top", "bottom", "left", "right"):
         for name, _, _, _ in expanded_pins[side]:
-            all_names.append(name)
+            if name is not None:
+                all_names.append(name)
 
     lines = [f"NETS {len(all_names)} ;"]
 
