@@ -33,12 +33,13 @@ def encode_5_3(cos_code):
 
     return (T << 5) | B
 
-async def step(dut, model, enable, sample, rst_n=1):
+async def step(dut, model, enable, sample, if_select, rst_n=1):
     # Drive inputs before the rising edge
     dut.enable.value = int(enable)
     dut.data_in.value = int(sample)
     dut.rst_n.value = rst_n
     dut.analog_test.value = 0
+    dut.if_select.value = if_select
 
     await RisingEdge(dut.clk)
 
@@ -92,6 +93,15 @@ async def msk_golden_model_test(dut):
                   f"    f_if/f_s == {params.f_if/params.f_s}\n"
                   f"    Seed for pseudorandom input bit stream: {params.seed}\n"
                   )
+    
+    ratio = params.f_if/params.f_s
+    if_select = 0
+    if (ratio == 0.2):
+        if_select = 3
+    elif (ratio == 0.15):
+        if_select = 2
+    elif (ratio == 0.1):
+        if_select = 1
 
     model = MSKGoldenModel(params)
 
@@ -106,10 +116,10 @@ async def msk_golden_model_test(dut):
     dut._log.info("Resetting DUT")
     # Wait 2 samples (arbitrary value)
     for _ in range(2):
-        await step(dut, model, 0, 0, rst_n=0)
+        await step(dut, model, 0, 0, if_select, rst_n=0)
 
     # Release reset, but keep modulator disabled
-    await step(dut, model, 0, 0, rst_n=1)
+    await step(dut, model, 0, 0, if_select, rst_n=0)
 
     dut._log.info("Generating Test Data for DUT and Golden Model")
     # Generate test data
@@ -127,12 +137,13 @@ async def msk_golden_model_test(dut):
                 dut,
                 model,
                 enable=1,
-                sample=int(symbol)
+                sample=int(symbol),
+                if_select=if_select
             )
 
     dut._log.info("Disabling modulator to verify phase resets")
     for _ in range(5):
-        await step(dut, model, 0, 0, rst_n=1)
+        await step(dut, model, 0, 0, if_select, rst_n=0)
 
     dut._log.info("Re-enabling modulator with new input")
     params.seed=20261123
@@ -147,7 +158,8 @@ async def msk_golden_model_test(dut):
                 dut,
                 model,
                 enable=1,
-                sample=int(symbol)
+                sample=int(symbol),
+                if_select=if_select
             )
 
 def decode_5_3(dut):

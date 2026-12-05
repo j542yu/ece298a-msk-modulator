@@ -5,7 +5,8 @@ module tt_um_modulator (
   input wire rst_n,
   input wire enable,
   input wire data_in,
-  input wire analog_test, // #nable for ramp output
+  input wire [1:0] if_select,
+  input wire analog_test, // enable for ramp output
 
   output wire [4:0] B,
   output wire [6:0] T
@@ -33,13 +34,15 @@ module tt_um_modulator (
 
     print(f"For f_if/f_s == 0.1, IF_OFFSET == {hex(rad_to_address(if_increment_rad, params))}")
 */
-parameter IF_OFFSET = 16'h199A;
 
 // Registers and Wires
 
+wire [15:0] IF_OFFSET;
 reg [15:0] phase;
 wire [7:0] cos_out;
 reg [7:0] ramp;
+
+assign IF_OFFSET = (16'h0CCD & {16{(if_select == 2'b0)}}) | (16'h199A & {16{(if_select == 2'b01)}}) | (16'h2666 & {16{(if_select == 2'b10)}}) | (16'h3333 & {16{(if_select == 2'b11)}});
 
 cos_lut lut (.angle_in(phase[15:8]), .cos(cos_out));
 
@@ -47,6 +50,7 @@ cos_lut lut (.angle_in(phase[15:8]), .cos(cos_out));
 reg in_meta, in_sync;
 reg enable_meta, enable_sync;
 reg analog_meta, analog_sync;
+reg if_meta, if_sync;
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
@@ -58,6 +62,9 @@ always @(posedge clk or negedge rst_n) begin
 
     analog_meta <= 1'b0;
     analog_sync <= 1'b0;
+
+    if_meta <= 2'b0;
+    if_sync <= 2'b0;
   end else begin
     in_meta <= data_in;
     in_sync <= in_meta;
@@ -67,6 +74,9 @@ always @(posedge clk or negedge rst_n) begin
 
     analog_meta <= analog_test;
     analog_sync <= analog_meta;
+
+    if_meta <= if_select;
+    if_sync <= if_meta;
   end
 end
 
