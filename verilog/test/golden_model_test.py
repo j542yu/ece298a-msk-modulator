@@ -204,5 +204,6 @@ async def dac_ramp_test(dut):
     dut.analog_test.value = 1
     await ClockCycles(dut.clk, 4)
     for i in range(257):
+        # dut._log.info(decode_5_3(dut))
         assert decode_5_3(dut) == i%256
         await ClockCycles(dut.clk, 1)
