@@ -1,0 +1,791 @@
+* NGSPICE file created from analog_top_parax.ext - technology: gf180mcuD
+
+.subckt analog_top_parax b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 VOUT VAPWR VGND
+X0 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X1 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net1 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 VGND ppolyf_u_1k r_width=2u r_length=40u
+X3 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X4 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X5 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X6 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X7 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X8 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+X9 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net1 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 VGND ppolyf_u_1k r_width=2u r_length=40u
+X10 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X11 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X12 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X13 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net2 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 VGND ppolyf_u_1k r_width=2u r_length=40u
+X14 a_18310_11466# VGND VGND ppolyf_u_1k r_width=2u r_length=22u
+X15 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X16 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X17 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X18 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X19 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X20 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X21 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_0G VGND VGND ppolyf_u_1k r_width=2u r_length=40u
+X22 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X23 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X24 a_3981_44196# dac_5_3_switch_0.dac_5_3_0.T[1] VGND ppolyf_u_1k r_width=2u r_length=40u
+X25 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X26 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X27 a_3981_48036# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X28 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X29 VGND t0 dac_5_3_switch_0.dac_5_3_0.T[0] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X30 VGND t5 dac_5_3_switch_0.dac_5_3_0.T[5] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X31 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X32 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X33 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+X34 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X35 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net2 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 VGND ppolyf_u_1k r_width=2u r_length=40u
+X36 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X37 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X38 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X39 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X40 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X41 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X42 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X43 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X44 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X45 a_15360_12500# buffer_0.VPLUS VGND ppolyf_u_1k r_width=2u r_length=20u
+X46 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X47 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X48 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X49 a_3981_44676# dac_5_3_switch_0.dac_5_3_0.T[2] VGND ppolyf_u_1k r_width=2u r_length=40u
+X50 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X51 VGND t2 dac_5_3_switch_0.dac_5_3_0.T[2] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X52 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X53 a_3981_48516# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X54 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X55 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VGND ppolyf_u_1k r_width=2u r_length=40u
+X56 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X57 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X58 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X59 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X60 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 VGND ppolyf_u_1k r_width=2u r_length=40u
+X61 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X62 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X63 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN b0 VAPWR VAPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+X64 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X65 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X66 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_0G dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 VGND ppolyf_u_1k r_width=2u r_length=40u
+X67 VAPWR b2 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X68 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X69 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X70 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X71 VGND t4 dac_5_3_switch_0.dac_5_3_0.T[4] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X72 buffer_0.VPLUS a_21030_7340# VGND ppolyf_u_1k r_width=2u r_length=20u
+X73 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b2 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+X74 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X75 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X76 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X77 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X78 buffer_0.Vb buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X79 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X80 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X81 a_21510_11462# a_21990_7340# VGND ppolyf_u_1k r_width=2u r_length=20u
+X82 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X83 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X84 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X85 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X86 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net2 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 VGND ppolyf_u_1k r_width=2u r_length=40u
+X87 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X88 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X89 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X90 VGND buffer_0.n2 buffer_0.n1 VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X91 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X92 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X93 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X94 VGND t6 dac_5_3_switch_0.dac_5_3_0.T[6] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X95 VAPWR b0 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X96 VGND t1 dac_5_3_switch_0.dac_5_3_0.T[1] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X97 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 VGND ppolyf_u_1k r_width=2u r_length=40u
+X98 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X99 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X100 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN b0 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X101 a_3981_45156# dac_5_3_switch_0.dac_5_3_0.T[3] VGND ppolyf_u_1k r_width=2u r_length=40u
+X102 VAPWR b3 dac_5_3_switch_0.dac_5_3_0.B[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X103 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X104 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X105 VGND b1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+X106 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X107 dac_5_3_switch_0.dac_5_3_0.B[3] b3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X108 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X109 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X110 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN b1 VGND VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+X111 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X112 VGND VGND buffer_0.n2 VGND nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+X113 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X114 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X115 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X116 VAPWR b1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X117 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X118 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X119 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X120 buffer_0.n1 buffer_0.Rz_Cc VGND ppolyf_u r_width=2u r_length=2u
+X121 VGND t3 dac_5_3_switch_0.dac_5_3_0.T[3] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X122 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X123 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN b1 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+X124 VGND VGND VGND ppolyf_u_1k r_width=2u r_length=40u
+X125 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X126 a_22470_11462# VGND VGND ppolyf_u_1k r_width=2u r_length=20u
+X127 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X128 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X129 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net1 dac_5_3_switch_0.dac_5_3_0.B[4] VGND ppolyf_u_1k r_width=2u r_length=40u
+X130 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X131 dac_5_3_switch_0.DAC_OUT buffer_0.VMINUS VGND ppolyf_u_1k r_width=2u r_length=10u
+X132 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X133 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X134 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X135 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X136 a_3981_45156# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X137 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net1 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VGND ppolyf_u_1k r_width=2u r_length=40u
+X138 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X139 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+X140 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 VGND ppolyf_u_1k r_width=2u r_length=40u
+X141 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X142 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 VGND ppolyf_u_1k r_width=2u r_length=40u
+X143 buffer_0.n1 buffer_0.n2 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X144 VGND t0 dac_5_3_switch_0.dac_5_3_0.T[0] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X145 VGND t5 dac_5_3_switch_0.dac_5_3_0.T[5] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X146 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X147 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X148 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X149 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X150 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X151 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X152 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X153 VGND b0 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+X154 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net2 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 VGND ppolyf_u_1k r_width=2u r_length=40u
+X155 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X156 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X157 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X158 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X159 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN b0 VGND VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+X160 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X161 buffer_0.Vb buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=7.92p ps=36.88u w=18u l=0.7u
+X162 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X163 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X164 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X165 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X166 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X167 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X168 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X169 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X170 a_19270_11466# a_18790_6944# VGND ppolyf_u_1k r_width=2u r_length=22u
+X171 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X172 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X173 buffer_0.VMINUS VOUT VGND ppolyf_u_1k r_width=2u r_length=13.4u
+X174 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net2 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 VGND ppolyf_u_1k r_width=2u r_length=40u
+X175 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X176 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X177 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X178 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X179 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X180 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X181 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X182 a_15360_12500# a_19482_12980# VGND ppolyf_u_1k r_width=2u r_length=20u
+X183 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net2 dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X184 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X185 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X186 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X187 a_3981_44676# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X188 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X189 a_3981_48516# dac_5_3_switch_0.dac_5_3_0.T[4] VGND ppolyf_u_1k r_width=2u r_length=40u
+X190 VGND t4 dac_5_3_switch_0.dac_5_3_0.T[4] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X191 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X192 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X193 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X194 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 VGND ppolyf_u_1k r_width=2u r_length=40u
+X195 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X196 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X197 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X198 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X199 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X200 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b2 VAPWR VAPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+X201 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X202 VAPWR buffer_0.Vb buffer_0.Vb VAPWR pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+X203 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X204 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X205 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X206 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X207 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X208 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X209 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X210 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X211 VAPWR b0 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X212 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X213 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X214 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 VGND ppolyf_u_1k r_width=2u r_length=40u
+X215 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN b0 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X216 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X217 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X218 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X219 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net2 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 VGND ppolyf_u_1k r_width=2u r_length=40u
+X220 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X221 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+X222 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X223 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X224 a_15360_13460# a_19482_12980# VGND ppolyf_u_1k r_width=2u r_length=20u
+X225 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+X226 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X227 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X228 VGND t3 dac_5_3_switch_0.dac_5_3_0.T[3] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X229 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X230 VAPWR b2 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X231 dac_5_3_switch_0.dac_5_3_0.B[3] b3 VAPWR VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X232 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X233 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X234 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X235 a_21510_11462# a_21030_7340# VGND ppolyf_u_1k r_width=2u r_length=20u
+X236 a_3981_48036# dac_5_3_switch_0.dac_5_3_0.T[5] VGND ppolyf_u_1k r_width=2u r_length=40u
+X237 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X238 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b2 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X239 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X240 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X241 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X242 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X243 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X244 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X245 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X246 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN b1 VAPWR VAPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+X247 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 VGND ppolyf_u_1k r_width=2u r_length=40u
+X248 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X249 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X250 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X251 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X252 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X253 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X254 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=7.92p pd=36.88u as=4.68p ps=18.52u w=18u l=0.7u
+X255 buffer_0.n2 buffer_0.tail buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+X256 buffer_0.n2 buffer_0.n2 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X257 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X258 a_15360_13460# a_19482_13940# VGND ppolyf_u_1k r_width=2u r_length=20u
+X259 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X260 buffer_0.tail buffer_0.tail buffer_0.n2 buffer_0.tail pfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=0.7u
+X261 VGND VGND VGND ppolyf_u_1k r_width=2u r_length=40u
+X262 VAPWR b3 dac_5_3_switch_0.dac_5_3_0.B[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X263 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X264 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X265 a_3981_47556# dac_5_3_switch_0.dac_5_3_0.T[6] VGND ppolyf_u_1k r_width=2u r_length=40u
+X266 VGND b4 dac_5_3_switch_0.dac_5_3_0.B[4] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X267 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X268 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 VGND ppolyf_u_1k r_width=2u r_length=40u
+X269 dac_5_3_switch_0.dac_5_3_0.B[3] b3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X270 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net1 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 VGND ppolyf_u_1k r_width=2u r_length=40u
+X271 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X272 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X273 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X274 VAPWR b1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X275 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X276 a_18310_11466# a_18790_6944# VGND ppolyf_u_1k r_width=2u r_length=22u
+X277 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X278 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X279 VAPWR buffer_0.Vb buffer_0.Vb VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X280 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X281 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net1 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 VGND ppolyf_u_1k r_width=2u r_length=40u
+X282 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X283 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X284 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X285 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN b1 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X286 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X287 VGND b2 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.7u
+X288 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X289 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X290 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X291 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b2 VGND VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+X292 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X293 a_3981_43716# dac_5_3_switch_0.dac_5_3_0.T[0] VGND ppolyf_u_1k r_width=2u r_length=40u
+X294 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X295 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X296 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X297 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X298 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net1 dac_5_3_switch_0.dac_5_3_0.B[3] VGND ppolyf_u_1k r_width=2u r_length=40u
+X299 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X300 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X301 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X302 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X303 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X304 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X305 VAPWR a_19482_13940# VGND ppolyf_u_1k r_width=2u r_length=20u
+X306 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X307 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X308 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X309 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X310 a_3981_44196# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X311 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X312 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net2 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 VGND ppolyf_u_1k r_width=2u r_length=40u
+X313 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X314 a_19270_11466# buffer_0.Vb VGND ppolyf_u_1k r_width=2u r_length=22u
+X315 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X316 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X317 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X318 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X319 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X320 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X321 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X322 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X323 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X324 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X325 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X326 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X327 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 VGND ppolyf_u_1k r_width=2u r_length=40u
+X328 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X329 VGND b3 dac_5_3_switch_0.dac_5_3_0.B[3] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X330 VAPWR t6 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X331 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X332 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X333 dac_5_3_switch_0.dac_5_3_0.B[3] b3 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X334 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X335 VAPWR b2 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X336 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net1 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 VGND ppolyf_u_1k r_width=2u r_length=40u
+X337 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X338 dac_5_3_switch_0.dac_5_3_0.T[1] t1 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X339 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b2 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X340 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X341 VAPWR b0 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X342 VGND buffer_0.n1 VOUT VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X343 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X344 VGND t2 dac_5_3_switch_0.dac_5_3_0.T[2] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X345 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X346 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN b0 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.7u
+X347 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X348 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X349 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X350 a_3981_43716# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X351 VAPWR t5 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X352 VAPWR t0 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X353 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net2 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 VGND ppolyf_u_1k r_width=2u r_length=40u
+X354 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X355 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X356 buffer_0.tail buffer_0.VPLUS buffer_0.n1 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X357 dac_5_3_switch_0.dac_5_3_0.T[3] t3 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X358 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X359 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X360 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X361 buffer_0.n1 buffer_0.VPLUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X362 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X363 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X364 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X365 VAPWR b3 dac_5_3_switch_0.dac_5_3_0.B[3] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X366 dac_5_3_switch_0.dac_5_3_0.T[4] t4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X367 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X368 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X369 VGND b4 dac_5_3_switch_0.dac_5_3_0.B[4] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X370 dac_5_3_switch_0.dac_5_3_0.B[3] b3 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X371 a_22470_11462# a_21990_7340# VGND ppolyf_u_1k r_width=2u r_length=20u
+X372 buffer_0.tail buffer_0.VMINUS buffer_0.n2 buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X373 buffer_0.tail buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X374 VOUT buffer_0.n1 VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X375 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.7u
+X376 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X377 VAPWR b1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X378 VAPWR t2 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X379 VGND buffer_0.n2 buffer_0.n2 VGND nfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X380 dac_5_3_switch_0.dac_5_3_0.T[0] t0 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X381 a_3981_47556# dac_5_3_switch_0.DAC_OUT VGND ppolyf_u_1k r_width=2u r_length=40u
+X382 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X383 dac_5_3_switch_0.dac_5_3_0.T[5] t5 VGND VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X384 dac_5_3_switch_0.dac_5_3_0.B[4] b4 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X385 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN b1 VAPWR VAPWR pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.7u
+X386 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net2 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 VGND ppolyf_u_1k r_width=2u r_length=40u
+X387 buffer_0.n2 VGND VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=0.7u
+X388 dac_5_3_switch_0.dac_5_3_0.T[6] t6 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X389 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X390 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net1 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VGND ppolyf_u_1k r_width=2u r_length=40u
+X391 VAPWR b4 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X392 VAPWR t1 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X393 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X394 VAPWR buffer_0.Vb VOUT VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X395 VGND t6 dac_5_3_switch_0.dac_5_3_0.T[6] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X396 VGND t1 dac_5_3_switch_0.dac_5_3_0.T[1] VGND nfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X397 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X398 VAPWR buffer_0.Vb buffer_0.tail VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X399 buffer_0.n2 buffer_0.VMINUS buffer_0.tail buffer_0.tail pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.7u
+X400 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X401 VGND VGND VGND ppolyf_u_1k r_width=2u r_length=40u
+X402 dac_5_3_switch_0.dac_5_3_0.T[2] t2 VAPWR VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+X403 VOUT buffer_0.Vb VAPWR VAPWR pfet_03v3 ad=4.68p pd=18.52u as=4.68p ps=18.52u w=18u l=0.7u
+X404 VAPWR t3 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.7u
+X405 VAPWR t4 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.7u
+C0 dac_5_3_switch_0.dac_5_3_0.B[4] dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 0.04645f
+C1 m3_33754_16564# VOUT 0.04249f
+C2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 1.73523f
+C3 buffer_0.tail VAPWR 14.5975f
+C4 m2_33754_16564# buffer_0.n1 0.04011f
+C5 buffer_0.n1 buffer_0.n2 8.6588f
+C6 m3_90_63870# dac_5_3_switch_0.dac_5_3_0.T[5] 0.00831f
+C7 m4_9094_n10# VAPWR 0.00312f
+C8 b1 dac_5_3_switch_0.DAC_OUT 0.01016f
+C9 buffer_0.VPLUS a_18310_11466# 0.00539f
+C10 t6 dac_5_3_switch_0.dac_5_3_0.T[5] 0.01031f
+C11 m3_90_63870# m4_43636_64862# 0
+C12 m4_50916_64862# m3_90_63870# 0
+C13 buffer_0.Vb buffer_0.tail 49.0792f
+C14 m4_45092_64862# m3_90_63870# 0
+C15 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net2 0.92498f
+C16 a_19482_13940# VAPWR 0.03763f
+C17 dac_5_3_switch_0.dac_5_3_0.T[5] t3 0
+C18 t3 dac_5_3_switch_0.dac_5_3_0.T[2] 0.01031f
+C19 m4_57670_62840# m4_59140_62880# 0.39877f
+C20 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 0.00818f
+C21 buffer_0.VMINUS VAPWR 0.12416f
+C22 buffer_0.VPLUS a_15360_13460# 0.02643f
+C23 t1 t2 0.03958f
+C24 a_21030_7340# buffer_0.tail 0.01205f
+C25 t0 dac_5_3_switch_0.DAC_OUT 0.00958f
+C26 dac_5_3_switch_0.dac_5_3_0.B[3] VAPWR 3.09312f
+C27 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN 0.05676f
+C28 dac_5_3_switch_0.dac_5_3_0.T[5] dac_5_3_switch_0.dac_5_3_0.T[3] 0
+C29 buffer_0.n2 buffer_0.tail 6.48184f
+C30 a_3981_44196# a_3981_43716# 1.71136f
+C31 dac_5_3_switch_0.dac_5_3_0.T[3] dac_5_3_switch_0.dac_5_3_0.T[2] 0.92927f
+C32 t5 dac_5_3_switch_0.dac_5_3_0.T[5] 15.6263f
+C33 a_3981_43716# dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 0.00161f
+C34 a_19270_11466# a_19482_12980# 0
+C35 buffer_0.Rz_Cc buffer_0.n1 1.84559f
+C36 dac_5_3_switch_0.dac_5_3_0.T[4] dac_5_3_switch_0.dac_5_3_0.T[6] 0.00146f
+C37 a_21990_7340# VAPWR 0.02394f
+C38 dac_5_3_switch_0.dac_5_3_0.T[0] dac_5_3_switch_0.DAC_OUT 0.9443f
+C39 dac_5_3_switch_0.DAC_OUT VAPWR 4.30455f
+C40 dac_5_3_switch_0.dac_5_3_0.T[4] VAPWR 5.28933f
+C41 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net1 0.00818f
+C42 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN 0.04647f
+C43 m3_90_63870# m4_46548_64862# 0
+C44 m4_56740_64862# m4_54730_62870# 0.01833f
+C45 a_15360_13460# VAPWR 0.20084f
+C46 m2_33754_16564# buffer_0.VMINUS 0.04416f
+C47 buffer_0.n2 buffer_0.VMINUS 43.0429f
+C48 m4_48004_64862# m4_46548_64862# 0.01021f
+C49 m4_53260_62860# m4_54730_62870# 0.12f
+C50 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 0.00818f
+C51 buffer_0.VPLUS a_21510_11462# 0.11209f
+C52 a_21990_7340# buffer_0.Vb 0.02251f
+C53 buffer_0.tail a_19482_12980# 0.03033f
+C54 buffer_0.n1 a_22470_11462# 0
+C55 m4_59140_62880# m4_64020_64862# 0.01028f
+C56 m4_33754_16564# VOUT 0.02672f
+C57 m3_33754_16564# m2_33754_16564# 1.66545f
+C58 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN 0.04647f
+C59 t2 t3 0.03958f
+C60 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VAPWR 2.84224f
+C61 t4 VAPWR 15.681f
+C62 dac_5_3_switch_0.dac_5_3_0.B[4] b3 0.00507f
+C63 b0 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN 4.34782f
+C64 a_21990_7340# a_21030_7340# 0.07513f
+C65 t1 dac_5_3_switch_0.dac_5_3_0.T[3] 0
+C66 b4 dac_5_3_switch_0.dac_5_3_0.B[4] 15.6372f
+C67 a_19482_13940# a_19482_12980# 0.0779f
+C68 a_3981_44676# a_3981_43716# 0.0023f
+C69 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 dac_5_3_switch_0.dac_5_3_0.B[3] 0.04651f
+C70 b3 b2 0.01398f
+C71 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 0
+C72 m3_90_63870# t6 0.02681f
+C73 m4_48004_64862# m3_90_63870# 0
+C74 b4 b3 0.02766f
+C75 b1 VAPWR 5.01274f
+C76 m4_17830_n10# VAPWR 0.00328f
+C77 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN 0.05182f
+C78 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net2 0.92498f
+C79 t2 dac_5_3_switch_0.dac_5_3_0.T[3] 0.00345f
+C80 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 0
+C81 buffer_0.VPLUS VAPWR 9.80728f
+C82 a_21510_11462# VAPWR 0.04372f
+C83 a_22470_11462# buffer_0.tail 0.00634f
+C84 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 0.15559f
+C85 VOUT VAPWR 69.1767f
+C86 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 dac_5_3_switch_0.DAC_OUT 0.10655f
+C87 m4_26566_n10# VAPWR 0.01286f
+C88 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 dac_5_3_switch_0.DAC_OUT 0.0826f
+C89 buffer_0.Rz_Cc buffer_0.VMINUS 0.13789f
+C90 a_3981_44196# a_3981_44676# 1.15162f
+C91 dac_5_3_switch_0.dac_5_3_0.T[4] dac_5_3_switch_0.dac_5_3_0.T[5] 1.16872f
+C92 dac_5_3_switch_0.DAC_OUT dac_5_3_switch_0.dac_5_3_0.T[2] 1.35072f
+C93 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 1.73523f
+C94 dac_5_3_switch_0.dac_5_3_0.T[0] t0 15.6372f
+C95 m4_53260_62860# m3_90_63870# 0.02157f
+C96 t0 VAPWR 15.6804f
+C97 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 dac_5_3_switch_0.DAC_OUT 0.10412f
+C98 dac_5_3_switch_0.DAC_OUT dac_5_3_switch_0.dac_5_3_0.T[1] 0.75268f
+C99 buffer_0.Vb VOUT 0.24551p
+C100 t6 t5 0.03958f
+C101 buffer_0.VMINUS a_22470_11462# 0.00201f
+C102 dac_5_3_switch_0.dac_5_3_0.T[3] t3 15.6262f
+C103 b2 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN 0.00252f
+C104 dac_5_3_switch_0.dac_5_3_0.T[6] VAPWR 5.05356f
+C105 t4 dac_5_3_switch_0.dac_5_3_0.T[5] 0.002f
+C106 a_15360_12500# a_15360_13460# 0.12851f
+C107 m4_50916_64862# m4_52372_64862# 0.01021f
+C108 m4_56200_62870# m4_54730_62870# 0.36426f
+C109 m4_55284_64862# m4_54730_62870# 0.00812f
+C110 dac_5_3_switch_0.dac_5_3_0.T[0] VAPWR 5.56616f
+C111 m4_40724_64862# m3_90_63870# 0
+C112 m4_39268_64862# m3_90_63870# 0
+C113 a_3981_45156# a_3981_43716# 0.00231f
+C114 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN 0.06013f
+C115 buffer_0.VPLUS buffer_0.n2 0.9769f
+C116 a_21510_11462# buffer_0.n2 0
+C117 buffer_0.n1 buffer_0.tail 1.64399f
+C118 m2_33754_16564# VOUT 0.11495f
+C119 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net2 0.92498f
+C120 a_18790_6944# VAPWR 0.02662f
+C121 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 dac_5_3_switch_0.DAC_OUT 0.10412f
+C122 t1 dac_5_3_switch_0.DAC_OUT 0.00958f
+C123 buffer_0.Vb VAPWR 0.3417p
+C124 b0 dac_5_3_switch_0.DAC_OUT 0.01016f
+C125 m4_35302_n10# VAPWR 0.01255f
+C126 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN 0.03773f
+C127 dac_5_3_switch_0.dac_5_3_0.B[4] dac_5_3_switch_0.dac_5_3_0.B[3] 0.07853f
+C128 m4_50916_64862# m4_49460_64862# 0.01021f
+C129 a_18790_6944# buffer_0.Vb 0.08126f
+C130 a_3981_44196# a_3981_45156# 0.00473f
+C131 b3 dac_5_3_switch_0.dac_5_3_0.B[3] 7.70914f
+C132 a_21030_7340# VAPWR 0.02379f
+C133 buffer_0.n1 buffer_0.VMINUS 1.62809f
+C134 buffer_0.VPLUS a_19482_12980# 0.1141f
+C135 b4 dac_5_3_switch_0.dac_5_3_0.B[3] 0.01427f
+C136 dac_5_3_switch_0.dac_5_3_0.T[4] t2 0
+C137 m4_358_n10# VAPWR 0.02036f
+C138 buffer_0.VPLUS a_15360_12500# 0.02716f
+C139 a_3981_47556# a_3981_48036# 1.05132f
+C140 a_3981_47556# a_3981_48516# 0.00734f
+C141 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net1 0.92498f
+C142 m3_33754_16564# buffer_0.n1 0.71091f
+C143 t0 dac_5_3_switch_0.dac_5_3_0.T[1] 0.00404f
+C144 buffer_0.n2 VAPWR 0.04383f
+C145 buffer_0.Vb a_21030_7340# 0.02319f
+C146 dac_5_3_switch_0.dac_5_3_0.B[4] dac_5_3_switch_0.DAC_OUT 0.73327f
+C147 dac_5_3_switch_0.dac_5_3_0.T[5] dac_5_3_switch_0.dac_5_3_0.T[6] 1.52708f
+C148 m4_42180_64862# m4_43636_64862# 0.01021f
+C149 b2 dac_5_3_switch_0.DAC_OUT 0.01016f
+C150 buffer_0.Rz_Cc m4_33754_16564# 0.36256f
+C151 b3 dac_5_3_switch_0.DAC_OUT 0.00381f
+C152 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 0.15559f
+C153 m4_39268_64862# m4_40724_64862# 0.01021f
+C154 b1 b0 0.0108f
+C155 b4 dac_5_3_switch_0.DAC_OUT 0.00958f
+C156 a_3981_48516# a_3981_48036# 0.9263f
+C157 dac_5_3_switch_0.dac_5_3_0.T[5] VAPWR 5.22683f
+C158 buffer_0.Rz_Cc VOUT 1.56902p
+C159 dac_5_3_switch_0.dac_5_3_0.T[2] VAPWR 5.32289f
+C160 a_19482_13940# buffer_0.tail 0.03053f
+C161 dac_5_3_switch_0.dac_5_3_0.T[0] dac_5_3_switch_0.dac_5_3_0.T[1] 0.5797f
+C162 dac_5_3_switch_0.dac_5_3_0.T[1] VAPWR 5.43881f
+C163 dac_5_3_switch_0.dac_5_3_0.T[4] t3 0.00375f
+C164 buffer_0.VMINUS buffer_0.tail 47.8074f
+C165 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 0.15559f
+C166 buffer_0.VPLUS a_22470_11462# 0.03453f
+C167 a_19482_12980# VAPWR 0.03669f
+C168 a_3981_44676# a_3981_45156# 0.35649f
+C169 a_19270_11466# a_18310_11466# 0.08076f
+C170 a_21510_11462# a_22470_11462# 0.08011f
+C171 a_15360_12500# VAPWR 0.04664f
+C172 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b2 4.36793f
+C173 t1 t0 0.03958f
+C174 m4_52372_64862# m3_90_63870# 0
+C175 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN b3 0.00535f
+C176 dac_5_3_switch_0.DAC_OUT dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN 1.00459f
+C177 m4_56740_64862# m4_55284_64862# 0.01021f
+C178 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 1.73523f
+C179 m4_55284_64862# m4_53260_62860# 0.01021f
+C180 buffer_0.VMINUS a_19482_13940# 0
+C181 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 0.00818f
+C182 dac_5_3_switch_0.DAC_OUT dac_5_3_switch_0.dac_5_3_0.T[3] 1.35032f
+C183 t4 t3 0.03958f
+C184 b1 b2 0.0108f
+C185 dac_5_3_switch_0.dac_5_3_0.T[4] dac_5_3_switch_0.dac_5_3_0.T[3] 0.44706f
+C186 buffer_0.Rz_Cc VAPWR 1.43053f
+C187 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net2 1.73523f
+C188 dac_5_3_switch_0.dac_5_3_0.T[4] t5 0.01031f
+C189 dac_5_3_switch_0.DAC_OUT dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN 0.83544f
+C190 m3_90_63870# m4_49460_64862# 0
+C191 a_21990_7340# buffer_0.tail 0.01375f
+C192 t1 dac_5_3_switch_0.dac_5_3_0.T[0] 0.01031f
+C193 m3_33754_16564# buffer_0.VMINUS 0.02836f
+C194 t1 VAPWR 15.6802f
+C195 m4_48004_64862# m4_49460_64862# 0.01021f
+C196 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_0G dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 0.04634f
+C197 b0 VAPWR 5.00787f
+C198 m4_37812_64862# m3_90_63870# 0
+C199 buffer_0.Rz_Cc buffer_0.Vb 0.48237f
+C200 m4_52372_64862# m4_53260_62860# 0.01021f
+C201 dac_5_3_switch_0.dac_5_3_0.B[4] t0 0.01031f
+C202 m4_56200_62870# m4_57670_62840# 0.37273f
+C203 a_22470_11462# VAPWR 0.03965f
+C204 t4 dac_5_3_switch_0.dac_5_3_0.T[3] 0.01031f
+C205 m4_33754_16564# buffer_0.n1 0.05242f
+C206 buffer_0.VPLUS buffer_0.n1 41.783f
+C207 a_3981_47556# a_3981_43716# 0.18829f
+C208 a_21510_11462# buffer_0.n1 0
+C209 dac_5_3_switch_0.dac_5_3_0.B[3] dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 0.05462f
+C210 t4 t5 0.03958f
+C211 t2 VAPWR 15.681f
+C212 b4 t0 0.03958f
+C213 b1 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN 0.00244f
+C214 buffer_0.n1 VOUT 56.8233f
+C215 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN 0.04751f
+C216 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net1 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 0.00818f
+C217 dac_5_3_switch_0.dac_5_3_0.T[1] dac_5_3_switch_0.dac_5_3_0.T[2] 0.54609f
+C218 m4_42180_64862# m3_90_63870# 0
+C219 m4_45092_64862# m4_43636_64862# 0.01021f
+C220 buffer_0.VPLUS a_19270_11466# 0.00877f
+C221 dac_5_3_switch_0.dac_5_3_0.T[0] dac_5_3_switch_0.dac_5_3_0.B[4] 0.13138f
+C222 m4_44038_n10# VAPWR 0.01255f
+C223 a_21510_11462# a_19270_11466# 0
+C224 m3_90_63870# dac_5_3_switch_0.dac_5_3_0.T[6] 0.29578f
+C225 dac_5_3_switch_0.dac_5_3_0.B[4] VAPWR 5.72246f
+C226 buffer_0.Rz_Cc m2_33754_16564# 0.24218f
+C227 t6 dac_5_3_switch_0.dac_5_3_0.T[6] 15.6262f
+C228 dac_5_3_switch_0.dac_5_3_0.B[3] dac_5_3_switch_0.DAC_OUT 1.32225f
+C229 b1 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN 4.34935f
+C230 dac_5_3_switch_0.DAC_OUT dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 0.10432f
+C231 b2 VAPWR 5.01131f
+C232 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net1 0.92498f
+C233 m3_90_63870# VAPWR 25.2454f
+C234 a_3981_47556# a_3981_44196# 0
+C235 b3 VAPWR 8.02702f
+C236 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net2 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 1.73523f
+C237 b4 dac_5_3_switch_0.dac_5_3_0.T[0] 0
+C238 t6 VAPWR 15.6758f
+C239 b4 VAPWR 15.6882f
+C240 buffer_0.VPLUS buffer_0.tail 49.3873f
+C241 buffer_0.n2 a_22470_11462# 0
+C242 buffer_0.n1 VAPWR 0.0566f
+C243 t3 VAPWR 15.681f
+C244 a_21510_11462# buffer_0.tail 0.00444f
+C245 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 0
+C246 a_3981_44196# a_3981_48036# 0
+C247 a_3981_44196# a_3981_48516# 0
+C248 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN dac_5_3_switch_0.dac_5_3_0.B[3] 0.0652f
+C249 m4_39268_64862# m4_37812_64862# 0.01021f
+C250 t1 dac_5_3_switch_0.dac_5_3_0.T[2] 0.00458f
+C251 dac_5_3_switch_0.dac_5_3_0.T[4] dac_5_3_switch_0.DAC_OUT 0.04645f
+C252 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 0.04647f
+C253 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 0.15559f
+C254 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 0
+C255 t1 dac_5_3_switch_0.dac_5_3_0.T[1] 15.5981f
+C256 dac_5_3_switch_0.dac_5_3_0.T[3] dac_5_3_switch_0.dac_5_3_0.T[6] 0
+C257 buffer_0.VPLUS a_19482_13940# 0
+C258 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VAPWR 2.16442f
+C259 a_19270_11466# VAPWR 0.00207f
+C260 t5 dac_5_3_switch_0.dac_5_3_0.T[6] 0
+C261 m4_358_n10# m3_90_63870# 0.01447f
+C262 t2 dac_5_3_switch_0.dac_5_3_0.T[5] 0
+C263 m4_33754_16564# buffer_0.VMINUS 0.01772f
+C264 dac_5_3_switch_0.dac_5_3_0.T[3] VAPWR 5.40624f
+C265 buffer_0.VPLUS buffer_0.VMINUS 2.93111f
+C266 a_21510_11462# buffer_0.VMINUS 0.00192f
+C267 t2 dac_5_3_switch_0.dac_5_3_0.T[2] 15.6262f
+C268 m4_45092_64862# m4_46548_64862# 0.01021f
+C269 t5 VAPWR 15.681f
+C270 buffer_0.VMINUS VOUT 1.56768p
+C271 m3_33754_16564# m4_33754_16564# 1.66545f
+C272 m4_42180_64862# m4_40724_64862# 0.01021f
+C273 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN dac_5_3_switch_0.DAC_OUT 0.3597f
+C274 t2 dac_5_3_switch_0.dac_5_3_0.T[1] 0.01031f
+C275 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VAPWR 2.3447f
+C276 dac_5_3_switch_0.dac_5_3_0.T[4] t4 15.6263f
+C277 VOUT VGND 0.17197p
+C278 b0 VGND 9.99873f
+C279 b1 VGND 6.33247f
+C280 b2 VGND 5.26381f
+C281 b3 VGND 5.62485f
+C282 b4 VGND 9.42568f
+C283 t0 VGND 9.48249f
+C284 t1 VGND 9.47128f
+C285 t2 VGND 9.50821f
+C286 t3 VGND 9.52611f
+C287 t4 VGND 9.54353f
+C288 t5 VGND 9.57217f
+C289 t6 VGND 9.65737f
+C290 VAPWR VGND 0.81559p
+C291 m4_52774_n10# VGND 0.24803f $ **FLOATING
+C292 m4_44038_n10# VGND 0.22995f $ **FLOATING
+C293 m4_35302_n10# VGND 0.22995f $ **FLOATING
+C294 m4_26566_n10# VGND 0.22965f $ **FLOATING
+C295 m4_17830_n10# VGND 0.24367f $ **FLOATING
+C296 m4_9094_n10# VGND 0.24342f $ **FLOATING
+C297 m4_358_n10# VGND 0.21131f $ **FLOATING
+C298 m4_33754_16564# VGND 0.68119f $ **FLOATING
+C299 m4_64020_64862# VGND 0.06187f $ **FLOATING
+C300 m4_59140_62880# VGND 1.30107f $ **FLOATING
+C301 m4_57670_62840# VGND 0.97391f $ **FLOATING
+C302 m4_56200_62870# VGND 0.97977f $ **FLOATING
+C303 m4_54730_62870# VGND 1.17128f $ **FLOATING
+C304 m4_56740_64862# VGND 0.04172f $ **FLOATING
+C305 m4_55284_64862# VGND 0.04172f $ **FLOATING
+C306 m4_53260_62860# VGND 0.63384f $ **FLOATING
+C307 m4_52372_64862# VGND 0.04984f $ **FLOATING
+C308 m4_50916_64862# VGND 0.04984f $ **FLOATING
+C309 m4_49460_64862# VGND 0.04984f $ **FLOATING
+C310 m4_48004_64862# VGND 0.04984f $ **FLOATING
+C311 m4_46548_64862# VGND 0.04984f $ **FLOATING
+C312 m4_45092_64862# VGND 0.04984f $ **FLOATING
+C313 m4_43636_64862# VGND 0.04984f $ **FLOATING
+C314 m4_42180_64862# VGND 0.04984f $ **FLOATING
+C315 m4_40724_64862# VGND 0.04984f $ **FLOATING
+C316 m4_39268_64862# VGND 0.04984f $ **FLOATING
+C317 m4_37812_64862# VGND 0.06005f $ **FLOATING
+C318 m3_33754_16564# VGND 0.66401f $ **FLOATING
+C319 m3_90_63870# VGND 0.33496p $ **FLOATING
+C320 m2_33754_16564# VGND 2.48571f $ **FLOATING
+C321 a_22470_11462# VGND 1.11683f
+C322 a_21990_7340# VGND 1.16616f
+C323 a_21510_11462# VGND 1.08671f
+C324 a_21030_7340# VGND 1.14046f
+C325 buffer_0.Vb VGND 24.2323f
+C326 a_19270_11466# VGND 1.82598f
+C327 a_18790_6944# VGND 1.6164f
+C328 a_18310_11466# VGND 1.91295f
+C329 buffer_0.Rz_Cc VGND 63.6916f
+C330 buffer_0.VPLUS VGND 3.26615p
+C331 a_15360_12500# VGND 1.24145f
+C332 a_19482_12980# VGND 1.11907f
+C333 a_15360_13460# VGND 1.10733f
+C334 a_19482_13940# VGND 1.24125f
+C335 buffer_0.VMINUS VGND 86.679f
+C336 buffer_0.n1 VGND 75.19279f
+C337 buffer_0.n2 VGND 23.6297f
+C338 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_0G VGND 1.15257f
+C339 dac_5_3_switch_0.dac_5_3_0.2R_0G|2R_01|2R_02|2R_0 VGND 2.17227f
+C340 dac_5_3_switch_0.dac_switch_inv_14_4_2.NOT_IN VGND 4.46768f
+C341 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net1 VGND 0.93301f
+C342 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net2 VGND 1.1598f
+C343 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_0.net3 VGND 1.94611f
+C344 dac_5_3_switch_0.dac_5_3_0.2R_01|2R_02|2R_11|2R_12|2R_1 VGND 2.65098f
+C345 dac_5_3_switch_0.dac_switch_inv_14_4_1.NOT_IN VGND 4.31011f
+C346 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net1 VGND 0.93301f
+C347 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net2 VGND 1.1598f
+C348 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_1.net3 VGND 1.89882f
+C349 dac_5_3_switch_0.dac_5_3_0.2R_11|2R_12|2R_21|2R_22|2R_2 VGND 2.65098f
+C350 dac_5_3_switch_0.dac_switch_inv_14_4_0.NOT_IN VGND 4.20588f
+C351 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net1 VGND 0.92917f
+C352 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net2 VGND 1.15817f
+C353 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_2.net3 VGND 1.89902f
+C354 dac_5_3_switch_0.dac_5_3_0.2R_21|2R22|2R_31|2R_32|2R_3 VGND 2.65275f
+C355 dac_5_3_switch_0.dac_5_3_0.B[3] VGND 4.45205f
+C356 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net1 VGND 0.93301f
+C357 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net2 VGND 1.15515f
+C358 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_3.net3 VGND 1.89831f
+C359 dac_5_3_switch_0.dac_5_3_0.2R_31|2R_32|2R_41|2R_42|2R_4 VGND 2.65098f
+C360 dac_5_3_switch_0.dac_5_3_0.B[4] VGND 5.32525f
+C361 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net1 VGND 0.93301f
+C362 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net2 VGND 1.1598f
+C363 dac_5_3_switch_0.dac_5_3_0.dac_r2r_5_bits_0/dac_sub_r2r_4.net3 VGND 2.0557f
+C364 dac_5_3_switch_0.dac_5_3_0.T[0] VGND 4.87535f
+C365 dac_5_3_switch_0.dac_5_3_0.T[1] VGND 4.59554f
+C366 dac_5_3_switch_0.dac_5_3_0.T[2] VGND 4.87762f
+C367 a_3981_45156# VGND 0.96481f
+C368 a_3981_44676# VGND 1.33665f
+C369 a_3981_44196# VGND 1.62119f
+C370 a_3981_43716# VGND 2.88687f
+C371 dac_5_3_switch_0.DAC_OUT VGND 33.2899f
+C372 a_3981_48516# VGND 0.93569f
+C373 a_3981_48036# VGND 1.21286f
+C374 a_3981_47556# VGND 2.15044f
+C375 dac_5_3_switch_0.dac_5_3_0.T[3] VGND 5.58734f
+C376 dac_5_3_switch_0.dac_5_3_0.T[4] VGND 5.56106f
+C377 dac_5_3_switch_0.dac_5_3_0.T[5] VGND 5.80266f
+C378 dac_5_3_switch_0.dac_5_3_0.T[6] VGND 7.91915f
+C379 buffer_0.tail VGND 0.10024p
+.ends
+

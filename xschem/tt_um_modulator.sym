@@ -33,6 +33,7 @@ L 4 60 200 60 220 {}
 L 4 -170 140 -150 140 {}
 L 4 -170 160 -150 160 {}
 L 4 -170 180 -150 180 {}
+L 4 -170 -110 -150 -110 {}
 B 5 157.5 -152.5 162.5 -147.5 {name=B[0] dir=out 
 sim_pinnumber=1}
 B 5 157.5 -122.5 162.5 -117.5 {name=B[1] dir=out 
@@ -65,11 +66,13 @@ sim_pinnumber=14}
 B 5 -172.5 157.5 -167.5 162.5 {name=clk dir=in 
 sim_pinnumber=15}
 B 5 -172.5 -152.5 -167.5 -147.5 {name=data_in dir=in 
-sim_pinnumber=16}
-B 5 -172.5 137.5 -167.5 142.5 {name=enable dir=in 
 sim_pinnumber=17}
-B 5 -172.5 177.5 -167.5 182.5 {name=rst_n dir=in 
+B 5 -172.5 137.5 -167.5 142.5 {name=enable dir=in 
 sim_pinnumber=18}
+B 5 -172.5 -112.5 -167.5 -107.5 {name=analog_test dir=in 
+sim_pinnumber=16}
+B 5 -172.5 177.5 -167.5 182.5 {name=rst_n dir=in 
+sim_pinnumber=19}
 T {B[0]} 135 -154 0 1 0.2 0.2 {}
 T {B[1]} 135 -124 0 1 0.2 0.2 {}
 T {B[2]} 135 -94 0 1 0.2 0.2 {}
@@ -90,3 +93,4 @@ T {VPWR} 56 195 3 0 0.2 0.2 {}
 T {enable} -145 136 0 0 0.2 0.2 {}
 T {clk} -145 156 0 0 0.2 0.2 {}
 T {rst_n} -145 176 0 0 0.2 0.2 {}
+T {analog_test} -145 -114 0 0 0.2 0.2 {}
