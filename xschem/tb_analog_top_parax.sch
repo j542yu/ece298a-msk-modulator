@@ -7,8 +7,8 @@ S {}
 E {}
 L 9 1140 -1450 1140 -700 {}
 B 2 800 -650 1600 -250 {flags=graph
-y1=6.4e-10
-y2=2.8
+y1=-0.0072
+y2=3.3
 ypos1=0
 ypos2=2
 divy=5
@@ -28,7 +28,7 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=0}
+hilight_wave=2}
 T {Expected output for comparison (no parax)} 1260 -1300 0 0 0.4 0.4 {}
 T {SPICE from extracted parasitics} 410 -1320 0 0 0.4 0.4 {}
 N 120 -850 120 -830 {
@@ -65,20 +65,6 @@ N 50 -1040 50 -880 {bus=true
 lab=T[6:0]}
 N 100 -1190 100 -1080 {bus=true
 lab=B[4:0]}
-C {code_shown.sym} 80 -460 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
-
-.control
-  set wr_singlescale
-  set wr_vecnames
-  dc Vcode 0 255 1
-
-  wrdata tb_analog_top_parax.txt v(parax_out)
-
-  tran 0.1n 5.2u
-  let veq = 1.65 - 1.5*(v(parax_out) - 1.65)
-  write tb_analog_top_parax.raw
-.endc
-"}
 C {devices/code_shown.sym} 70 -670 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="
@@ -92,13 +78,38 @@ value="
 "}
 C {launcher.sym} 1440 -190 0 0 {name=h5
 descr="load waves" 
-tclcommand="xschem raw_read $netlist_dir/tb_analog_top_parax.raw tran"
+tclcommand="xschem raw_read $netlist_dir/tb_analog_top.raw tran"
 }
 C {dac_5_3_switch_parax.sym} 290 -1040 0 0 {name=x1}
-C {lab_pin.sym} 360 -900 3 0 {name=p1 lab=VDD}
+C {ipin.sym} 360 -900 3 0 {name=p1 lab=VDD}
 C {gnd.sym} 320 -900 0 1 {name=l2 lab=GND}
 C {lab_pin.sym} 440 -1150 0 1 {name=p2 sig_type=std_logic lab=DAC_PARAX_OUT}
-C {code.sym} 650 -660 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----
+C {buffer_parax.sym} 800 -1050 0 0 {name=x3}
+C {lab_pin.sym} 650 -1080 0 0 {name=p3 sig_type=std_logic lab=DAC_PARAX_OUT}
+C {ipin.sym} 950 -1040 2 0 {name=p4 lab=VDD}
+C {gnd.sym} 950 -1020 0 0 {name=l1 lab=GND}
+C {vsource.sym} 120 -800 0 0 {name=VDD value=3.3 savecurrent=false}
+C {gnd.sym} 120 -770 0 1 {name=l4 lab=GND}
+C {lab_pin.sym} 120 -850 0 0 {name=p5 lab=VDD}
+C {vsource.sym} 240 -800 0 0 {name=Vcode value="0 dc 0 PWL(0 -0.5 5.12u 255.5)" savecurrent=false}
+C {gnd.sym} 240 -770 0 1 {name=l5 lab=GND}
+C {lab_pin.sym} 240 -850 0 0 {name=p6 lab=code}
+C {lab_pin.sym} 950 -1080 0 1 {name=p7 sig_type=std_logic lab=PARAX_OUT}
+C {code_shown.sym} 70 -460 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
+
+.control
+  set wr_singlescale
+  set wr_vecnames
+  dc Vcode 0 255 1
+
+  wrdata tb_analog_top_parax.txt v(parax_out)
+
+  tran 4n 5.2u
+  let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
+  write tb_analog_top_parax.raw v(parax_out) v(dac_sch_out) v(veq)
+.endc
+"}
+C {code.sym} 640 -660 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----
 
 B0 B[0] 0 V = v(VDD)*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
 B1 B[1] 0 V = v(VDD)*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
@@ -113,27 +124,6 @@ BT3 T[3] 0 V = v(code) > 127.5 ? v(VDD) : 0
 BT4 T[4] 0 V = v(code) > 159.5 ? v(VDD) : 0
 BT5 T[5] 0 V = v(code) > 191.5 ? v(VDD) : 0
 BT6 T[6] 0 V = v(code) > 223.5 ? v(VDD) : 0"}
-C {dac_5_3.sym} 1460 -1040 0 0 {name=x2
-spice_ignore=false}
-C {ipin.sym} 1310 -1050 0 0 {name=x15 lab="B[4:0]"
-spice_ignore=false}
-C {ipin.sym} 1310 -1030 0 0 {name=x16 lab="T[6:0]"
-spice_ignore=false}
-C {lab_pin.sym} 1610 -1050 0 1 {name=x17 lab="DAC_SCH_OUT"
-spice_ignore=false}
-C {gnd.sym} 1500 -1000 0 0 {name=x18
-spice_ignore=false}
-C {buffer_parax.sym} 800 -1050 0 0 {name=x3}
-C {lab_pin.sym} 650 -1080 0 0 {name=p3 sig_type=std_logic lab=DAC_PARAX_OUT}
-C {lab_pin.sym} 950 -1040 2 0 {name=p4 lab=VDD}
-C {gnd.sym} 950 -1020 0 0 {name=l1 lab=GND}
-C {vsource.sym} 120 -800 0 0 {name=VDD value=3.3 savecurrent=false}
-C {gnd.sym} 120 -770 0 1 {name=l4 lab=GND}
-C {lab_pin.sym} 120 -850 0 0 {name=p5 lab=VDD}
-C {vsource.sym} 240 -800 0 0 {name=Vcode value="0 dc 0 PWL(0 -0.5 5.12u 255.5)" savecurrent=false}
-C {gnd.sym} 240 -770 0 1 {name=l5 lab=GND}
-C {lab_pin.sym} 240 -850 0 0 {name=p6 lab=code}
-C {lab_pin.sym} 950 -1080 0 1 {name=p7 sig_type=std_logic lab=PARAX_OUT}
 C {lab_pin.sym} 100 -1180 0 0 {lab=B[4:0]}
 C {bus_tap.sym} 100 -1160 1 0 {name=l3 lab=[0]}
 C {bus_tap.sym} 100 -1140 1 0 {name=l6 lab=[1]}
@@ -148,3 +138,13 @@ C {bus_tap.sym} 50 -980 0 0 {name=l13 lab=[3]}
 C {bus_tap.sym} 50 -960 0 0 {name=l14 lab=[4]}
 C {bus_tap.sym} 50 -940 0 0 {name=l15 lab=[5]}
 C {bus_tap.sym} 50 -920 0 0 {name=l16 lab=[6]}
+C {dac_5_3.sym} 1460 -1040 0 0 {name=x2
+spice_ignore=false}
+C {ipin.sym} 1310 -1050 0 0 {name=x15 lab="B[4:0]"
+spice_ignore=false}
+C {ipin.sym} 1310 -1030 0 0 {name=x16 lab="T[6:0]"
+spice_ignore=false}
+C {lab_pin.sym} 1610 -1050 0 1 {name=x17 lab="DAC_SCH_OUT"
+spice_ignore=false}
+C {gnd.sym} 1500 -1000 0 0 {name=x18
+spice_ignore=false}

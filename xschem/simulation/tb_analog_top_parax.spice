@@ -1,10 +1,11 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_analog_top_parax.sch
-**.subckt tb_analog_top_parax B[4],B[3],B[2],B[1],B[0] T[6],T[5],T[4],T[3],T[2],T[1],T[0]
+**.subckt tb_analog_top_parax VDD VDD B[4],B[3],B[2],B[1],B[0] T[6],T[5],T[4],T[3],T[2],T[1],T[0]
+*.ipin VDD
+*.ipin VDD
 *.ipin B[4],B[3],B[2],B[1],B[0]
 *.ipin T[6],T[5],T[4],T[3],T[2],T[1],T[0]
 x1 B[0] B[1] B[2] B[3] B[4] T[0] T[1] T[2] T[3] T[4] T[5] T[6] VDD DAC_PARAX_OUT GND
 + dac_5_3_switch_parax
-x2 DAC_SCH_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] GND dac_5_3
 x3 VDD GND DAC_PARAX_OUT PARAX_OUT PARAX_OUT buffer_parax
 VDD VDD GND 3.3
 Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
@@ -20,7 +21,17 @@ Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
 * tap: T[6:0] --> T[4]
 * tap: T[6:0] --> T[5]
 * tap: T[6:0] --> T[6]
+x2 DAC_SCH_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] GND dac_5_3
 **** begin user architecture code
+
+.include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+* .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
+
 
 .option wnflag=1
 
@@ -31,20 +42,11 @@ Vcode code GND 0 dc 0 PWL(0 -0.5 5.12u 255.5)
 
   wrdata tb_analog_top_parax.txt v(parax_out)
 
-  tran 0.1n 5.2u
-  let veq = 1.65 - 1.5*(v(parax_out) - 1.65)
-  write tb_analog_top_parax.raw
+  tran 4n 5.2u
+  let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
+  write tb_analog_top_parax.raw v(parax_out) v(dac_sch_out) v(veq)
 .endc
 
-
-
-.include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
-.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
-.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
-.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
-.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
-.lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
-* .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
 
 
 * ---- DC linearity stimulus: code -> bits ----
@@ -69,6 +71,10 @@ BT6 T[6] 0 V = v(code) > 223.5 ? v(VDD) : 0
 * expanding   symbol:  dac_5_3_switch_parax.sym # of pins=15
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3_switch_parax.sym
 .include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/dac_5_3_switch_parax.spice
+
+* expanding   symbol:  buffer_parax.sym # of pins=5
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/buffer_fixed_parax.spice
 
 * expanding   symbol:  dac_5_3.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_5_3.sym
@@ -109,10 +115,6 @@ XR5 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 XR7 VGND VGND VGND ppolyf_u_1k r_width=2e-6 r_length=40e-6 m=1
 .ends
 
-
-* expanding   symbol:  buffer_parax.sym # of pins=5
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/buffer_parax.sym
-.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/buffer_fixed_parax.spice
 
 * expanding   symbol:  dac_sub_r2r.sym # of pins=4
 ** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_sub_r2r.sym

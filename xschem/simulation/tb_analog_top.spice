@@ -42,9 +42,9 @@ x2 DAC_SCH_OUT B[4] B[3] B[2] B[1] B[0] T[6] T[5] T[4] T[3] T[2] T[1] T[0] GND d
 
   wrdata tb_analog_top.txt v(no_parax_out)
 
-  tran 0.1n 5.2u
-  let veq = - 1.65 + 1.5*(v(no_parax_out) - 1.65)
-  write tb_analog_top.raw
+  tran 4n 5.2u
+  let veq = 3.3 - (1.5*(1.65 - v(no_parax_out)) + 1.65)
+  write tb_analog_top.raw v(no_parax_out) v(dac_sch_out) v(veq)
 .endc
 
 
