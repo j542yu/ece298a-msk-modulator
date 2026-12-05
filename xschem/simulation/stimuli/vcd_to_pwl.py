@@ -240,6 +240,7 @@ if __name__ == "__main__":
         "data_in": ("tb.data_in", None),
         "enable": ("tb.enable", None),
         "analog_test": ("tb.analog_test", None),
+        "output_valid": ("tb.output_valid", None)
     }
 
     # Entire buses.
