@@ -54,6 +54,8 @@ module tt_um_ece298a_msk_modulator (
     // set for ramp output to test DAC
     .analog_test(ui_in[2]),
 
+    .output_valid(uo_out[0]),
+
     .VPWR(VDPWR),
     .VGND(VGND)
   );
@@ -107,7 +109,6 @@ module tt_um_ece298a_msk_modulator (
   assign uio_out[6] = VGND;
   assign uio_out[7] = VGND;
   
-  assign uo_out[0] = VGND;
   assign uo_out[1] = VGND;
   assign uo_out[2] = VGND;
   assign uo_out[3] = VGND;
