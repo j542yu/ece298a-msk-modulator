@@ -22,7 +22,7 @@ class MSKGoldenModel:
         self.lut = cosine_lut(params)
 
     def reset(self):
-        self.phase = 0
+        self.phase = 0x8000
 
         self.in_meta = 0
         self.in_sync = 0

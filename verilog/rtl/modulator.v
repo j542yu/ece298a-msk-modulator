@@ -1,3 +1,4 @@
+
 `default_nettype none
 
 module tt_um_modulator (
@@ -5,10 +6,11 @@ module tt_um_modulator (
   input wire rst_n,
   input wire enable,
   input wire data_in,
-  input wire analog_test, // #nable for ramp output
+  input wire analog_test, // enable for ramp output
 
   output wire [4:0] B,
-  output wire [6:0] T
+  output wire [6:0] T,
+  output wire output_valid
 );
 
 /*
@@ -48,6 +50,8 @@ reg in_meta, in_sync;
 reg enable_meta, enable_sync;
 reg analog_meta, analog_sync;
 
+assign output_valid = enable_sync;
+
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
     in_meta <= 1'b0;
@@ -73,7 +77,7 @@ end
 // Phase accumulator
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
-    phase <= 16'b0;
+    phase <= 16'h8000;
     ramp <= 8'b0;
   end else if (enable_sync && !analog_sync) begin
     // 0x800 is the integer code of pi / (2*m) where m = 8 samples / symbol
@@ -83,9 +87,12 @@ always @(posedge clk or negedge rst_n) begin
       phase <= phase + IF_OFFSET - 16'h0800;
     end
   end else if (analog_sync) begin
-    ramp <= ramp + {7'b0, {analog_sync}};
+    ramp <= ramp + 8'd1;
   end
 end
+
+wire [7:0] out;
+assign out = (cos_out & {8{!analog_sync}}) | (ramp & {8{analog_sync}});
 
 /* Since the digital logic will directly drive the DAC,
    adding an output register so that the outputs change
@@ -95,8 +102,6 @@ end
 
 reg [6:0] T_r;
 reg [4:0] B_r;
-wire [7:0] out;
-assign out = (cos_out & {8{!analog_sync}}) | (ramp & {8{analog_sync}});
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
@@ -104,11 +109,15 @@ always @(posedge clk or negedge rst_n) begin
     B_r <= 5'b0;
   end else begin
     T_r <= {
-      (out[7:5] >= 3'd7), (out[7:5] >= 3'd6),
-      (out[7:5] >= 3'd5), (out[7:5] >= 3'd4),
-      (out[7:5] >= 3'd3), (out[7:5] >= 3'd2),
+      (out[7:5] >= 3'd7),
+      (out[7:5] >= 3'd6),
+      (out[7:5] >= 3'd5),
+      (out[7:5] >= 3'd4),
+      (out[7:5] >= 3'd3),
+      (out[7:5] >= 3'd2),
       (out[7:5] >= 3'd1)
     };
+
     B_r <= out[4:0];
   end
 end
