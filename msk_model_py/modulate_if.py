@@ -12,7 +12,7 @@ def generate_symbols(num_bits, seed):
 
 def sample_to_phase(sample, params):
     if_increment_rad = (
-        2 * math.pi * params.f_if / params.f_s
+        2 * math.pi * params.f_if_f_s
     )
 
     # Data-dependent MSK phase advance per sample

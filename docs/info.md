@@ -9,12 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-MSK modulator that takes in bit stream and outputs analog modulated waveform.
+See `design_doc.md` for more details.
 
 ## How to test
 
-Use demo board to input bit stream, observe output waveform
+See `testplan.md` for more details.
 
 ## External hardware
 
-Oscilloscope to see output waveform
+See `testplan.md` for more details.

@@ -22,6 +22,7 @@ module tb ();
   reg [6:0] T;
   reg analog_test;
   reg output_valid;
+  reg [1:0] if_select;
 
   `ifdef GL_TEST
     wire VPWR = 1'b1;
@@ -42,6 +43,7 @@ module tb ();
     .enable(enable),
     .data_in(data_in),
     .analog_test(analog_test),
+    .if_select(if_select),
 
     .B(B),
     .T(T),

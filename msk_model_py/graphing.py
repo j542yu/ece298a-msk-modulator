@@ -142,7 +142,7 @@ def plot_msk_if_sweep(
             num_bits=base_params.num_bits,
             seed=base_params.seed,
             f_s=base_params.f_s,
-            f_if=base_params.f_if,
+            f_if_f_s=base_params.f_if_f_s,
         )
 
         # Generate the actual LUT-based modulator output.

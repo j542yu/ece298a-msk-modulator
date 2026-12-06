@@ -26,5 +26,6 @@ pinout:
   T[4]: ""
   T[5]: ""
   T[6]: ""
+  output_valid: ""
 
 yaml_version: 6

@@ -12,6 +12,8 @@ class MSKGoldenModel:
         self.in_sync = 0
         self.enable_meta = 0
         self.enable_sync = 0
+        self.if_meta = 0
+        self.if_sync = 0
 
         # Output register (models T_r/B_r, i.e. the registered cos_out)
         self.out_reg = 0
@@ -28,6 +30,8 @@ class MSKGoldenModel:
         self.in_sync = 0
         self.enable_meta = 0
         self.enable_sync = 0
+        self.if_meta = 0
+        self.if_sync = 0
 
         # T_r and B_r reset to all zeros in the RTL
         self.out_reg = 0
@@ -44,7 +48,7 @@ class MSKGoldenModel:
         """Registered output, i.e. what {T, B} represents at the DAC."""
         return self.out_reg
 
-    def tick(self, enable, sample, rst_n):
+    def tick(self, enable, sample, if_select, rst_n):
         if not rst_n:
             self.reset()
             return
@@ -53,6 +57,7 @@ class MSKGoldenModel:
         old_in_meta = self.in_meta
         old_enable_meta = self.enable_meta
         old_enable_sync = self.enable_sync
+        old_if_meta = self.if_meta
 
         # Output register captures the LUT output of the OLD phase
         # (must be computed before the phase update below)
@@ -60,6 +65,7 @@ class MSKGoldenModel:
 
         # Update phase using synchronized inputs
         if old_enable_sync:
+            # sample_to_phase already uses params.f_if_f_s
             increment = sample_to_phase(self.in_sync, self.params)
 
             # P-bit phase accumulator wraps around
@@ -71,6 +77,9 @@ class MSKGoldenModel:
 
         self.enable_meta = int(enable)
         self.enable_sync = old_enable_meta
+
+        self.if_meta = int(if_select)
+        self.if_sync = old_if_meta
 
         # Commit output register
         self.out_reg = new_out_reg

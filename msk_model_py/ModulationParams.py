@@ -85,4 +85,5 @@ class ModulationParams:
     Since a higher IF means less samples per carrier cycle, that makes the
     output waveform more distorted. Thus, pick something low.
     """
-    f_if: int = 2_000_000 # Hz
+    f_if_f_s: float = 0.1 # f_if/f_s ratio
+    f_if: float = f_if_f_s # Hz
