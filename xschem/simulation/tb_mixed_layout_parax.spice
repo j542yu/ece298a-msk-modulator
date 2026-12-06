@@ -6,7 +6,10 @@
 *.ipin rst_n
 *.ipin analog_test
 VAPWR VAPWR GND 3.3
-x1 parax_out data_in analog_test enable clk rst_n GND output_valid VAPWR top_parax
+x1 net1 data_in analog_test enable clk rst_n GND output_valid VAPWR top_parax
+R1 parax_out net1 500 m=1
+C1 net1 0 2.5p m=1
+C2 parax_out 0 2.5p m=1
 **** begin user architecture code
 
 .include ./stimuli/modulator_5_3_stimuli.spice
@@ -24,8 +27,9 @@ x1 parax_out data_in analog_test enable clk rst_n GND output_valid VAPWR top_par
 .option wnflag=1
 
 .control
-    tran 10n 6us
-    write tb_mixed_layout_parax.raw
+    tran 10n 12us
+    write tb_mixed_layout_parax.raw v(parax_out) v(output_valid) v(data_in) v(analog_test) v(enable)
++ v(clk) v(out)
 .endc
 
 

@@ -1,5 +1,19 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_mixed_rtl.sch
-**.subckt tb_mixed_rtl
+**.subckt tb_mixed_rtl b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6
+*.ipin b0
+*.ipin b1
+*.ipin b2
+*.ipin b3
+*.ipin b4
+*.ipin t0
+*.ipin t1
+*.ipin t2
+*.ipin t3
+*.ipin t4
+*.ipin t5
+*.ipin t6
+x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 parax_out VAPWR GND analog_top_parax
+VAPWR VAPWR GND 3.3
 **** begin user architecture code
 
 * The digital portion of the circuit is specified in compiled Verilog.
@@ -23,8 +37,9 @@ adut [ clk rst_n enable data_in analog_test output_valid ] [ b4 b3 b2 b1 b0 t6 t
 .option wnflag=1
 
 .control
-    tran 19n 6us
-    write tb_mixed_rtl.raw
+    tran 19n 30us
+    write tb_mixed_rtl.raw v(parax_out) v(output_valid) v(analog_test) v(data_in) v(clk) v(enable)
++ v(dac_ideal) v(out)
 .endc
 
 
@@ -62,4 +77,9 @@ Bideal dac_ideal 0 V = (32*(V(vt0)+V(vt1)+V(vt2)+V(vt3)+V(vt4)+V(vt5)+V(vt6)) +
 
 **** end user architecture code
 **.ends
+
+* expanding   symbol:  analog_top_parax.sym # of pins=15
+** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/analog_top_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/analog_top_fixed_parax.spice
+.GLOBAL GND
 .end
