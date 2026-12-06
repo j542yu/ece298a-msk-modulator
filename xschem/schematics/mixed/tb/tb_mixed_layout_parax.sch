@@ -6,25 +6,23 @@ V {}
 S {}
 E {}
 B 2 60 -530 860 -130 {flags=graph
-y1=0
-y2=3.3
+y1=-0.197818
+y2=4.35038
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=5.06022e-06
-x2=6.70979e-06
+x1=-2.81235e-07
+x2=1.46583e-06
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
 node="data_in
 parax_out
-enable
-output_valid
-out"
-color="3 10 13 4 7"
+enable"
+color="3 10 13"
 dataset=-1
 unitx=1
 logx=0
@@ -32,10 +30,6 @@ logy=0
 hilight_wave=1}
 N 550 -690 660 -690 {
 lab=GND}
-N 550 -710 740 -710 {
-lab=#net1}
-N 800 -710 840 -710 {
-lab=parax_out}
 C {launcher.sym} 740 -70 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_layout_parax.raw tran"
@@ -52,8 +46,8 @@ value="
 .lib $::180MCU_MODELS/sm141064.ngspice mimcap_typical
 * .lib $::180MCU_MODELS/sm141064.ngspice res_statistical
 "}
-C {vsource.sym} 740 -610 0 1 {name=VAPWR value=3.3 savecurrent=false}
-C {gnd.sym} 740 -580 0 1 {name=l1 lab=GND}
+C {vsource.sym} 930 -640 0 1 {name=VAPWR value=3.3 savecurrent=false}
+C {gnd.sym} 930 -610 0 1 {name=l1 lab=GND}
 C {ipin.sym} 250 -710 0 0 {name=p1 lab=data_in}
 C {ipin.sym} 250 -670 0 0 {name=p2 lab=enable}
 C {ipin.sym} 250 -650 0 0 {name=p3 lab=clk}
@@ -61,21 +55,14 @@ C {ipin.sym} 250 -630 0 0 {name=p4 lab=rst_n}
 C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
-    tran 10n 12us
-    write tb_mixed_layout_parax.raw v(parax_out) v(output_valid) v(data_in) v(analog_test) v(enable) v(clk) v(out)
+    tran 10n 6us
+    write tb_mixed_layout_parax.raw
 .endc
 "}
-C {lab_pin.sym} 840 -710 0 1 {name=p5 sig_type=std_logic lab=parax_out}
+C {lab_pin.sym} 550 -710 0 1 {name=p5 sig_type=std_logic lab=parax_out}
 C {top_parax.sym} 400 -670 0 0 {name=x1}
 C {ipin.sym} 250 -690 0 0 {name=p6 lab=analog_test}
 C {lab_pin.sym} 550 -650 0 1 {name=p7 sig_type=std_logic lab=VAPWR}
 C {gnd.sym} 660 -690 0 0 {name=l2 lab=GND}
-C {lab_pin.sym} 740 -640 0 1 {name=p8 sig_type=std_logic lab=VAPWR}
+C {lab_pin.sym} 930 -670 0 1 {name=p8 sig_type=std_logic lab=VAPWR}
 C {lab_pin.sym} 550 -670 0 1 {name=p9 sig_type=std_logic lab=output_valid}
-C {res.sym} 770 -710 1 0 {name=R1
-value=500
-footprint=1206
-device=resistor
-m=1}
-C {parax_cap.sym} 710 -700 0 0 {name=C1 gnd=0 value=2.5p m=1}
-C {parax_cap.sym} 820 -700 0 0 {name=C2 gnd=0 value=2.5p m=1}

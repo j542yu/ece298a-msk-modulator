@@ -7,32 +7,30 @@ Usage
   python3 dnl_inl.py 'mc/mc_*' --mc --plot          # Monte Carlo statistics
   python3 dnl_inl.py tb_dac_tran.txt --tran 20e-9   # sample a transient ramp
 
-
 Input: wrdata output with `set wr_singlescale` and `set wr_vecnames`, i.e. a header
-line and columns  code  v(node1)  [v(node2)].
---col picks the output column (1 = node1, 2 = node2).
+line and column  v(dac_parax_out).
 """
 import argparse, glob, sys
 import numpy as np
- 
+
 NBITS = 8
 NCODES = 2 ** NBITS
- 
- 
-def load(path, col=1, tran_dwell=None):
+
+
+def load(path, tran_dwell=None):
     with open(path) as f:
         first = f.readline()
     skip = 0 if first.split()[0].replace('.', '', 1).replace('-', '', 1).replace('e', '', 1).isdigit() else 1
     data = np.loadtxt(path, skiprows=skip, ndmin=2)
-    x, v = data[:, 0], data[:, col]
+    x, v = data[:, 0], data[:, 1]
     if tran_dwell:  # sample the settled value at 90 % of each dwell
         t = (np.arange(NCODES) + 0.9) * tran_dwell
         return np.interp(t, x, v)
     if len(v) != NCODES:
         sys.exit(f"{path}: expected {NCODES} points, got {len(v)}")
     return v
- 
- 
+
+
 def linearity(v, vref):
     codes = np.arange(NCODES)
     lsb_ep = (v[-1] - v[0]) / (NCODES - 1)               # endpoint LSB
@@ -50,12 +48,11 @@ def linearity(v, vref):
         inl_ep_max=np.max(np.abs(inl_ep)), inl_bf_max=np.max(np.abs(inl_bf)),
         monotonic=bool(np.all(np.diff(v) > 0)),
     )
- 
- 
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
-    ap.add_argument("--col", type=int, default=1, help="1 = schematic, 2 = parax")
     ap.add_argument("--vref", type=float, default=3.3)
     ap.add_argument("--tran", type=float, metavar="DWELL", help="input is a transient ramp with this dwell (s)")
     ap.add_argument("--mc", action="store_true", help="print Monte Carlo statistics")
@@ -63,10 +60,10 @@ def main():
     ap.add_argument("--inl-spec", type=float, default=1.0)
     ap.add_argument("--plot", action="store_true")
     a = ap.parse_args()
- 
+
     files = sorted(f for p in a.files for f in (glob.glob(p) or [p]))
-    res = {f: linearity(load(f, a.col, a.tran), a.vref) for f in files}
- 
+    res = {f: linearity(load(f, a.tran), a.vref) for f in files}
+
     print(f"{'file':28s} {'LSB mV':>7s} {'off LSB':>8s} {'gain %':>7s} {'|DNL|':>6s} {'@code':>5s} "
           f"{'|INL|ep':>7s} {'|INL|bf':>7s} mono")
     for f, r in res.items():
@@ -74,10 +71,6 @@ def main():
               f"{r['dnl_max']:6.3f} {r['dnl_worst_code']:5d} {r['inl_ep_max']:7.3f} {r['inl_bf_max']:7.3f} "
               f"{'yes' if r['monotonic'] else 'NO'}")
 
-    # Debug
-    v = load("tb_analog_top_parax.txt", col=1)
-    print(np.round(v[28:45], 4)); print(np.where(np.abs(np.diff(v)) > 0.1)[0])
- 
     if a.mc:
         n = len(res)
         print(f"\nMonte Carlo, {n} runs (LSB)")
@@ -91,7 +84,7 @@ def main():
         dnl_all = np.array([r["dnl"] for r in res.values()])
         print("  per-code DNL sigma at segment boundaries (31->32 ... 223->224):",
               " ".join(f"{dnl_all[:, k].std(ddof=1):.3f}" for k in range(31, 255, 32)))
- 
+
     if a.plot:
         import matplotlib.pyplot as plt
         fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True, figsize=(9, 6))
@@ -104,16 +97,9 @@ def main():
             ax.grid(alpha=0.3)
             for k in range(32, NCODES, 32):
                 ax.axvline(k, color="grey", lw=0.4, ls=":")
-<<<<<<< HEAD:xschem/simulation/dnl_inl.py
-        fig.tight_layout(); fig.savefig("dac_linearity.png", dpi=150)
-        print("\nsaved dac_linearity.png")
- 
- 
-=======
         fig.tight_layout(); fig.savefig("../results/dac_linearity.png", dpi=150)
         print("\nsaved ../results/dac_linearity.png")
 
 
->>>>>>> op_amp:xschem/simulation/scripts/dnl_inl.py
 if __name__ == "__main__":
     main()
