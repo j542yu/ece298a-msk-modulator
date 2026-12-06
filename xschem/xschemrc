@@ -61,7 +61,7 @@ set XSCHEM_START_WINDOW {tests/0_top.sch}
 #### DIRECTORY WHERE SIMULATIONS, NETLIST AND SIMULATOR OUTPUTS ARE PLACED
 ###########################################################################
 #### If unset $USER_CONF_DIR/simulations is assumed (normally ~/.xschem/simulations) 
-set netlist_dir $env(HOME)/Documents/ece298a-msk-modem/xschem/simulation
+set netlist_dir $env(HOME)/Documents/ece298a-msk-modulator/xschem/simulation
 
 ###########################################################################
 #### NETLIST AND HIERARCHICAL PRINT EXCLUDE PATTERNS
@@ -340,7 +340,11 @@ set XSCHEM_START_WINDOW ${PDK_ROOT}/gf180mcuD/libs.tech/xschem/tests/0_top.sch
 append XSCHEM_LIBRARY_PATH :${PDK_ROOT}/gf180mcuD/libs.tech/xschem/tests
 append XSCHEM_LIBRARY_PATH :${PDK_ROOT}/gf180mcuD/libs.tech/xschem
 
-# allow a user-specific path add-on
+if { [info exists ::env(MSK_PROJ_ROOT) ] } {
+    append XSCHEM_LIBRARY_PATH :$env(MSK_PROJ_ROOT)/xschem/schematics
+    append XSCHEM_LIBRARY_PATH :$env(MSK_PROJ_ROOT)/xschem/symbols
+}
+
 if { [info exists ::env(XSCHEM_USER_LIBRARY_PATH) ] } {
     append XSCHEM_LIBRARY_PATH :$env(XSCHEM_USER_LIBRARY_PATH)
 }

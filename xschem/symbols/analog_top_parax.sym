@@ -1,0 +1,76 @@
+v {xschem version=3.4.4 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+
+* assuming current dir is xschem/simulation and
+* mag/ is at same level as xschem/
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/analog_top_fixed_parax.spice"}
+V {}
+S {}
+E {}
+L 4 -170 -150 -150 -150 {}
+L 4 -170 -120 -150 -120 {}
+L 4 -170 -90 -150 -90 {}
+L 4 -170 -60 -150 -60 {}
+L 4 -170 -30 -150 -30 {}
+L 4 -170 0 -150 0 {}
+L 4 -170 30 -150 30 {}
+L 4 -170 60 -150 60 {}
+L 4 -170 90 -150 90 {}
+L 4 -170 120 -150 120 {}
+L 4 -170 150 -150 150 {}
+L 4 -170 180 -150 180 {}
+L 4 -150 -170 -150 200 {}
+L 4 -150 -170 140 -170 {}
+L 4 140 -170 140 200 {}
+L 4 -150 200 140 200 {}
+L 4 140 -150 160 -150 {}
+L 4 60 200 60 220 {}
+L 4 90 200 90 220 {}
+B 5 -172.5 -152.5 -167.5 -147.5 {name=b0 dir=in
+sim_pinnumber=1}
+B 5 -172.5 -122.5 -167.5 -117.5 {name=b1 dir=in
+sim_pinnumber=2}
+B 5 -172.5 -92.5 -167.5 -87.5 {name=b2 dir=in
+sim_pinnumber=3}
+B 5 -172.5 -62.5 -167.5 -57.5 {name=b3 dir=in
+sim_pinnumber=4}
+B 5 -172.5 -32.5 -167.5 -27.5 {name=b4 dir=in
+sim_pinnumber=5}
+B 5 -172.5 -2.5 -167.5 2.5 {name=t0 dir=in
+sim_pinnumber=6}
+B 5 -172.5 27.5 -167.5 32.5 {name=t1 dir=in
+sim_pinnumber=7}
+B 5 -172.5 57.5 -167.5 62.5 {name=t2 dir=in
+sim_pinnumber=8}
+B 5 -172.5 87.5 -167.5 92.5 {name=t3 dir=in
+sim_pinnumber=9}
+B 5 -172.5 117.5 -167.5 122.5 {name=t4 dir=in
+sim_pinnumber=10}
+B 5 -172.5 147.5 -167.5 152.5 {name=t5 dir=in
+sim_pinnumber=11}
+B 5 -172.5 177.5 -167.5 182.5 {name=t6 dir=in
+sim_pinnumber=12}
+B 5 157.5 -152.5 162.5 -147.5 {name=VOUT dir=out sim_pinnumber=13}
+B 5 57.5 217.5 62.5 222.5 {name=VAPWR dir=out sim_pinnumber=14}
+B 5 87.5 217.5 92.5 222.5 {name=VGND dir=out sim_pinnumber=15}
+T {b0} -145 -154 0 0 0.2 0.2 {}
+T {b1} -145 -124 0 0 0.2 0.2 {}
+T {b2} -145 -94 0 0 0.2 0.2 {}
+T {b3} -145 -64 0 0 0.2 0.2 {}
+T {b4} -145 -34 0 0 0.2 0.2 {}
+T {t0} -145 -4 0 0 0.2 0.2 {}
+T {t1} -145 26 0 0 0.2 0.2 {}
+T {t2} -145 56 0 0 0.2 0.2 {}
+T {t3} -145 86 0 0 0.2 0.2 {}
+T {t4} -145 116 0 0 0.2 0.2 {}
+T {t5} -145 146 0 0 0.2 0.2 {}
+T {t6} -145 176 0 0 0.2 0.2 {}
+T {@symname} -47.5 14 0 0 0.3 0.3 {}
+T {VOUT} 135 -154 0 1 0.2 0.2 {}
+T {@name} 125 -192 0 0 0.2 0.2 {}
+T {VAPWR} 64 195 1 1 0.2 0.2 {}
+T {VGND} 94 195 1 1 0.2 0.2 {}

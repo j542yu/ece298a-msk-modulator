@@ -1,0 +1,39 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796492543
+<< pwell >>
+rect 2650 4410 2800 4560
+<< metal1 >>
+rect 189 8962 3919 9061
+rect 189 8961 2689 8962
+rect 189 8361 563 8961
+rect 669 8761 3440 8861
+rect 669 8361 1043 8761
+rect 1149 8561 2960 8661
+rect 1149 8361 1523 8561
+rect 1629 8361 2429 8407
+rect 2580 8370 2960 8561
+rect 3050 8360 3440 8761
+rect 3551 8361 3919 8962
+rect 2378 189 3689 235
+rect 189 -111 563 189
+rect 669 -111 1043 189
+rect 1149 -111 1523 189
+rect 1629 -111 2003 189
+use mag_generated_cells/ppolyf_u_1k_9KEAWZ  ppolyf_u_1k_9KEAWZ_0
+timestamp 1796492543
+transform 1 0 2056 0 1 4298
+box -1880 -4122 1880 4122
+<< labels >>
+flabel metal1 189 -111 563 189 0 FreeSans 1600 0 0 0 T[0]
+port 1 nsew
+flabel metal1 669 -111 1043 189 0 FreeSans 1600 0 0 0 T[1]
+port 2 nsew
+flabel metal1 1149 -111 1523 189 0 FreeSans 1600 0 0 0 T[2]
+port 4 nsew
+flabel metal1 1629 -111 2003 189 0 FreeSans 1600 0 0 0 T[3]
+port 5 nsew
+flabel metal1 2378 189 3689 235 0 FreeSans 800 0 0 0 DAC_5_3_OUT
+port 7 nsew
+<< end >>

@@ -1,0 +1,28 @@
+v {xschem version=3.4.4 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+schematic=dac_switch_inv_14_4.sch
+}
+V {}
+S {}
+E {}
+L 4 30 0 50 0 {}
+L 4 -20 -30 20 0 {}
+L 4 -20 30 20 0 {}
+L 4 -20 -30 -20 30 {}
+L 4 -40 0 -20 0 {}
+L 4 0 40 20 40 {}
+L 4 0 60 20 60 {}
+L 4 0 20 0 60 {}
+B 5 17.5 37.5 22.5 42.5 {name=VDD sig_type=std_logic dir=inout}
+B 5 -42.5 -2.5 -37.5 2.5 {name=IN dir=in}
+B 5 47.5 -2.5 52.5 2.5 {name=NOT_IN dir=out}
+B 5 17.5 57.5 22.5 62.5 {name=VSS sig_type=std_logic dir=inout}
+A 4 24.1666666666667 -0.8333333333333428 5.892556509887896 278.130102354156 360 {}
+T {VDD} -25 36 0 0 0.2 0.2 {}
+T {VSS} -25 56 0 0 0.2 0.2 {}
+T {@name} 5 -32 0 0 0.2 0.2 {}
+T {@symname} -117.5 14 0 0 0.3 0.3 {}

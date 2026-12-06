@@ -1,0 +1,42 @@
+v {xschem version=3.4.4 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+
+* assuming current dir is xschem/simulation and
+* mag/ is at same level as xschem/
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/buffer_fixed_parax.spice"}
+V {}
+S {}
+E {}
+L 4 -130 -40 130 -40 {}
+L 4 -130 40 130 40 {}
+L 4 -130 -40 -130 40 {}
+L 4 130 -40 130 40 {}
+L 4 -150 -30 -130 -30 {}
+L 4 130 -10 150 -10 {}
+L 7 130 -30 150 -30 {}
+L 7 130 10 150 10 {}
+L 7 130 30 150 30 {}
+B 5 147.5 7.5 152.5 12.5 {name=VDD sig_type=std_logic dir=inout
+sim_pinnumber=1}
+B 5 147.5 27.5 152.5 32.5 {name=VSS sig_type=std_logic dir=inout
+sim_pinnumber=2
+}
+B 5 -152.5 -32.5 -147.5 -27.5 {name=VIN dir=in
+sim_pinnumber=3}
+B 5 147.5 -12.5 152.5 -7.5 {name=VOUT sig_type=std_logic dir=out
+sim_pinnumber=4}
+B 5 147.5 -32.5 152.5 -27.5 {name=LOOP_1 sig_type=std_logic dir=inout
+sim_pinnumber=5}
+T {@symname} -45 -6 0 0 0.3 0.3 {}
+T {@name} 135 -52 0 0 0.2 0.2 {}
+T {LOOP_1} 125 -34 0 1 0.2 0.2 {}
+T {VIN} -125 -34 0 0 0.2 0.2 {}
+T {VOUT} 125 -14 0 1 0.2 0.2 {}
+T {VDD} 125 6 0 1 0.2 0.2 {}
+T {VSS} 125 26 0 1 0.2 0.2 {}
+T {See ../mag/mom_cap/README.md for how the
+extracted parasitics were modified} -130 -110 0 0 0.3 0.3 { layer=14}

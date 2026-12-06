@@ -1,7 +1,0 @@
-** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/dac_switch_inv_14_4.sch
-.subckt dac_switch_inv_14_4 VDD VSS IN NOT_IN
-*.PININFO VDD:B VSS:B IN:I NOT_IN:O
-XM1 NOT_IN IN VDD VDD pfet_03v3 L=0.7u W=14u nf=7 m=1
-XM2 NOT_IN IN VSS VSS nfet_03v3 L=0.7u W=4u nf=2 m=1
-.ends
-.end

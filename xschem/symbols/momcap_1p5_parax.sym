@@ -1,0 +1,31 @@
+v {xschem version=3.4.4 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+
+* assuming current dir is xschem/simulation and
+* mag/ is at same level as xschem/
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/momcap_1p5_parax_c_only.spice"
+}
+V {}
+S {* assuming current dir is xschem/simulation and
+* mag/ is at same level as xschem/
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/momcap_1p5_parax_c_only.spice"}
+E {}
+L 4 -10 5 10 5 {}
+L 4 -10 -5 10 -5 {}
+L 4 0 5 0 30 {}
+L 4 0 -30 0 -5 {}
+B 5 -2.5 -32.5 2.5 -27.5 {name=top sig_type=std_logic dir=inout
+sim_pinnumber=1}
+B 5 -2.5 27.5 2.5 32.5 {name=bot sig_type=std_logic dir=inout
+sim_pinnumber=2}
+B 5 -22.5 -2.5 -17.5 2.5 {name=B sig_type=std_logic dir=inout
+sim_pinnumber=3}
+T {@symname} 15 -11 0 0 0.3 0.3 {}
+T {@name} 10 -37 0 0 0.2 0.2 {}
+T {top} -20 -35 0 0 0.15 0.15 {}
+T {bot} -20 25 0 0 0.15 0.15 {}
+T {B} -30 -5 0 0 0.15 0.15 {}

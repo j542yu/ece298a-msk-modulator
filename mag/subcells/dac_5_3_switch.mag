@@ -1,0 +1,215 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796492543
+<< metal1 >>
+rect -1723 44 -1677 8480
+rect 17649 -710 18097 213
+rect -1580 -6760 -1480 -3930
+rect 1420 -6760 1520 -3670
+rect 4420 -6760 4520 -3670
+rect 7470 -6760 7570 -3580
+rect 10450 -6760 10550 -2620
+rect 13450 -6760 13550 -3850
+rect 16450 -6760 16550 -4030
+rect 19450 -6760 19550 -4110
+rect 22450 -6760 22550 -4060
+rect 25450 -6760 25550 -4140
+rect 28450 -6760 28550 -4260
+rect 31450 -6760 31550 -4130
+<< metal2 >>
+rect 1565 -755 1635 -75
+rect -1710 -825 1635 -755
+rect -1710 -3860 -1640 -825
+rect 4425 -1335 4495 -45
+rect 7285 -115 7355 -105
+rect 7265 -140 7355 -115
+rect 7265 -405 7335 -140
+rect 1290 -1405 4495 -1335
+rect 5865 -475 7335 -405
+rect 1290 -4080 1360 -1405
+rect 5865 -2330 5935 -475
+rect 10165 -1080 10235 -85
+rect 4290 -2400 5935 -2330
+rect 4290 -3850 4360 -2400
+rect 5865 -2405 5935 -2400
+rect 7260 -1155 10240 -1080
+rect 7260 -3830 7330 -1155
+rect 12995 -1540 13065 -85
+rect 14995 -1540 15065 -370
+rect 10240 -1610 13065 -1540
+rect 13240 -1605 15065 -1540
+rect 13240 -1610 15045 -1605
+rect 10240 -4895 10310 -1610
+rect 13240 -5195 13310 -1610
+rect 15455 -2365 15525 -370
+rect 15975 -1165 16045 -385
+rect 16525 -815 16595 -370
+rect 16525 -885 20035 -815
+rect 15975 -1235 19310 -1165
+rect 15455 -2425 16320 -2365
+rect 15485 -2435 16320 -2425
+rect 16240 -4965 16310 -2435
+rect 19240 -5025 19310 -1235
+rect 19965 -1375 20035 -885
+rect 20275 -1005 20345 -375
+rect 20745 -665 20815 -370
+rect 21255 -395 31320 -325
+rect 20745 -735 28320 -665
+rect 20275 -1075 25320 -1005
+rect 19965 -1445 22310 -1375
+rect 22240 -5245 22310 -1445
+rect 25240 -4915 25310 -1075
+rect 28240 -5125 28310 -735
+rect 31240 -4855 31310 -395
+rect -1562 -6950 -1502 -6681
+rect 1438 -6940 1498 -6671
+rect 4438 -6950 4498 -6681
+rect 7488 -6950 7548 -6681
+rect 10468 -6950 10528 -6681
+rect 13468 -6950 13528 -6681
+rect 16468 -6940 16528 -6671
+rect 19468 -6950 19528 -6681
+rect 22468 -6950 22528 -6681
+rect 25468 -6940 25528 -6671
+rect 28468 -6940 28528 -6671
+rect 31468 -6950 31528 -6681
+<< metal3 >>
+rect -1310 -2695 32440 -1680
+<< metal4 >>
+rect -2350 -3755 31310 -3750
+rect -2350 -4770 31400 -3755
+use dac_5_3  dac_5_3_0
+timestamp 1796492543
+transform 1 0 -50 0 1 -266
+box -2270 -444 22740 9291
+use dac_switch_inv_14_4  dac_switch_inv_14_4_0
+timestamp 1796492543
+transform 0 1 5400 -1 0 -1540
+box 930 -2130 3140 110
+use dac_switch_inv_14_4  dac_switch_inv_14_4_1
+timestamp 1796492543
+transform 0 1 2400 -1 0 -1540
+box 930 -2130 3140 110
+use dac_switch_inv_14_4  dac_switch_inv_14_4_2
+timestamp 1796492543
+transform 0 1 -600 -1 0 -1540
+box 930 -2130 3140 110
+use dac_switch_inv_28_8  dac_switch_inv_28_8_0
+timestamp 1796492543
+transform 0 1 8649 -1 0 -1540
+box 930 -2459 3140 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_0
+timestamp 1796492543
+transform 0 1 32630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_1
+timestamp 1796492543
+transform 0 1 29630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_2
+timestamp 1796492543
+transform 0 1 26630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_3
+timestamp 1796492543
+transform 0 1 23630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_4
+timestamp 1796492543
+transform 0 1 20630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_5
+timestamp 1796492543
+transform 0 1 17630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_6
+timestamp 1796492543
+transform 0 1 14630 -1 0 -1830
+box -46 -2540 3850 160
+use dac_switch_inv_56_16  dac_switch_inv_56_16_7
+timestamp 1796492543
+transform 0 1 11630 -1 0 -1830
+box -46 -2540 3850 160
+use 1_2_conn_4u  1_2_conn_4u_0
+timestamp 1796492543
+transform -1 0 328 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_1
+timestamp 1796492543
+transform -1 0 3328 0 -1 -6920
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_2
+timestamp 1796492543
+transform -1 0 6328 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_3
+timestamp 1796492543
+transform -1 0 9378 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_4
+timestamp 1796492543
+transform -1 0 12358 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_5
+timestamp 1796492543
+transform -1 0 15358 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_6
+timestamp 1796492543
+transform -1 0 18358 0 -1 -6920
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_7
+timestamp 1796492543
+transform -1 0 21358 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_8
+timestamp 1796492543
+transform -1 0 24358 0 -1 -6930
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_9
+timestamp 1796492543
+transform -1 0 27358 0 -1 -6920
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_10
+timestamp 1796492543
+transform -1 0 30358 0 -1 -6920
+box 1822 -930 1898 20
+use 1_2_conn_4u  1_2_conn_4u_11
+timestamp 1796492543
+transform -1 0 33358 0 -1 -6930
+box 1822 -930 1898 20
+<< labels >>
+flabel metal3 -1310 -2695 32440 -1680 0 FreeSans 1600 0 0 0 VDD_SW
+port 29 nsew
+flabel metal2 -1562 -6950 -1502 -6930 0 FreeSans 1600 0 0 0 nb0
+port 17 nsew
+flabel metal2 1438 -6940 1498 -6671 0 FreeSans 1600 0 0 0 nb1
+port 18 nsew
+flabel metal2 4438 -6950 4498 -6681 0 FreeSans 1600 0 0 0 nb2
+port 19 nsew
+flabel metal2 7488 -6950 7548 -6681 0 FreeSans 1600 0 0 0 nb3
+port 20 nsew
+flabel metal2 10468 -6950 10528 -6681 0 FreeSans 1600 0 0 0 nb4
+port 21 nsew
+flabel metal2 13468 -6950 13528 -6681 0 FreeSans 1600 0 0 0 nt0
+port 22 nsew
+flabel metal2 16468 -6940 16528 -6671 0 FreeSans 1600 0 0 0 nt1
+port 23 nsew
+flabel metal2 22468 -6950 22528 -6681 0 FreeSans 1600 0 0 0 nt3
+port 25 nsew
+flabel metal2 25468 -6940 25528 -6671 0 FreeSans 1600 0 0 0 nt4
+port 26 nsew
+flabel metal2 28468 -6940 28528 -6671 0 FreeSans 1600 0 0 0 nt5
+port 27 nsew
+flabel metal2 31468 -6950 31528 -6681 0 FreeSans 1600 0 0 0 nt6
+port 28 nsew
+flabel metal2 19468 -6950 19528 -6691 0 FreeSans 1600 0 0 0 nt2
+port 24 nsew
+flabel metal1 17649 -710 18097 213 0 FreeSans 1600 0 0 0 DAC_OUT
+port 35 nsew
+flabel metal1 -1723 44 -1677 8480 0 FreeSans 1600 0 0 0 VGND
+port 39 nsew
+flabel metal4 -2350 -4770 31310 -3750 0 FreeSans 1600 0 0 0 VGND_uq0
+port 42 nsew
+<< end >>

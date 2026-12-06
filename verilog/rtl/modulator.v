@@ -15,9 +15,9 @@ module tt_um_modulator (
 
 /*
   For how this is mapped to an integer code, see:
-  python_experiments/ModulationParams.py
+  msk_model_py/ModulationParams.py
   
-  Essentially this code was run in python_experiments/main.py:
+  Essentially this code was run in msk_model_py/main.py:
     params = ModulationParams(
       n=8, // output width
       k=8, // LUT input (address) width

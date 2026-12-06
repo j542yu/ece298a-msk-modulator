@@ -1,9 +1,0 @@
-** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/diff_pair.sch
-.subckt diff_pair VPLUS VMINUS M1_M2_S M1_D M2_D
-*.PININFO VPLUS:I VMINUS:I M1_M2_S:I M1_D:I M2_D:I
-XM1 M1_D VMINUS M1_M2_S M1_M2_S pfet_03v3 L=0.7u W=256u nf=16 m=1
-XM2 M2_D VPLUS M1_M2_S M1_M2_S pfet_03v3 L=0.7u W=256u nf=16 m=1
-XM3 M1_D net1 net1 M1_M2_S pfet_03v3 L=0.7u W=16u nf=1 m=1
-XM4 M1_D net2 net2 M1_M2_S pfet_03v3 L=0.7u W=16u nf=1 m=1
-.ends
-.end
