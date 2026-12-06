@@ -7,7 +7,7 @@ template="name=x1"
 
 * assuming current dir is xschem/simulation and
 * mag/ is at same level as xschem/
-spice_sym_def=".include ../../mag/spice/tt_um_modulator.lvs.spice"}
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/tt_um_modulator.lvs.spice"}
 V {}
 S {}
 E {}

@@ -91,7 +91,7 @@ So it seems like the capacitance is double counted after `extresist` is enabled 
 A hand-wavy way to correct this is to compare the capacitance to ground for each net between the `extresist on` vs `extresist off` netlist. This script is in `../scripts/fix_extresist_caps.py`. Should probably actually figure out why this is more thoroughly but the TinyTapeout deadline is chasing me! Either way, even with the extra capacitance with `extresist on`, the only real significant change is the phase margin decreases by about 20 deg but still sufficient (>60 deg in typical corner).
 
 ```
-j542yu@ecetesla0:~/Documents/ece298a-msk-modem/mag$ python3 scripts/fix_extresist_caps.py spice/buffer_parax.spice spice/buffer_parax_c_only.spice -o spice/buffer_fixed_parax.spice
+j542yu@ecetesla0:~/Documents/ece298a-msk-modulator/mag$ python3 scripts/fix_extresist_caps.py spice/buffer_parax.spice spice/buffer_parax_c_only.spice -o spice/buffer_fixed_parax.spice
 net                               RC (pF)  C-only (pF)    scale
 VOUT                                2.028        0.088    0.044
 LOOP_1                              1.627        0.060    0.037
@@ -103,7 +103,7 @@ n1                                  0.182        0.075    0.411
 note: 2 net(s) only in the RC netlist were left unchanged (e.g. a_6672_13712, a_14812_13620)
 
 wrote spice/buffer_fixed_parax.spice
-j542yu@ecetesla0:~/Documents/ece298a-msk-modem/mag$ for n in VOUT LOOP_1 VPLUS VMINUS Rz_Cc; do
+j542yu@ecetesla0:~/Documents/ece298a-msk-modulator/mag$ for n in VOUT LOOP_1 VPLUS VMINUS Rz_Cc; do
   printf "%-8s %s\n" $n $(grep -oE "\b$n\.[nt][0-9]+" ./spice/buffer_parax.spice | sort -u | wc -l)
 done
 VOUT     6423
@@ -111,7 +111,7 @@ LOOP_1   6226
 VPLUS    12663
 VMINUS   0
 Rz_Cc    0
-j542yu@ecetesla0:~/Documents/ece298a-msk-modem/mag$ awk 'toupper(substr($1,1,1))=="C" {
+j542yu@ecetesla0:~/Documents/ece298a-msk-modulator/mag$ awk 'toupper(substr($1,1,1))=="C" {
   v=$4; m=1
   if (v ~ /a$/) m=1e-18; else if (v ~ /f$/) m=1e-15
   else if (v ~ /p$/) m=1e-12; else if (v ~ /n$/) m=1e-9
@@ -145,13 +145,13 @@ VDD -- tail                                 0.014 pF
 n1 -- n2                                    0.009 pF
 VSS -- a_14812_13620                        0.005 pF
 VSS -- a_6672_13712                         0.004 pF
-j542yu@ecetesla0:~/Documents/ece298a-msk-modem/mag$ for n in VOUT LOOP_1 VPLUS VMINUS Rz_Cc; do   printf "%-8s %s\n" $n $(grep -oE "\b$n\.[nt][0-9]+" ./spice/buffer_parax_c_only.spice | sort -u | wc -l); done
+j542yu@ecetesla0:~/Documents/ece298a-msk-modulator/mag$ for n in VOUT LOOP_1 VPLUS VMINUS Rz_Cc; do   printf "%-8s %s\n" $n $(grep -oE "\b$n\.[nt][0-9]+" ./spice/buffer_parax_c_only.spice | sort -u | wc -l); done
 VOUT     0
 LOOP_1   0
 VPLUS    0
 VMINUS   0
 Rz_Cc    0
-j542yu@ecetesla0:~/Documents/ece298a-msk-modem/mag$ awk 'toupper(substr($1,1,1))=="C" {
+j542yu@ecetesla0:~/Documents/ece298a-msk-modulator/mag$ awk 'toupper(substr($1,1,1))=="C" {
   v=$4; m=1                                                                                      
   if (v ~ /a$/) m=1e-18; else if (v ~ /f$/) m=1e-15
   else if (v ~ /p$/) m=1e-12; else if (v ~ /n$/) m=1e-9
@@ -185,7 +185,7 @@ VDD -- tail                                 0.014 pF
 n1 -- n2                                    0.009 pF
 VMINUS -- VPLUS                             0.003 pF
 a_14812_13620# -- n2                        0.003 pF
-j542yu@ecetesla0:~/Documents/ece298a-msk-modem/mag$ awk 'toupper(substr($1,1,1))=="C" {
+j542yu@ecetesla0:~/Documents/ece298a-msk-modulator/mag$ awk 'toupper(substr($1,1,1))=="C" {
   v=$4; m=1
   if (v ~ /a$/) m=1e-18; else if (v ~ /f$/) m=1e-15
   else if (v ~ /p$/) m=1e-12; else if (v ~ /n$/) m=1e-9

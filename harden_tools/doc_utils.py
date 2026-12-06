@@ -521,7 +521,7 @@ class DocsHelper:
             "--root",
             ".",
             "--font-path",
-            "./tt/docs/typst/resources/fonts",
+            "./harden_tools/docs/typst/resources/fonts",
         ]
         logging.info(typst_cmd)
         result = subprocess.call(typst_cmd)

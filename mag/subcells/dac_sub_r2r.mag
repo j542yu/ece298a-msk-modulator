@@ -16,7 +16,7 @@ rect 127 199 1464 245
 rect 2039 200 2900 245
 rect 2039 199 2889 200
 rect 1559 -101 1933 199
-use cells/ppolyf_u_1k_932AWZ  cells/ppolyf_u_1k_932AWZ_0
+use mag_generated_cells/ppolyf_u_1k_932AWZ  ppolyf_u_1k_932AWZ_0
 timestamp 1796492543
 transform 1 0 1506 0 1 4308
 box -1400 -4122 1400 4122

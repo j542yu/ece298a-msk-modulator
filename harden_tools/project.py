@@ -456,10 +456,10 @@ class Project:
         die_area = tile_sizes[tiles]
         def_suffix = self.tech.def_suffix
         if self.sub_block:
-            def_template = f"dir::../tt/tech/{self.pdk}/def/tt_block_custom_pgvdd.def"
+            def_template = f"dir::../harden_tools/tech/{self.pdk}/def/tt_block_custom_pgvdd.def"
         else:
             def_template = (
-                f"dir::../tt/tech/{self.pdk}/def/tt_block_{tiles}_{def_suffix}.def"
+                f"dir::../harden_tools/tech/{self.pdk}/def/tt_block_{tiles}_{def_suffix}.def"
             )
         config = {
             "DESIGN_NAME": self.info.top_module,

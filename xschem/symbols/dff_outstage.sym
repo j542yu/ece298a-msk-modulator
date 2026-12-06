@@ -6,7 +6,7 @@ format="@name @pinlist @symname"
 template="name=x1"
 
 * assuming current dir is xschem/simulation
-spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modem/xschem/simulation/dff_outstage.spice"}
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/xschem/simulation/dff_outstage.spice"}
 V {}
 S {}
 E {}

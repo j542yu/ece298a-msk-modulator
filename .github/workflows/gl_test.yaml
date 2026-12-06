@@ -21,19 +21,19 @@ jobs:
         with:
           python-version: '3.11'
           cache: 'pip'
-          cache-dependency-path: tt/requirements.txt
+          cache-dependency-path: harden_tools/requirements.txt
 
       - name: Install tt-support-tools dependencies
-        run: pip install -r tt/requirements.txt
+        run: pip install -r harden_tools/requirements.txt
 
       - name: Build config
-        run: ./tt/tt_tool.py --create-user-config $TT_ARGS
+        run: ./harden_tools/tt_tool.py --create-user-config $TT_ARGS
 
       - name: Install LibreLane
         run: pip install librelane==3.0.14
 
       - name: Harden digital sub-block
-        run: ./tt/tt_tool.py --harden $TT_ARGS
+        run: ./harden_tools/tt_tool.py --harden $TT_ARGS
 
       - name: Show build files (for debugging)
         run: find runs/wokwi/
@@ -82,13 +82,13 @@ jobs:
           fi
 
       - name: Yosys warnings
-        run: ./tt/tt_tool.py --print-warnings $TT_ARGS >> $GITHUB_STEP_SUMMARY
+        run: ./harden_tools/tt_tool.py --print-warnings $TT_ARGS >> $GITHUB_STEP_SUMMARY
 
       - name: Routing summary
-        run: ./tt/tt_tool.py --print-stats $TT_ARGS >> $GITHUB_STEP_SUMMARY
+        run: ./harden_tools/tt_tool.py --print-stats $TT_ARGS >> $GITHUB_STEP_SUMMARY
 
       - name: Cell usage summary
-        run: ./tt/tt_tool.py --print-cell-category $TT_ARGS >> $GITHUB_STEP_SUMMARY
+        run: ./harden_tools/tt_tool.py --print-cell-category $TT_ARGS >> $GITHUB_STEP_SUMMARY
 
       - name: Publish build logs
         if: success() || failure()
@@ -98,16 +98,3 @@ jobs:
           path: |
             src/*
             runs/wokwi/*
-
-      - name: Prepare tt_submission
-        run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
-
-      - name: Publish tt_submission artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: tt_submission
-          path: |
-            verilog/rtl/*
-            tt_submission/*
-            tt_um_modulator_info.yaml
-            LICENSE

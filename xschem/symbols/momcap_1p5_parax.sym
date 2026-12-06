@@ -7,12 +7,12 @@ template="name=x1"
 
 * assuming current dir is xschem/simulation and
 * mag/ is at same level as xschem/
-spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax_c_only.spice"
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/momcap_1p5_parax_c_only.spice"
 }
 V {}
 S {* assuming current dir is xschem/simulation and
 * mag/ is at same level as xschem/
-spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/momcap_1p5_parax_c_only.spice"}
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/momcap_1p5_parax_c_only.spice"}
 E {}
 L 4 -10 5 10 5 {}
 L 4 -10 -5 10 -5 {}

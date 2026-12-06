@@ -158,11 +158,11 @@ use 1_2_conn_2u  1_2_conn_2u_8
 timestamp 1796492543
 transform -1 0 3721 0 -1 -1910
 box 1822 -620 1898 -60
-use cells/nfet_03v3_8PLMMP  cells/nfet_03v3_8PLMMP_0
+use mag_generated_cells/nfet_03v3_8PLMMP  nfet_03v3_8PLMMP_0
 timestamp 1796492543
 transform 1 0 1858 0 1 -1480
 box -442 -410 442 410
-use cells/pfet_03v3_LVWE58  cells/pfet_03v3_LVWE58_0
+use mag_generated_cells/pfet_03v3_LVWE58  pfet_03v3_LVWE58_0
 timestamp 1796492543
 transform 1 0 1982 0 1 -427
 box -1052 -410 1052 410

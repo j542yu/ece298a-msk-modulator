@@ -1,4 +1,4 @@
-# YAML file referenced by tt tools in tt/ folder
+# YAML file referenced by tt tools in harden_tools/ folder
 # when hardening digital modulator sub-block
 project:
   title:        "MSK Modulator (digital block)"

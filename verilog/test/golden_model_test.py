@@ -9,7 +9,7 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, Timer
 
-sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "python_experiments"))
+sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "msk_model_py"))
 
 from rtl_golden_model import *
 

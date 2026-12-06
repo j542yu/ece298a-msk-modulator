@@ -31,15 +31,15 @@ TT_ARGS    = --pdk "$$PDK" --sub-block $(SUB_BLOCK)
 
 harden-config:
 	@python3 -m venv venv/ && \
-	source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --create-user-config
+	source venv/bin/activate && cd .. && ./harden_tools/tt_tool.py $(TT_ARGS) --create-user-config
 
 harden: setup harden-config
 	@python3 -m venv venv/ && \
-	source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --harden
+	source venv/bin/activate && cd .. && ./harden_tools/tt_tool.py $(TT_ARGS) --harden
 
 print-warnings:
 	@python3 -m venv venv/ && \
-	source venv/bin/activate && cd .. && ./tt/tt_tool.py $(TT_ARGS) --print-warnings
+	source venv/bin/activate && cd .. && ./harden_tools/tt_tool.py $(TT_ARGS) --print-warnings
 
 # Copy final layout outputs
 copy:

@@ -164,11 +164,11 @@ use 1_2_conn_4u  1_2_conn_4u_8
 timestamp 1796492543
 transform -1 0 3478 0 -1 -2390
 box 1822 -930 1898 20
-use cells/nfet_03v3_8BL9PP  cells/nfet_03v3_8BL9PP_0
+use mag_generated_cells/nfet_03v3_8BL9PP  nfet_03v3_8BL9PP_0
 timestamp 1796492543
 transform 1 0 1859 0 1 -1849
 box -686 -610 686 610
-use cells/pfet_03v3_GG55YP  cells/pfet_03v3_GG55YP_0
+use mag_generated_cells/pfet_03v3_GG55YP  pfet_03v3_GG55YP_0
 timestamp 1796492543
 transform 1 0 1860 0 1 -540
 box -1906 -610 1906 610

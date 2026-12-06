@@ -185,7 +185,7 @@ use 1_3_conn_16u  1_3_conn_16u_40
 timestamp 1796492543
 transform 1 0 3173 0 1 -60
 box 831 -40 907 3300
-use cells/pfet_03v3_GG5K2Q  cells/pfet_03v3_GG5K2Q_0
+use mag_generated_cells/pfet_03v3_GG5K2Q  pfet_03v3_GG5K2Q_0
 timestamp 1796492543
 transform 1 0 2090 0 1 1850
 box -2150 -2010 2150 2010
