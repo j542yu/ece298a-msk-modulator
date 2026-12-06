@@ -4,6 +4,7 @@ G {}
 K {type=subcircuit
 format="@name @pinlist @symname"
 template="name=x1"
+schematic=dac_switch_inv_28_8.sch
 }
 V {}
 S {}

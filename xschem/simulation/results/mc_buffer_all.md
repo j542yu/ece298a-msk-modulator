@@ -1,4 +1,4 @@
-## Op-amp Monte Carlo (mc_op_amp_all, 200 runs)
+## Buffer Monte Carlo (mc_buffer_all, 200 runs)
 
 | Spec | Mean | Sigma | Min | Max | Mean - 3 sigma | Mean + 3 sigma |
 |---|---|---|---|---|---|---|
@@ -15,8 +15,8 @@
 
 ### Monte Carlo histograms
 
-![Monte Carlo histograms](mc_op_amp_all_hist.png)
+![Monte Carlo histograms](mc_buffer_all_hist.png)
 
 ### Loop gain overlay, all runs
 
-![Loop gain overlay, all runs](mc_op_amp_all_bode.png)
+![Loop gain overlay, all runs](mc_buffer_all_bode.png)

@@ -4,6 +4,7 @@ G {}
 K {type=subcircuit
 format="@name @pinlist @symname"
 template="name=x1"
+schematic=dac_sub_therm.sch
 }
 V {}
 S {}
