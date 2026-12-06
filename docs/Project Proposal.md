@@ -33,7 +33,7 @@ Transmit: -->
 
 | **TT Pins** | **Use** |
 | --- | --- |
-| ui_in[7:0] | ui_in[0] - Modulation enable <br> ui_in[1] - Input symbol stream <br> ui_in[3:2] - Intermediate frequency selection <br> ui_in[4] - Analog testing|
+| ui_in[7:0] | ui_in[0] - Input symbol stream <br> ui_in[1] - Enable <br> Remaining unused|
 | uo_out[7:0] | Modulator output |
 | uio[7:0] | Unused |
 | clk | Clock |
