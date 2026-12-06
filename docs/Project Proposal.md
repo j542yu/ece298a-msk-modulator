@@ -48,6 +48,7 @@ Transmit: -->
 | **Modulator Output** | 8 bit binary |
 | **Sample rate** | 8 samples per symbol |
 | **Modulator Latency** | 6 clock cycles |
+| **Output Waveform Frequency** | 2 MHz |
 
 ## Timeline + Division of Work
 
