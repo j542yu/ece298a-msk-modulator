@@ -128,91 +128,91 @@ rect 2314 -2136 2320 -2080
 rect 2376 -2136 2510 -2080
 rect 2314 -2210 2510 -2136
 rect 2320 -2240 2510 -2210
-use drain_conn_4u  drain_conn_4u_0
+use 1_2_conn_4u  1_2_conn_4u_0
 timestamp 1796492543
 transform 1 0 -1464 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_1
+use 1_2_conn_4u  1_2_conn_4u_1
 timestamp 1796492543
 transform 1 0 -975 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_2
+use 1_2_conn_4u  1_2_conn_4u_2
 timestamp 1796492543
 transform 1 0 -492 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_3
+use 1_2_conn_4u  1_2_conn_4u_3
 timestamp 1796492543
 transform 1 0 -2 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_4
+use 1_2_conn_4u  1_2_conn_4u_4
 timestamp 1796492543
 transform 1 0 488 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_5
+use 1_2_conn_4u  1_2_conn_4u_5
 timestamp 1796492543
 transform 1 0 976 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_6
+use 1_2_conn_4u  1_2_conn_4u_6
 timestamp 1796492543
 transform 1 0 1466 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_7
+use 1_2_conn_4u  1_2_conn_4u_7
 timestamp 1796492543
 transform -1 0 3968 0 -1 -2390
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_8
+use 1_2_conn_4u  1_2_conn_4u_8
 timestamp 1796492543
 transform -1 0 3478 0 -1 -2390
 box 1822 -930 1898 20
-use nfet_03v3_8BL9PP  nfet_03v3_8BL9PP_0
+use cells/nfet_03v3_8BL9PP  cells/nfet_03v3_8BL9PP_0
 timestamp 1796492543
 transform 1 0 1859 0 1 -1849
 box -686 -610 686 610
-use pfet_03v3_GG55YP  pfet_03v3_GG55YP_0
+use cells/pfet_03v3_GG55YP  cells/pfet_03v3_GG55YP_0
 timestamp 1796492543
 transform 1 0 1860 0 1 -540
 box -1906 -610 1906 610
-use source_conn_4u  source_conn_4u_0
+use 1_3_conn_4u  1_3_conn_4u_0
 timestamp 1796492543
 transform 1 0 -1 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_1
+use 1_3_conn_4u  1_3_conn_4u_1
 timestamp 1796492543
 transform 1 0 -490 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_2
+use 1_3_conn_4u  1_3_conn_4u_2
 timestamp 1796492543
 transform 1 0 -978 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_3
+use 1_3_conn_4u  1_3_conn_4u_3
 timestamp 1796492543
 transform 1 0 482 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_4
+use 1_3_conn_4u  1_3_conn_4u_4
 timestamp 1796492543
 transform 1 0 972 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_5
+use 1_3_conn_4u  1_3_conn_4u_5
 timestamp 1796492543
 transform 1 0 1462 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_6
+use 1_3_conn_4u  1_3_conn_4u_6
 timestamp 1796492543
 transform 1 0 1962 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_7
+use 1_3_conn_4u  1_3_conn_4u_7
 timestamp 1796492543
 transform 1 0 -1488 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_8
+use 1_3_conn_4u  1_3_conn_4u_8
 timestamp 1796492543
 transform -1 0 3964 0 -1 -2380
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_9
+use 1_3_conn_4u  1_3_conn_4u_9
 timestamp 1796492543
 transform -1 0 3474 0 -1 -2380
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_10
+use 1_3_conn_4u  1_3_conn_4u_10
 timestamp 1796492543
 transform -1 0 2984 0 -1 -2380
 box 1578 -940 1654 160

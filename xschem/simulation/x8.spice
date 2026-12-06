@@ -1,9 +1,0 @@
-** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/x8.sch
-**.subckt x8 VDD vb
-*.iopin VDD
-*.iopin vb
-XXM8 vb vb VDD VDD pfet_03v3 L=0.7u W=72u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
-+ sa=0 sb=0 sd=0 m=1
-**.ends
-.end

@@ -79,7 +79,7 @@ use diff_pair_sub  diff_pair_sub_3
 timestamp 1796492543
 transform 1 0 5856 0 1 0
 box 260 -220 2456 3560
-use pfet_03v3_FG5JXA  pfet_03v3_FG5JXA_0
+use cells/pfet_03v3_FG5JXA  cells/pfet_03v3_FG5JXA_0
 timestamp 1796492543
 transform 1 0 4286 0 1 1698
 box -4346 -1810 4346 1810

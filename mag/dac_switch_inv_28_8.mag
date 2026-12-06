@@ -210,47 +210,47 @@ rect 2080 -2164 2260 -2070
 rect 2080 -2220 2140 -2164
 rect 2196 -2220 2260 -2164
 rect 2080 -2240 2260 -2220
-use drain_conn_4u  drain_conn_4u_2
+use 1_2_conn_4u  1_2_conn_4u_2
 timestamp 1796492543
 transform 1 0 -492 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_3
+use 1_2_conn_4u  1_2_conn_4u_3
 timestamp 1796492543
 transform 1 0 -2 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_4
+use 1_2_conn_4u  1_2_conn_4u_4
 timestamp 1796492543
 transform 1 0 488 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_5
+use 1_2_conn_4u  1_2_conn_4u_5
 timestamp 1796492543
 transform 1 0 976 0 1 0
 box 1822 -930 1898 20
-use drain_conn_4u  drain_conn_4u_8
+use 1_2_conn_4u  1_2_conn_4u_8
 timestamp 1796492543
 transform -1 0 3718 0 -1 -2390
 box 1822 -930 1898 20
-use nfet_03v3_8BLMMP  nfet_03v3_8BLMMP_0
+use cells/nfet_03v3_8BLMMP  cells/nfet_03v3_8BLMMP_0
 timestamp 1796492543
 transform 1 0 1859 0 1 -1849
 box -442 -610 442 610
-use pfet_03v3_LVQE58  pfet_03v3_LVQE58_0
+use cells/pfet_03v3_LVQE58  cells/pfet_03v3_LVQE58_0
 timestamp 1796492543
 transform 1 0 1982 0 1 -540
 box -1052 -610 1052 610
-use source_conn_4u  source_conn_4u_0
+use 1_3_conn_4u  1_3_conn_4u_0
 timestamp 1796492543
 transform 1 0 -1 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_1
+use 1_3_conn_4u  1_3_conn_4u_1
 timestamp 1796492543
 transform 1 0 -490 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_3
+use 1_3_conn_4u  1_3_conn_4u_3
 timestamp 1796492543
 transform 1 0 482 0 1 0
 box 1578 -940 1654 160
-use source_conn_4u  source_conn_4u_4
+use 1_3_conn_4u  1_3_conn_4u_4
 timestamp 1796492543
 transform 1 0 972 0 1 0
 box 1578 -940 1654 160

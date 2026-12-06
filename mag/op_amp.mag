@@ -535,11 +535,11 @@ use momcap_1p5  momcap_1p5_0 mom_cap
 timestamp 1796492543
 transform 1 0 7020 0 1 530
 box 0 0 9016 9016
-use ppolyf_u_1k_GPRG7D  ppolyf_u_1k_GPRG7D_0
+use cells/ppolyf_u_1k_GPRG7D  cells/ppolyf_u_1k_GPRG7D_0
 timestamp 1796492543
 transform 1 0 -5154 0 1 7218
 box -1156 -2558 1156 2558
-use ppolyf_u_XZJMVZ  ppolyf_u_XZJMVZ_0
+use cells/ppolyf_u_XZJMVZ  cells/ppolyf_u_XZJMVZ_0
 timestamp 1796492543
 transform 0 1 6418 -1 0 1016
 box -416 -518 416 518

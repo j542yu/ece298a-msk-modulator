@@ -64,7 +64,7 @@ use 1_3_conn_4u  1_3_conn_4u_1
 timestamp 1796492543
 transform -1 0 2484 0 -1 120
 box 1578 -940 1654 160
-use pfet_03v3_LV2LQ7  pfet_03v3_LV2LQ7
+use cells/pfet_03v3_LV2LQ7  cells/pfet_03v3_LV2LQ7
 timestamp 1796492543
 transform -1 0 1358 0 -1 1698
 box -1098 -1778 1098 1778

@@ -86,7 +86,7 @@ VSUBS -- bot                                1.623 pF
 bot -- top                                  1.568 pF
 ```
 
-So it seems like the capacitance is triple counted after `extresist` is enabled :/ This doesn't make much sense since considering the parasitic resistance shouldn't magically increase the capacitance by this significant of an amount, and that amount just so happens to be identical to the expected capacitance.
+So it seems like the capacitance is double counted after `extresist` is enabled :/ This doesn't make physical sense since considering the parasitic resistance shouldn't magically increase the capacitance by this significant of an amount, and that amount just so happens to be identical to the expected capacitance.
 
 A hand-wavy way to correct this is to compare the capacitance to ground for each net between the `extresist on` vs `extresist off` netlist. This script is in `../scripts/fix_extresist_caps.py`. Should probably actually figure out why this is more thoroughly but the TinyTapeout deadline is chasing me! Either way, even with the extra capacitance with `extresist on`, the only real significant change is the phase margin decreases by about 20 deg but still sufficient (>60 deg in typical corner).
 

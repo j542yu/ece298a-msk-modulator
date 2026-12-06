@@ -1,3 +1,5 @@
+# Taken from https://github.com/htfab/ttgf0p3-momcap. Thanks to htfab!
+
 #!/usr/bin/env python3
 
 WIDTH = 80

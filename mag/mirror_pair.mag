@@ -801,7 +801,7 @@ use 1_4_conn_4u  1_4_conn_4u_1
 timestamp 1796492543
 transform -1 0 2975 0 -1 168
 box 1578 -920 1654 160
-use nfet_03v3_8F9Z4P  nfet_03v3_8F9Z4P_0 ~/Documents/ece298a-msk-modem/mag
+use cells/nfet_03v3_8F9Z4P  cells/nfet_03v3_8F9Z4P_0 ~/Documents/ece298a-msk-modem/mag
 timestamp 1796492543
 transform -1 0 1114 0 -1 1790
 box -930 -1810 930 1810

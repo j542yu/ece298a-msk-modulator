@@ -1,3 +1,0 @@
-dff_outstage Ron
-Gate low (PMOS): 4005.06 ohm
-Gate high (NMOS): 1505.18 ohm
