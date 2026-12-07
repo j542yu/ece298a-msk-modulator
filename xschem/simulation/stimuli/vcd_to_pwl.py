@@ -242,22 +242,23 @@ if __name__ == "__main__":
         # so that there's signals for the individual bits
         # to drive the digital logic, and a signal for the
         # analog waveform to easily see the select IF
-        "if_sel[0]": ("tb.user_project.if_sel[1:0]", 0),
-        "if_sel[1]": ("tb.user_project.if_sel[1:0]", 1),
-        "in_sync": ("tb.user_project.in_sync", None),
+        "if_select0": ("tb.if_select[1:0]", 0),
+        "if_select1": ("tb.if_select[1:0]", 1),
 
         "analog_test": ("tb.analog_test", None),
-        "output_valid": ("tb.output_valid", None),
+
+        "in_sync_dig": ("tb.user_project.in_sync", None),
+        "output_valid_dig": ("tb.output_valid", None),
     }
 
     buses = {
-        "if_sel": ("tb.user_project.if_sel[1:0]", 2),
+        "if_sel_dig": ("tb.user_project.if_sel[1:0]", 2),
         # "B": ("tb.B[4:0]", 5),
         # "T": ("tb.T[6:0]", 7),
     }
 
     decoded_outputs = {
-        "out": ("tb.B[4:0]", "tb.T[6:0]"),
+        "out_dig": ("tb.B[4:0]", "tb.T[6:0]"),
     }
 
     vcd_to_spice(
