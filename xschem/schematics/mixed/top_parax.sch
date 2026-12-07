@@ -43,3 +43,5 @@ C {ipin.sym} 110 -250 0 0 {name=p32 sig_type=std_logic lab=clk}
 C {ipin.sym} 110 -230 0 0 {name=p33 sig_type=std_logic lab=rst_n}
 C {ipin.sym} 110 -520 0 0 {name=p34 sig_type=std_logic lab=ui_in[2]}
 C {opin.sym} 210 -190 3 1 {name=p35 sig_type=std_logic lab=uo_out[0]}
+C {ipin.sym} 110 -480 0 0 {name=p36 sig_type=std_logic lab=ui_in[3]}
+C {ipin.sym} 110 -460 0 0 {name=p37 sig_type=std_logic lab=ui_in[4]}

@@ -13,25 +13,24 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=4.84415e-06
-x2=8.7096e-06
+x1=3.78009e-06
+x2=7.20008e-06
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
 node="dac_ideal
+parax_out
 in
 rst_n
 out
 output_valid"
-color="4 10 7 6 12"
+color="4 10 7 6 12 7"
 dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=-1}
-T {iavg                =  -1.562200e-03 from=  1.000000e-06 to=  2.000000e-06
-p_avg = 5.155260e-03} 50 -90 0 0 0.3 0.3 {}
+hilight_wave=1}
 C {launcher.sym} 660 -30 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_rtl.raw tran"
@@ -106,7 +105,7 @@ C {code.sym} 200 -790 0 0 {name=MODELS only_toplevel=false value=".include /usr/
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical"}
-C {code_shown.sym} 360 -820 0 0 {name=POWER only_toplevel=false value=".option wnflag=1
+C {code_shown.sym} 430 -790 0 0 {name=POWER only_toplevel=false value=".option wnflag=1
 
 .control
   tran 10n 2u
@@ -117,3 +116,4 @@ C {code_shown.sym} 360 -820 0 0 {name=POWER only_toplevel=false value=".option w
 "
 spice_ignore=false}
 C {lab_pin.sym} 1150 -90 0 0 {name=p1 sig_type=std_logic lab=VAPWR}
+C {code_shown.sym} 60 -880 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_5_3_stimuli.spice"}

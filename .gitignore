@@ -33,7 +33,7 @@ lef/*
 !lef/tt_um_modulator.lef
 !lef/tt_um_ece298a_msk_modulator.lef
 
-mag/**.fb.txt
-mag/**.sim
-mag/**.nodes
-mag/**.ext
+mag/**/**.fb.txt
+mag/**/**.sim
+mag/**/**.nodes
+mag/**/**.ext

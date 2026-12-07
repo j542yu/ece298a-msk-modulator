@@ -54,10 +54,10 @@ value="
 "}
 C {vsource.sym} 740 -610 0 1 {name=VAPWR value=3.3 savecurrent=false}
 C {gnd.sym} 740 -580 0 1 {name=l1 lab=GND}
-C {ipin.sym} 250 -710 0 0 {name=p1 lab=data_in}
-C {ipin.sym} 250 -670 0 0 {name=p2 lab=enable}
-C {ipin.sym} 250 -650 0 0 {name=p3 lab=clk}
-C {ipin.sym} 250 -630 0 0 {name=p4 lab=rst_n}
+C {ipin.sym} 250 -730 0 0 {name=p1 lab=data_in}
+C {ipin.sym} 250 -650 0 0 {name=p2 lab=enable}
+C {ipin.sym} 250 -630 0 0 {name=p3 lab=clk}
+C {ipin.sym} 250 -610 0 0 {name=p4 lab=rst_n}
 C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
@@ -67,7 +67,7 @@ C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnf
 "}
 C {lab_pin.sym} 840 -710 0 1 {name=p5 sig_type=std_logic lab=parax_out}
 C {top_parax.sym} 400 -670 0 0 {name=x1}
-C {ipin.sym} 250 -690 0 0 {name=p6 lab=analog_test}
+C {ipin.sym} 250 -710 0 0 {name=p6 lab=analog_test}
 C {lab_pin.sym} 550 -650 0 1 {name=p7 sig_type=std_logic lab=VAPWR}
 C {gnd.sym} 660 -690 0 0 {name=l2 lab=GND}
 C {lab_pin.sym} 740 -640 0 1 {name=p8 sig_type=std_logic lab=VAPWR}
@@ -79,3 +79,5 @@ device=resistor
 m=1}
 C {parax_cap.sym} 710 -700 0 0 {name=C1 gnd=0 value=2.5p m=1}
 C {parax_cap.sym} 820 -700 0 0 {name=C2 gnd=0 value=2.5p m=1}
+C {ipin.sym} 250 -690 0 0 {name=p10 lab=if_test[0]}
+C {ipin.sym} 250 -670 0 0 {name=p11 lab=if_test[1]}

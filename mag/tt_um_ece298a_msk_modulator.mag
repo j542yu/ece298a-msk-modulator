@@ -1,7 +1,9 @@
 magic
 tech gf180mcuD
 magscale 1 5
-timestamp 1796505523
+timestamp 1796616616
+<< error_s >>
+rect 2409 1660 2435 1673
 << metal1 >>
 rect 8527 795 8617 6007
 rect 8527 705 26735 795
@@ -113,8 +115,8 @@ rect 17686 0 17986 100
 rect 22054 0 22354 100
 rect 26422 0 26740 130
 rect 30790 0 31090 100
-use subcells/top  top_0
-timestamp 1796505523
+use subcells/top  top_0 subcells
+timestamp 1796604696
 transform 1 0 35 0 1 5
 box 45 -5 32040 32531
 << labels >>

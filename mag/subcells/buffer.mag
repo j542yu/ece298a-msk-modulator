@@ -787,11 +787,11 @@ rect 3230 2930 3470 3100
 rect -10144 2405 -9915 2915
 rect 3238 2405 3467 2930
 rect -10144 2176 3467 2405
-use momcap_1p5  momcap_1p5_0 mom_cap
+use momcap_1p5  momcap_1p5_0 ../mom_cap
 timestamp 1796492543
 transform 1 0 16460 0 1 19170
 box 0 0 9016 9016
-use momcap_3p0  momcap_3p0_0 mom_cap
+use momcap_3p0  momcap_3p0_0 ../mom_cap
 timestamp 1796492543
 transform -1 0 -634 0 -1 20706
 box 0 0 9016 17976

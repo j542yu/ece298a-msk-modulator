@@ -531,7 +531,7 @@ use mirror_pair  mirror_pair_0
 timestamp 1796492543
 transform 1 0 -444 0 1 -3980
 box 184 -20 2044 3600
-use momcap_1p5  momcap_1p5_0 mom_cap
+use momcap_1p5  momcap_1p5_0 ../mom_cap
 timestamp 1796492543
 transform 1 0 7020 0 1 530
 box 0 0 9016 9016
