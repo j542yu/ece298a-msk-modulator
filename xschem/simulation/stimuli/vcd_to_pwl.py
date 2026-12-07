@@ -237,12 +237,20 @@ if __name__ == "__main__":
         "rst_n": ("tb.rst_n", None),
         "data_in": ("tb.data_in", None),
         "enable": ("tb.enable", None),
+
+        # Duplicates of if_select here and in busses
+        # so that there's signals for the individual bits
+        # to drive the digital logic, and a signal for the
+        # analog waveform to easily see the select IF
+        "if_sel[0]": ("tb.user_project.if_sel[1:0]", 0),
+        "if_sel[1]": ("tb.user_project.if_sel[1:0]", 1),
+
         "analog_test": ("tb.analog_test", None),
         "output_valid": ("tb.output_valid", None),
     }
 
     buses = {
-        "if_select": ("tb.if_select[1:0]", 2),
+        "if_sel": ("tb.user_project.if_sel[1:0]", 2),
         # "B": ("tb.B[4:0]", 5),
         # "T": ("tb.T[6:0]", 7),
     }
