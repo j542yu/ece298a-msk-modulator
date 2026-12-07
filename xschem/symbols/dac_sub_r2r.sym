@@ -4,7 +4,7 @@ G {}
 K {type=subcircuit
 format="@name @pinlist @symname"
 template="name=x1"
-schematic=dac_sub_r2r.sch
+schematic=../../dac/dac_sub_r2r.sch
 }
 V {}
 S {}

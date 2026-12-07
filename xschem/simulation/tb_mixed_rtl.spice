@@ -1,4 +1,4 @@
-** sch_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/tb_mixed_rtl.sch
+** sch_path: /home/j542yu/Documents/ece298a-msk-modulator/xschem/schematics/mixed/tb/tb_mixed_rtl.sch
 **.subckt tb_mixed_rtl b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6
 *.ipin b0
 *.ipin b1
@@ -16,35 +16,25 @@ x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 parax_out VAPWR GND analog_top_parax
 VAPWR VAPWR GND 3.3
 **** begin user architecture code
 
+
 * The digital portion of the circuit is specified in compiled Verilog.
 * list the inputs and outputs
-adut [ clk rst_n enable data_in analog_test output_valid ] [ b4 b3 b2 b1 b0 t6 t5 t4 t3 t2 t1 t0 ]
-+ null dut
-.model dut d_cosim simulation=../modulator.so
+adut [ clk rst_n enable data_in if_select analog_test ] [ b4 b3 b2 b1 b0 t6 t5 t4 t3 t2 t1 t0
++ output_valid ]  null dut
+.model dut d_cosim simulation=./modulator.so
 
 * module tt_um_modulator (
-*   input wire clk,
-*   input wire rst_n,
-*   input wire enable,
-*   input wire data_in,
-*   input wire analog_test, // enable for ramp output
-
-*   output wire [4:0] B,
-*   output wire [6:0] T
-);
-
-
-.option wnflag=1
-
-.control
-    tran 19n 30us
-    write tb_mixed_rtl.raw v(parax_out) v(output_valid) v(analog_test) v(data_in) v(clk) v(enable)
-+ v(dac_ideal) v(out)
-.endc
-
-
-
-.include ./stimuli/modulator_5_3_stimuli.spice
+*  input wire clk,
+*  input wire rst_n,
+*  input wire enable,
+*  input wire data_in,
+*  input wire [1:0] if_select,
+*  input wire analog_test, // enable for ramp output
+*
+*  output wire [4:0] B,
+*  output wire [6:0] T,
+*  output wire output_valid
+*);
 
 
 .model ideal_dac_bridge dac_bridge(out_low=0 out_high=3.3)
@@ -64,7 +54,7 @@ a_t5 [t5] [vt5] ideal_dac_bridge
 a_t6 [t6] [vt6] ideal_dac_bridge
 
 Bideal dac_ideal 0 V = (32*(V(vt0)+V(vt1)+V(vt2)+V(vt3)+V(vt4)+V(vt5)+V(vt6)) +
-+ V(vb0)+2*V(vb1)+4*V(vb2)+8*V(vb3)+16*V(vb4))/256
++  V(vb0)+2*V(vb1)+4*V(vb2)+8*V(vb3)+16*V(vb4))/256
 
 
 .include /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
@@ -75,11 +65,22 @@ Bideal dac_ideal 0 V = (32*(V(vt0)+V(vt1)+V(vt2)+V(vt3)+V(vt4)+V(vt5)+V(vt6)) +
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
 
+
+.option wnflag=1
+
+.control
+  tran 10n 2u
+  meas tran iavg avg i(VAPWR) from=6u to=7u
+  let p_avg = -iavg*3.3
+  print p_avg
+.endc
+
+
 **** end user architecture code
 **.ends
 
 * expanding   symbol:  analog_top_parax.sym # of pins=15
-** sym_path: /home/j542yu/Documents/ece298a-msk-modem/xschem/analog_top_parax.sym
-.include /home/j542yu/Documents/ece298a-msk-modem/mag/spice/analog_top_fixed_parax.spice
+** sym_path: /home/j542yu/Documents/ece298a-msk-modulator/xschem/symbols/analog_top_parax.sym
+.include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/analog_top_fixed_parax.spice
 .GLOBAL GND
 .end

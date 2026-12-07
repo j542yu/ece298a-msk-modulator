@@ -7,20 +7,20 @@ S {}
 E {}
 L 9 1050 -1330 1050 -580 {}
 B 2 820 -520 1620 -120 {flags=graph
-y1=-0.0367258
-y2=0.676303
+y1=0
+y2=3.4
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=-1.75095e-07
-x2=9.15428e-07
+x1=0
+x2=5.2e-06
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
-node="no_parax_out
+node="parax_out
 dac_sch_out
 veq"
 color="4 10 6"
@@ -114,7 +114,7 @@ BT3 T[3] 0 V = v(code) > 127.5 ? v(VDD) : 0
 BT4 T[4] 0 V = v(code) > 159.5 ? v(VDD) : 0
 BT5 T[5] 0 V = v(code) > 191.5 ? v(VDD) : 0
 BT6 T[6] 0 V = v(code) > 223.5 ? v(VDD) : 0"}
-C {dac_5_3.sym} 1370 -920 0 0 {name=x2
+C {dac.sym} 1370 -920 0 0 {name=x2
 spice_ignore=false}
 C {ipin.sym} 1220 -930 0 0 {name=x15 lab="B[4:0]"
 spice_ignore=false}

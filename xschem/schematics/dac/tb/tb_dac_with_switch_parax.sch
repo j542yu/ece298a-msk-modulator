@@ -19,14 +19,14 @@ divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
-node="dac_parax_out
-dac_ideal_out"
-color="4 10"
+node="dac_ideal_out
+dac_parax_out"
+color="4 7"
 dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=1}
+hilight_wave=-1}
 N 120 -850 120 -830 {
 lab=Vhi}
 N 230 -850 230 -830 {
@@ -55,9 +55,9 @@ value="
 "}
 C {launcher.sym} 1440 -190 0 0 {name=h5
 descr="load waves" 
-tclcommand="xschem raw_read $netlist_dir/tb_dac_5_3_switch_parax.raw tran"
+tclcommand="xschem raw_read $netlist_dir/tb_dac_with_switch_parax.raw tran"
 }
-C {dac_5_3_switch_parax.sym} 290 -1010 0 0 {name=x1}
+C {dac_with_switch_parax.sym} 290 -1010 0 0 {name=x1}
 C {gnd.sym} 320 -870 0 1 {name=l2 lab=GND}
 C {ipin.sym} 140 -1120 0 0 {name=p50 sig_type=std_logic lab=nb0}
 C {ipin.sym} 140 -1100 0 0 {name=p51 sig_type=std_logic lab=nb1}

@@ -53,7 +53,9 @@ T {v(vout) = 1.650089e+00
 v(x1.x1.tail) = 2.537052e+00
 v(x1.x1.n1) = 8.440109e-01
 v(x1.x1.n2) = 8.434696e-01
-v(x1.x1.vb) = 2.361283e+00} 540 -320 0 0 0.4 0.4 {}
+v(x1.x1.vb) = 2.361283e+00
+
+p_avg = 4.531510e-03} 460 -350 0 0 0.4 0.4 {}
 T {DAC has output resistance of 5.1 kOhm
 See tb_dac_rout.sch} 100 -660 0 0 0.3 0.3 {}
 N 690 -490 740 -490 {
@@ -75,6 +77,7 @@ C {code_shown.sym} 880 -310 0 0 {name=OP only_toplevel=false value=".option wnfl
   op
   show m : id vgs vds vth vdsat gm gds
   print v(vout) v(x1.x1.tail) v(x1.x1.n1) v(x1.x1.n2) v(x1.x1.vb)
+  print -i(VDD)*3.3
 .endc
 "
 spice_ignore=false}
@@ -104,7 +107,7 @@ tclcommand="xschem raw_read $netlist_dir/tb_buffer_dc_parax.raw dc"
 }
 C {lab_pin.sym} 740 -490 0 1 {name=p1 sig_type=std_logic lab=VOUT}
 C {lab_pin.sym} 100 -510 0 0 {name=p2 lab=VIN}
-C {parax_cap.sym} 710 -480 0 0 {name=C1 gnd=0 value=5p m=1}
+C {parax_cap.sym} 710 -480 0 0 {name=C1 gnd=0 value=2.5p m=1}
 C {res.sym} 660 -490 1 0 {name=R1
 value=500
 footprint=1206
@@ -124,3 +127,4 @@ C {gnd.sym} 270 -220 0 0 {name=l4 lab=GND}
 C {buffer.sym} 350 -470 0 0 {name=x1}
 C {lab_pin.sym} 500 -450 0 1 {name=p4 sig_type=std_logic lab=VDD}
 C {gnd.sym} 500 -430 0 0 {name=l1 lab=GND}
+C {parax_cap.sym} 600 -480 0 0 {name=C2 gnd=0 value=2.5p m=1}

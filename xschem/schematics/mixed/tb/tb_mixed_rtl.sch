@@ -6,15 +6,15 @@ V {}
 S {}
 E {}
 B 2 50 -500 850 -100 {flags=graph
-y1=1.14583
-y2=4.44583
+y1=-3.5e-18
+y2=3.3
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=2.11792e-05
-x2=2.85742e-05
+x1=4.84415e-06
+x2=8.7096e-06
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -30,6 +30,8 @@ unitx=1
 logx=0
 logy=0
 hilight_wave=-1}
+T {iavg                =  -1.562200e-03 from=  1.000000e-06 to=  2.000000e-06
+p_avg = 5.155260e-03} 50 -90 0 0 0.3 0.3 {}
 C {launcher.sym} 660 -30 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_rtl.raw tran"
@@ -37,39 +39,43 @@ tclcommand="xschem raw_read $netlist_dir/tb_mixed_rtl.raw tran"
 C {code.sym} 40 -630 0 0 {name=DIGITAL only_toplevel=false value="
 * The digital portion of the circuit is specified in compiled Verilog.
 * list the inputs and outputs
-adut [ clk rst_n enable data_in analog_test output_valid ] [ b4 b3 b2 b1 b0 t6 t5 t4 t3 t2 t1 t0 ]
+adut [ clk rst_n enable data_in if_select analog_test ] [ b4 b3 b2 b1 b0 t6 t5 t4 t3 t2 t1 t0 output_valid ]
 + null dut
-.model dut d_cosim simulation=../modulator.so
+.model dut d_cosim simulation=./modulator.so
 
 * module tt_um_modulator (
-*   input wire clk,
-*   input wire rst_n,
-*   input wire enable,
-*   input wire data_in,
-*   input wire analog_test, // enable for ramp output
-
-*   output wire [4:0] B,
-*   output wire [6:0] T
-);"}
+*  input wire clk,
+*  input wire rst_n,
+*  input wire enable,
+*  input wire data_in,
+*  input wire [1:0] if_select,
+*  input wire analog_test, // enable for ramp output
+*
+*  output wire [4:0] B,
+*  output wire [6:0] T,
+*  output wire output_valid
+*);"}
 C {code_shown.sym} 210 -620 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
-    tran 19n 30us
+    tran 10n 30us
     write tb_mixed_rtl.raw v(parax_out) v(output_valid) v(analog_test) v(data_in) v(clk) v(enable) v(dac_ideal) v(out)
-.endc"}
+.endc"
+
+spice_ignore=true}
 C {analog_top_parax.sym} 1090 -310 0 0 {name=x2}
-C {lab_pin.sym} 920 -460 0 0 {name=p13 sig_type=std_logic lab=b0}
-C {lab_pin.sym} 920 -430 0 0 {name=p14 sig_type=std_logic lab=b1}
-C {lab_pin.sym} 920 -400 0 0 {name=p15 sig_type=std_logic lab=b2}
-C {lab_pin.sym} 920 -370 0 0 {name=p16 sig_type=std_logic lab=b3}
-C {lab_pin.sym} 920 -340 0 0 {name=p17 sig_type=std_logic lab=b4}
-C {lab_pin.sym} 920 -310 0 0 {name=p18 sig_type=std_logic lab=t0}
-C {lab_pin.sym} 920 -280 0 0 {name=p19 sig_type=std_logic lab=t1}
-C {lab_pin.sym} 920 -250 0 0 {name=p20 sig_type=std_logic lab=t2}
-C {lab_pin.sym} 920 -220 0 0 {name=p21 sig_type=std_logic lab=t3}
-C {lab_pin.sym} 920 -190 0 0 {name=p22 sig_type=std_logic lab=t4}
-C {lab_pin.sym} 920 -160 0 0 {name=p23 sig_type=std_logic lab=t5}
-C {lab_pin.sym} 920 -130 0 0 {name=p24 sig_type=std_logic lab=t6}
+C {ipin.sym} 920 -460 0 0 {name=p13 sig_type=std_logic lab=b0}
+C {ipin.sym} 920 -430 0 0 {name=p14 sig_type=std_logic lab=b1}
+C {ipin.sym} 920 -400 0 0 {name=p15 sig_type=std_logic lab=b2}
+C {ipin.sym} 920 -370 0 0 {name=p16 sig_type=std_logic lab=b3}
+C {ipin.sym} 920 -340 0 0 {name=p17 sig_type=std_logic lab=b4}
+C {ipin.sym} 920 -310 0 0 {name=p18 sig_type=std_logic lab=t0}
+C {ipin.sym} 920 -280 0 0 {name=p19 sig_type=std_logic lab=t1}
+C {ipin.sym} 920 -250 0 0 {name=p20 sig_type=std_logic lab=t2}
+C {ipin.sym} 920 -220 0 0 {name=p21 sig_type=std_logic lab=t3}
+C {ipin.sym} 920 -190 0 0 {name=p22 sig_type=std_logic lab=t4}
+C {ipin.sym} 920 -160 0 0 {name=p23 sig_type=std_logic lab=t5}
+C {ipin.sym} 920 -130 0 0 {name=p24 sig_type=std_logic lab=t6}
 C {lab_pin.sym} 1250 -460 0 1 {name=p25 sig_type=std_logic lab=parax_out}
 C {vsource.sym} 1330 -180 0 1 {name=VAPWR value=3.3 savecurrent=false}
 C {gnd.sym} 1330 -150 0 1 {name=l1 lab=GND}
@@ -100,3 +106,14 @@ C {code.sym} 200 -790 0 0 {name=MODELS only_toplevel=false value=".include /usr/
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
 .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical"}
+C {code_shown.sym} 360 -820 0 0 {name=POWER only_toplevel=false value=".option wnflag=1
+
+.control
+  tran 10n 2u
+  meas tran iavg avg i(VAPWR) from=6u to=7u
+  let p_avg = -iavg*3.3
+  print p_avg
+.endc
+"
+spice_ignore=false}
+C {lab_pin.sym} 1150 -90 0 0 {name=p1 sig_type=std_logic lab=VAPWR}

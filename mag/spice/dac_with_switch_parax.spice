@@ -1,6 +1,6 @@
 * NGSPICE file created from dac_5_3_switch_parax.ext - technology: gf180mcuD
 
-.subckt dac_5_3_switch_parax nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 VDD_SW
+.subckt dac_with_switch_parax nb0 nb1 nb2 nb3 nb4 nt0 nt1 nt2 nt3 nt4 nt5 nt6 VDD_SW
 + DAC_OUT VGND
 X0 a_19116_8262# DAC_OUT.t6 VGND.t121 ppolyf_u_1k r_width=2u r_length=40u
 X1 dac_switch_inv_14_4_2.NOT_IN.t6 nb0.t0 VDD_SW.t109 VDD_SW.t108 pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.7u

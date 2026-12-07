@@ -7,7 +7,7 @@ template="name=x1"
 
 * assuming current dir is xschem/simulation and
 * mag/ is at same level as xschem/
-spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/dac_5_3_switch_parax.spice"
+spice_sym_def=".include /home/j542yu/Documents/ece298a-msk-modulator/mag/spice/dac_with_switch_parax.spice"
 }
 V {}
 S {}
