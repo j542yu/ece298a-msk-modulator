@@ -232,24 +232,21 @@ def vcd_to_spice(
 
 
 if __name__ == "__main__":
-
-    # Individual signals.
     signals = {
         "clk": ("tb.clk", None),
         "rst_n": ("tb.rst_n", None),
         "data_in": ("tb.data_in", None),
         "enable": ("tb.enable", None),
         "analog_test": ("tb.analog_test", None),
-        "output_valid": ("tb.output_valid", None)
+        "output_valid": ("tb.output_valid", None),
     }
 
-    # Entire buses.
     buses = {
+        "if_select": ("tb.if_select[1:0]", 2),
         # "B": ("tb.B[4:0]", 5),
         # "T": ("tb.T[6:0]", 7),
     }
 
-    # Reconstructed 8-bit outputs.
     decoded_outputs = {
         "out": ("tb.B[4:0]", "tb.T[6:0]"),
     }
@@ -259,6 +256,6 @@ if __name__ == "__main__":
         signals=signals,
         buses=buses,
         decoded_outputs=decoded_outputs,
-        output_file="modulator_5_3_stimuli.spice",
+        output_file="modulator_stimuli.spice",
         vdd=3.3,
     )

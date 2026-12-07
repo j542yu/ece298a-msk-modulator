@@ -116,4 +116,4 @@ C {code_shown.sym} 430 -790 0 0 {name=POWER only_toplevel=false value=".option w
 "
 spice_ignore=false}
 C {lab_pin.sym} 1150 -90 0 0 {name=p1 sig_type=std_logic lab=VAPWR}
-C {code_shown.sym} 60 -880 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_5_3_stimuli.spice"}
+C {code_shown.sym} 60 -880 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_stimuli.spice"}

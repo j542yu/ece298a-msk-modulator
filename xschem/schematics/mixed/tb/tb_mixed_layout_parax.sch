@@ -40,7 +40,7 @@ C {launcher.sym} 740 -70 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_layout_parax.raw tran"
 }
-C {code_shown.sym} 890 -140 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_5_3_stimuli.spice"}
+C {code_shown.sym} 890 -140 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_stimuli.spice"}
 C {devices/code_shown.sym} 880 -530 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="

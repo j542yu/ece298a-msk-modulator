@@ -82,7 +82,7 @@ C {code_shown.sym} 940 -390 0 0 {name=SIM only_toplevel=false value=".option wnf
     write tb_modulator_parax.raw
 .endc
 "}
-C {code_shown.sym} 940 -230 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_5_3_stimuli.spice"}
+C {code_shown.sym} 940 -230 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_stimuli.spice"}
 C {gnd.sym} 390 -1070 0 0 {name=l2 lab=GND}
 C {code_shown.sym} 920 -890 0 0 {name=IDEAL_DAC only_toplevel=false value=".model ideal_dac_bridge dac_bridge(out_low=0 out_high=3.3)
 

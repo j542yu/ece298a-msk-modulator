@@ -116,6 +116,8 @@ The DC voltage transfer characteristic was verified in `tb_buffer_dc.sch` and th
 To provide the bias for the buffer, a voltage divider was chosen for simplicity. A bias of 3.3/2 = 1.65V is required since no negative rail is available on TinyTapeout. To balance simplicity and power dissipation, the resistor value is 50 kOhm. 
 The static power (idle) is  4.53 mW. [to add info on power dissipation with full scale sinusoid injected.]
 
+[to talk about analog pin usage]
+
 #### Requirements
 The main requirement is that the IF waveform does not get distorted. At the highest frequency of 50 MHz with a f_if/f_s ratio of 0.2, the highest sinusoidal frequency is 0.2*50 + 6.25/4 = 11.5625 MHz. Consequently, the hard requirements are
 * Slew rate: Since the buffer output range is 0.55 - 2.75 V (so Vpp = 2.2 V), a full scale 11.5625 MHz requires a slew rate >= 80 V/us
@@ -128,6 +130,9 @@ The main requirement is that the IF waveform does not get distorted. At the high
 
 #### Sim Results
 See `xschem/simulation/results/mc_buffer_all.md`
+
+Summary:
+[to add summary table with requirements and what sim + parax specs are]
 
 #### Layout Considerations
 
@@ -142,6 +147,8 @@ The stimulus for the digital logic is obtained by converting the VCD waveforms o
 
 Simulation screenshot from `tb_mixed_rtl.sch` for f_if/f_s = 5 MHz, with the ramp preceding modulated data: (Note `out` is the digital output so it can be overlayed with the analog waveform)
 ![tb_mixed_rtl sim screenshot](../xschem/simulation/results/tb_mixed_rtl.png)
+
+[to add sim data for other f_if/f_s configs]
 
 See `validation/README.md` for how the mixed simulation results are demodulated using a Python model to verify accuracy.
 
@@ -186,5 +193,7 @@ We initially planned for the buffer to be off-chip since we thought we would not
 #### Scripts
 AI was used to generate the scripts for the corners + Monte Carlo simulations, and corresponding plots. Additionally, AI was used to generate the MSK demodulation script that validates the mixed signal behaviour can be correctly demodulated.
 There was some AI support in generating the Python golden model, in particular with generating the ideal MSK waveform and overlaying different waveforms to compare the effect of changing bit widths, but the specs and design decisions were determined by us.
+
+[where did the corners scripts go how did they disappear after I cleaned up the files lol?? Need to get those back]
 
 AI was not used to write the Verilog RTL.
