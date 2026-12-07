@@ -244,6 +244,7 @@ if __name__ == "__main__":
         # analog waveform to easily see the select IF
         "if_sel[0]": ("tb.user_project.if_sel[1:0]", 0),
         "if_sel[1]": ("tb.user_project.if_sel[1:0]", 1),
+        "in_sync": ("tb.user_project.in_sync", None),
 
         "analog_test": ("tb.analog_test", None),
         "output_valid": ("tb.output_valid", None),
