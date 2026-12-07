@@ -42,7 +42,7 @@ Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nfet_03v3 and nfet_03v3 are equivalent.
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_932AWZ in circuit dac_sub_r2r (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_932AWZ in circuit dac_sub_r2r (0)(1 instance)
 
 Class dac_sub_r2r (0):  Merged 3 series devices.
 Class dac_sub_r2r (0):  Merged 1 parallel devices.
@@ -142,8 +142,8 @@ Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nfet_05v0 and nfet_05v0 are equivalent.
-Flattening unmatched subcell mag_generated_cells/nfet_03v3_8PLMMP in circuit dac_switch_inv_14_4 (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_LVWE58 in circuit dac_switch_inv_14_4 (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_8PLMMP in circuit dac_switch_inv_14_4 (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_LVWE58 in circuit dac_switch_inv_14_4 (0)(1 instance)
 
 Class dac_switch_inv_14_4 (0):  Merged 7 parallel devices.
 Subcircuit summary:
@@ -166,8 +166,8 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes dac_switch_inv_14_4 and dac_switch_inv_14_4 are equivalent.
-Flattening unmatched subcell mag_generated_cells/nfet_03v3_8BLMMP in circuit dac_switch_inv_28_8 (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_LVQE58 in circuit dac_switch_inv_28_8 (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_8BLMMP in circuit dac_switch_inv_28_8 (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_LVQE58 in circuit dac_switch_inv_28_8 (0)(1 instance)
 
 Class dac_switch_inv_28_8 (0):  Merged 7 parallel devices.
 Subcircuit summary:
@@ -190,8 +190,8 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists for dac_switch_inv_28_8 and dac_switch_inv_28_8 altered to match.
 Device classes dac_switch_inv_28_8 and dac_switch_inv_28_8 are equivalent.
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_GG55YP in circuit dac_switch_inv_56_16 (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/nfet_03v3_8BL9PP in circuit dac_switch_inv_56_16 (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_GG55YP in circuit dac_switch_inv_56_16 (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_8BL9PP in circuit dac_switch_inv_56_16 (0)(1 instance)
 
 Class dac_switch_inv_56_16 (0):  Merged 16 parallel devices.
 Subcircuit summary:
@@ -2619,41 +2619,41 @@ VGND                                       |VGND
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes tt_um_modulator and tt_um_modulator are equivalent.
-Flattening unmatched subcell subcells/top in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell top in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell dac_5_3_switch in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell dac_5_3 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_93PAWZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_LP5GLD in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_93PAWZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_LP5GLD in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell dac_therm_3_bits in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell dac_sub_therm1 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_932AWZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_932AWZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell dac_sub_therm2 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_9KEAWZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_9KEAWZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell dac_r2r_5_bits in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell buffer in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell momcap_1p5 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_8PFVHA in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_8PFVHA in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell momcap_3p0 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_8WFFNK in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_9MK4VZ in circuit tt_um_ece298a_msk_modulator (0)(2 instances)
+Flattening unmatched subcell ppolyf_u_1k_8WFFNK in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_9MK4VZ in circuit tt_um_ece298a_msk_modulator (0)(2 instances)
 Flattening unmatched subcell op_amp in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell momcap_1p5 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_XZJMVZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_XZJMVZ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell m8 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_LVU2Y7 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/ppolyf_u_1k_GPRG7D in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_LVU2Y7 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell ppolyf_u_1k_GPRG7D in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell m6 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/nfet_03v3_XPLHKA in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_XPLHKA in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell mirror_pair in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/nfet_03v3_8F9Z4P in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell nfet_03v3_8F9Z4P in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell m7 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_GG5KCQ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_GG5KCQ in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell m5 in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_GG5K2Q in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_GG5K2Q in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell diff_pair in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_FG5JXA in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
+Flattening unmatched subcell pfet_03v3_FG5JXA in circuit tt_um_ece298a_msk_modulator (0)(1 instance)
 Flattening unmatched subcell diff_pair_sub in circuit tt_um_ece298a_msk_modulator (0)(4 instances)
-Flattening unmatched subcell mag_generated_cells/pfet_03v3_LV2LQ7 in circuit tt_um_ece298a_msk_modulator (0)(4 instances)
+Flattening unmatched subcell pfet_03v3_LV2LQ7 in circuit tt_um_ece298a_msk_modulator (0)(4 instances)
 Flattening unmatched subcell buffer_no_cap in circuit top_lvs (1)(1 instance)
 Flattening unmatched subcell op_amp_no_cap in circuit top_lvs (1)(1 instance)
 Flattening unmatched subcell dac_with_switch in circuit top_lvs (1)(1 instance)
