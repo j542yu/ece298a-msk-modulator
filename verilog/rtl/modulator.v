@@ -12,9 +12,14 @@ module tt_um_modulator (
   output wire [6:0] T,
 
   output wire output_valid
+
+  `ifdef DEBUG
+  ,
+  output reg [1:0] if_sel
+  `endif
 );
 
-wire [15:0] IF_OFFSET;
+wire [15:0] if_offset;
 reg [15:0] phase;
 wire [7:0] cos_out;
 reg [7:0] ramp;
@@ -26,7 +31,10 @@ reg in_meta, in_sync;
 reg enable_meta, enable_sync;
 reg analog_meta, analog_sync;
 reg [1:0] if_meta, if_sync;
+
+`ifndef DEBUG
 reg [1:0] if_sel; // glitch-free copy of if_sync b/c two bits (see below)
+`endif
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
@@ -56,21 +64,18 @@ always @(posedge clk or negedge rst_n) begin
     if_sync <= if_meta;
 
     /* 
-      if_select is a 2-bit bus synchronized bit by bit, so when it changes
-      the two bits can resolve one cycle apart and if_sync can hold a mixed
-      (wrong) code for one cycle. Only accept if_sync once it matches if_meta,
-      i.e. the bus has looked the same for two samples in a row. A mixed code
-      never satisfies this, so if_sel goes straight from old to new code.
+      Prevent situation where 2 bits resolve one cycle apart by
+      checking that the past two cycles have the same value
       Cost: one extra cycle on the if_select path only (3 cycles total),
-      data_in path unaffected. 
+      data_in path unaffected
     */
     if (if_meta == if_sync) if_sel <= if_sync;
   end
 end
 
 /*
-  Corresponds to 0.05, 0.1, 0.15, and 0.2 so for 50 MHz,
-  this is 2.5 MHz, 5 MHz, 7.5 MHz, 10 MHz
+  Corresponds to 0.075, 0.1, 0.125, and 0.15 so for 50 MHz,
+  this is 3.75, 5, 6.25, 7.5 MHz
 
   For how this is mapped to an integer code, see:
   msk_model_py/ModulationParams.py
@@ -91,13 +96,16 @@ end
         2 * math.pi * params.f_if_f_s
     )
 
-    print(f"For f_if/f_s == {params.f_if_f_s}, IF_OFFSET == {hex(rad_to_address(if_increment_rad, params))}")
+    print(f"For f_if/f_s == {params.f_if_f_s}, if_offset == {hex(rad_to_address(if_increment_rad, params))}")
 */
-assign IF_OFFSET =
-  (16'h0CCD & {16{(if_sel == 2'b00)}}) | (16'h199A & {16{(if_sel == 2'b01)}}) |
-  (16'h2666 & {16{(if_sel == 2'b10)}}) | (16'h3333 & {16{(if_sel == 2'b11)}});
+assign if_offset =
+  (16'h1333 & {16{(if_sel == 2'b00)}}) | (16'h199A & {16{(if_sel == 2'b01)}}) |
+  (16'h2000 & {16{(if_sel == 2'b10)}}) | (16'h2666 & {16{(if_sel == 2'b11)}});
 
 cos_lut lut (.angle_in(phase[15:8]), .cos(cos_out));
+
+  // integer code of pi / (2*m) where m = 16 samples / symbol
+parameter MSK_OFFSET = 16'h0400;
 
 // Phase accumulator
 always @(posedge clk or negedge rst_n) begin
@@ -105,11 +113,10 @@ always @(posedge clk or negedge rst_n) begin
     phase <= 16'h8000;
     ramp <= 8'b0;
   end else if (enable_sync && !analog_sync) begin
-    // 0x800 is the integer code of pi / (2*m) where m = 8 samples / symbol
     if (in_sync) begin
-      phase <= phase + IF_OFFSET + 16'h0800;
+      phase <= phase + if_offset + MSK_OFFSET;
     end else begin
-      phase <= phase + IF_OFFSET - 16'h0800;
+      phase <= phase + if_offset - MSK_OFFSET;
     end
   end else if (analog_sync) begin
     ramp <= ramp + 8'd1;

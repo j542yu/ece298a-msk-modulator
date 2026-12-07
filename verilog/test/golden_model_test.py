@@ -86,42 +86,6 @@ async def start_and_reset(dut, model, params, if_select):
     # Release reset, but keep modulator disabled
     await step(dut, model, 0, 0, if_select, rst_n=1)
 
-"""
-@cocotb.test(skip=False)
-async def generate_spice_stimuli:
-    # Cycle through the different IF options with a short duration
-    # for each to be more suitable for SPICE simulation since those
-    # take a long time (see `xschem/simulation/stimuli/vcd_to_pwl.py`
-    # for how the VCD is converted to PWL to use in SPICE)
-    params = ModulationParams(
-        n=8,
-        k=8,
-        j=8,
-        m=8,
-
-        f_s=50_000_000,
-
-        seed=20061128,
-    )
-
-    dut._log.info(
-        f"Starting Golden Model Test for: \n"
-        f"    if_select == {if_select} "
-        f"(f_if/f_s == {IF_SELECT_RATIOS[if_select]}, "
-        f"f_if == {IF_SELECT_RATIOS[if_select] * params.f_s / 1e6} MHz)\n"
-        f"    Sampling freq (f_s) == {params.f_s/1e6} MHz\n"
-        f"    LUT output width == {params.n} bits\n"
-        f"    LUT input (address) width == {params.k} bits\n"
-        f"    Accumulator width == {params.k} + {params.j} bits\n"
-        f"    Samples / symbol == {params.m}\n"
-        f"    Seed for pseudorandom input bit stream: {params.seed}\n"
-    )
-
-    model = MSKGoldenModel(params)
-    await start_and_reset(dut, model, params, if_select)
-"""
-
-
 # @cocotb.test(skip=True)
 @cocotb.parametrize(if_select=[3, 2, 1, 0])
 async def msk_golden_model_test(dut, if_select):
@@ -130,7 +94,7 @@ async def msk_golden_model_test(dut, if_select):
         n=8,
         k=8,
         j=8,
-        m=8,
+        m=16,
 
         f_s=50_000_000,
         num_bits = 10,
@@ -204,7 +168,7 @@ async def if_select_midrun_change_test(dut):
         n=8,
         k=8,
         j=8,
-        m=8,
+        m=16,
 
         f_s=50_000_000,
 

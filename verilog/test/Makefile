@@ -9,6 +9,11 @@ SRC_DIR = $(PWD)/../rtl
 PROJECT_SOURCES = modulator.v cos_lut.v
 GL_NETLIST_NAME = tt_um_modulator.pnl.v
 
+# For seeing if_sel[1:0] signals
+ifeq ($(DEBUG),yes)
+    COMPILE_ARGS += -DDEBUG
+endif
+
 ifneq ($(GATES),yes)
 
 # RTL simulation:

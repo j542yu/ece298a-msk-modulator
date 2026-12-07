@@ -61,143 +61,206 @@ def plot_quantized_cosines(n_values, k_values):
     fig.tight_layout()
     plt.show()
 
+
 def plot_msk_if_sweep(
     base_params,
     configurations,
     num_symbols_to_plot=12,
+    oversample=16,
 ):
     """
-    Overlay the ideal MSK waveform and modulator outputs for
-    multiple n, k, j configurations.
+    Overlay ideal MSK waveforms and LUT-based modulator outputs
+    for multiple configurations.
 
-    The same input symbols and timing parameters are used for
-    every configuration.
+    Each configuration gets its own:
+      - m (samples per symbol)
+      - f_if_f_s (normalized IF frequency)
+      - ideal reference waveform
+      - input bit timing
 
-    Args:
-        base_params: Base ModulationParams instance.
-        configurations: List of dictionaries, each containing
-            n, k, and j.
-        num_symbols_to_plot: Number of symbols to display.
+    All configurations use the same input symbol sequence.
     """
-    # Generate one common input sequence for every configuration.
+
+    # Generate one common input sequence.
     symbols = generate_symbols(
         base_params.num_bits,
         base_params.seed,
     )
 
-    # Create a shared ideal MSK reference waveform.
-    ideal = ideal_msk_waveform_oversampled(
-        symbols,
-        base_params,
-        oversample=16,
+    num_symbols = min(
+        num_symbols_to_plot,
+        len(symbols),
     )
 
-    # Time axis for the ideal waveform, in microseconds.
-    ideal_time = (
-        np.arange(len(ideal))
-        / (16 * base_params.f_s)
-        * 1e6
-    )
-
-    # Time axis for the actual modulator outputs.
-    sample_time = (
-        np.arange(len(symbols) * base_params.m)
-        / base_params.f_s
-        * 1e6
-    )
-
-    # Limit all plots to the same number of symbols.
-    num_samples = min(
-        len(sample_time),
-        num_symbols_to_plot * base_params.m,
-    )
-
-    num_ideal_points = num_samples * 16
+    shown_symbols = symbols[:num_symbols]
 
     fig, (ax1, ax2) = plt.subplots(
         2,
         1,
-        figsize=(14, 8),
+        figsize=(14, 9),
         sharex=True,
-        gridspec_kw={"height_ratios": [3, 1]},
+        gridspec_kw={"height_ratios": [3, 1.5]},
     )
 
-    # Plot the ideal MSK waveform.
-    ax1.plot(
-        ideal_time[:num_ideal_points],
-        ideal[:num_ideal_points],
-        "k--",
-        linewidth=2,
-        label="Ideal MSK",
-    )
+    # Give each configuration its own row in the bit plot.
+    row_spacing = 2.5
 
-    # Overlay the modulator output for each configuration.
-    for config in configurations:
-        # Keep timing and input settings fixed.
+    for i, config in enumerate(configurations):
+
+        # Construct parameters for this configuration.
         params = ModulationParams(
             n=config["n"],
             k=config["k"],
             j=config["j"],
-            m=base_params.m,
+            m=config["m"],
             num_bits=base_params.num_bits,
             seed=base_params.seed,
             f_s=base_params.f_s,
-            f_if_f_s=base_params.f_if_f_s,
+            f_if_f_s=config["f_if_f_s"],
         )
 
-        # Generate the actual LUT-based modulator output.
+        label = (
+            f"m={params.m}, "
+            f"f_if/f_s={params.f_if_f_s}"
+        )
+
+        # --------------------------------------------------
+        # Generate ideal waveform for THIS configuration.
+        # --------------------------------------------------
+
+        ideal = ideal_msk_waveform_oversampled(
+            symbols,
+            params,
+            oversample=oversample,
+        )
+
+        ideal_time = (
+            np.arange(len(ideal))
+            / (oversample * params.f_s)
+            * 1e6
+        )
+
+        num_samples = num_symbols * params.m
+        num_ideal_points = num_samples * oversample
+
+        # --------------------------------------------------
+        # Generate actual LUT-based modulator output.
+        # --------------------------------------------------
+
         _, _, output = modulate_msk(symbols, params)
 
-        # Convert DAC codes to normalized amplitudes [-1, +1].
         waveform = np.asarray(
             lut_logic.decode_lut(output, params.n)
         )
 
-        ax1.step(
+        sample_time = (
+            np.arange(len(waveform))
+            / params.f_s
+            * 1e6
+        )
+
+        # --------------------------------------------------
+        # Plot actual waveform.
+        # --------------------------------------------------
+
+        actual_line, = ax1.step(
             sample_time[:num_samples],
             waveform[:num_samples],
             where="post",
             linewidth=1.3,
             alpha=0.85,
-            label=f"n={params.n}, k={params.k}, j={params.j}",
+            label=f"Actual: {label}",
         )
 
-    # Plot the input symbols in the lower panel.
-    shown_symbols = symbols[:num_symbols_to_plot]
-    bit_times = (
-        np.arange(len(shown_symbols) + 1)
-        * base_params.m
-        / base_params.f_s
-        * 1e6
-    )
+        # --------------------------------------------------
+        # Plot corresponding ideal waveform.
+        # Use the same color as the actual waveform.
+        # --------------------------------------------------
 
-    ax2.step(
-        bit_times[:-1],
-        shown_symbols,
-        where="post",
-        color="tab:blue",
-        linewidth=1.8,
-        label="Input symbols",
-    )
+        ax1.plot(
+            ideal_time[:num_ideal_points],
+            ideal[:num_ideal_points],
+            linestyle="--",
+            linewidth=1.5,
+            color=actual_line.get_color(),
+            alpha=0.8,
+            label=f"Ideal: {label}",
+        )
 
-    ax2.set_yticks([0, 1])
-    ax2.set_ylim(-0.2, 1.2)
-    ax2.set_ylabel("Bit")
-    ax2.set_xlabel("Time (µs)")
-    ax2.set_title("Transmitted Data")
-    ax2.grid(True, alpha=0.3)
+        # --------------------------------------------------
+        # Plot input bits using THIS configuration's timing.
+        # --------------------------------------------------
 
-    # Configure the overlaid waveform plot.
+        offset = i * row_spacing
+
+        bit_times = (
+            np.arange(num_symbols + 1)
+            * params.m
+            / params.f_s
+            * 1e6
+        )
+
+        bit_values = shown_symbols + offset
+
+        # Repeat the final bit to extend the step to its boundary.
+        bit_values = np.append(
+            bit_values,
+            bit_values[-1],
+        )
+
+        ax2.step(
+            bit_times,
+            bit_values,
+            where="post",
+            linewidth=1.8,
+            color=actual_line.get_color(),
+        )
+
+        # Label each row with its configuration.
+        ax2.set_yticks(
+            list(ax2.get_yticks()) + [offset + 0.5]
+        )
+
+    # ------------------------------------------------------
+    # Configure waveform plot.
+    # ------------------------------------------------------
+
     ax1.set_ylabel("Normalized amplitude")
     ax1.set_title("Ideal MSK vs. Modulator Outputs")
     ax1.grid(True, alpha=0.3)
+    ax1.legend(ncol=2, fontsize=9)
 
-    ax1.legend()
-    # Allow waveform configurations to be toggled via the legend.
     make_legend_interactive(fig, ax1)
+
+    # ------------------------------------------------------
+    # Configure input bit plot.
+    # ------------------------------------------------------
+
+    ax2.set_ylabel("Input bits")
+
+    ax2.set_xlabel("Time (µs)")
+    ax2.set_title("Transmitted Data (per configuration)")
+
+    ax2.set_yticks([
+        i * row_spacing + 0.5
+        for i in range(len(configurations))
+    ])
+
+    ax2.set_yticklabels([
+        f"m={c['m']}, IF/Fs={c['f_if_f_s']}"
+        for c in configurations
+    ])
+
+    ax2.set_ylim(
+        -0.5,
+        (len(configurations) - 1) * row_spacing + 1.5,
+    )
+
+    ax2.grid(True, alpha=0.3)
 
     fig.tight_layout()
     plt.show()
+
 
 def make_legend_interactive(fig, ax):
     legend = ax.get_legend()

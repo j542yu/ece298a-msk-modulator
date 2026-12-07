@@ -53,7 +53,7 @@ class ModulationParams:
     n: int = 8
     k: int = 8
     j: int = 8
-    m: int = 8
+    m: int = 16
 
     # Signal
     num_bits: int = 10000
@@ -78,8 +78,8 @@ class ModulationParams:
 
     Together, f_s/(4 * m) < f_if < f_s/2 - f_s/(4 * m)
 
-    For f_s = 50 MHz
-    1_562_500 Hz < f_if < 23_437_500 Hz
+    For f_s = 50 MHz and m = 20,
+    625_000 Hz < f_if < 24_375_000
 
     https://en.wikipedia.org/wiki/Intermediate_frequency
     Since a higher IF means less samples per carrier cycle, that makes the

@@ -24,6 +24,10 @@ module tb ();
   reg output_valid;
   reg [1:0] if_select;
 
+  `ifdef DEBUG
+  reg [1:0] if_sel;
+  `endif
+
   `ifdef GL_TEST
     wire VPWR = 1'b1;
     wire VGND = 1'b0;
@@ -49,6 +53,11 @@ module tb ();
     .T(T),
 
     .output_valid(output_valid)
+
+    `ifdef DEBUG
+    ,
+    .if_sel(if_sel)
+    `endif
   );
 
 endmodule

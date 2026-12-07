@@ -4,8 +4,8 @@ from modulate_if import *
 from ModulationParams import *
 
 # if_select code -> f_if/f_s. Must match IF_OFFSET in tt_um_modulator.v
-# (0x0CCD, 0x199A, 0x2666, 0x3333 for k + j = 16)
-IF_SELECT_RATIOS = {0: 0.05, 1: 0.1, 2: 0.15, 3: 0.2}
+# (0x1333, 0x199A, 0x2000, 0x2666 for k + j = 16)
+IF_SELECT_RATIOS = {0: 0.075, 1: 0.1, 2: 0.125, 3: 0.15}
 
 class MSKGoldenModel:
 
