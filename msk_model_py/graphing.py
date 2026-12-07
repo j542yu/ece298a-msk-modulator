@@ -192,6 +192,7 @@ def plot_msk_if_sweep(
     ax1.set_title("Ideal MSK vs. Modulator Outputs")
     ax1.grid(True, alpha=0.3)
 
+    ax1.legend()
     # Allow waveform configurations to be toggled via the legend.
     make_legend_interactive(fig, ax1)
 

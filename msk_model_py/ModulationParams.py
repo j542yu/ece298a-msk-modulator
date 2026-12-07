@@ -56,7 +56,7 @@ class ModulationParams:
     m: int = 8
 
     # Signal
-    num_bits: int = 1000
+    num_bits: int = 10000
     seed: int = 10086 # for generating bitstream
 
     # Sampling rate (bottle-necked by accumulator speed?)
@@ -86,4 +86,4 @@ class ModulationParams:
     output waveform more distorted. Thus, pick something low.
     """
     f_if_f_s: float = 0.1 # f_if/f_s ratio
-    f_if: float = f_if_f_s # Hz
+    f_if: float = f_if_f_s*f_s # Hz

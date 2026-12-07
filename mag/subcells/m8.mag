@@ -106,7 +106,7 @@ use 1_3_conn_16u  1_3_conn_16u_40
 timestamp 1796492543
 transform -1 0 1007 0 -1 3700
 box 831 -40 907 3300
-use mag_generated_cells/pfet_03v3_LVU2Y7  pfet_03v3_LVU2Y7_0
+use pfet_03v3_LVU2Y7  pfet_03v3_LVU2Y7_0 ../mag_generated_cells
 timestamp 1796492543
 transform -1 0 626 0 -1 1790
 box -686 -2010 686 2010

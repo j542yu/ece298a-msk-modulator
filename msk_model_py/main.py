@@ -1,13 +1,11 @@
 from ModulationParams import ModulationParams
 from graphing import plot_msk_if_sweep
 from modulate_if import rad_to_address
-from lut_logic import address_to_rad
 
 import math
 
-params = ModulationParams()
+params = ModulationParams(f_if_f_s=0.22)
 
-"""
 configurations = [
     {"n": 8, "k": 8, "j": 0},
     {"n": 8, "k": 8, "j": 4},
@@ -20,7 +18,6 @@ plot_msk_if_sweep(
     configurations=configurations,
     num_symbols_to_plot=50,
 )
-"""
 
 # To determine phase addition from IF:
 params = ModulationParams(
@@ -30,7 +27,7 @@ params = ModulationParams(
     m=8,
 
     f_s=50_000_000,
-    f_if_f_s=0.2,
+    f_if_f_s=0.6,
 )
 
 if_increment_rad = (

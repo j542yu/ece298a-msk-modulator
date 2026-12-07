@@ -115,7 +115,7 @@ rect 17686 0 17986 100
 rect 22054 0 22354 100
 rect 26422 0 26740 130
 rect 30790 0 31090 100
-use subcells/top  top_0 subcells
+use top  top_0 subcells
 timestamp 1796604696
 transform 1 0 35 0 1 5
 box 45 -5 32040 32531

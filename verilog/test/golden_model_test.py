@@ -87,7 +87,7 @@ async def start_and_reset(dut, model, params, if_select):
     await step(dut, model, 0, 0, if_select, rst_n=1)
 
 @cocotb.test()
-@cocotb.parametrize(if_select=[0, 1, 2, 3])
+@cocotb.parametrize(if_select=[3, 2, 1, 0])
 async def msk_golden_model_test(dut, if_select):
     # IF now comes from if_select through the golden model
     # (bypassing params.f_is_f_s)

@@ -1258,11 +1258,11 @@ use dac_therm_3_bits  dac_therm_3_bits_0
 timestamp 1796492543
 transform 1 0 18846 0 1 119
 box -4000 0 2640 9172
-use mag_generated_cells/ppolyf_u_1k_93PAWZ  ppolyf_u_1k_93PAWZ_0
+use ppolyf_u_1k_93PAWZ  ppolyf_u_1k_93PAWZ_0 ../mag_generated_cells
 timestamp 1796492543
 transform 1 0 -554 0 1 4528
 box -440 -4122 440 4122
-use mag_generated_cells/ppolyf_u_1k_LP5GLD  ppolyf_u_1k_LP5GLD_0
+use ppolyf_u_1k_LP5GLD  ppolyf_u_1k_LP5GLD_0 ../mag_generated_cells
 timestamp 1796492543
 transform 1 0 10246 0 1 4528
 box -11956 -4358 11956 4358

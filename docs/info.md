@@ -17,4 +17,7 @@ See `testplan.md` for more details.
 
 ## External hardware
 
+Oscilloscope + probe
+TinyTapeout demo board
+
 See `testplan.md` for more details.

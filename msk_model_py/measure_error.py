@@ -67,7 +67,7 @@ def ideal_msk_waveform_oversampled(symbols, params, oversample=16):
     # Calculate the ideal phase increment during each original
     # sample interval, including the IF carrier contribution.
     phase_increment = (
-        2 * np.pi * params.f_if / params.f_s
+        2 * np.pi * params.f_if_f_s
         + (2 * symbol_samples - 1) * np.pi / (2 * params.m)
     )
 
