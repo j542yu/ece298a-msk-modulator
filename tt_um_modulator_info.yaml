@@ -14,18 +14,5 @@ project:
     - "../verilog/rtl/cos_lut.v"
 
 pinout:
-  B[0]: ""
-  B[1]: ""
-  B[2]: ""
-  B[3]: ""
-  B[4]: ""
-  T[0]: ""
-  T[1]: ""
-  T[2]: ""
-  T[3]: ""
-  T[4]: ""
-  T[5]: ""
-  T[6]: ""
-  output_valid: ""
 
 yaml_version: 6

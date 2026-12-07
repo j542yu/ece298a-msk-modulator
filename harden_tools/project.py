@@ -38,6 +38,8 @@ PINOUT_KEYS = [
     "T[4]",
     "T[5]",
     "T[6]",
+    "if_select[0]",
+    "if_select[1]",
 ]
 
 SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))

@@ -1,36 +1,45 @@
 # Design Document
 
-Our design consists of two parts, the modulator, which is implemented digitally with Verilog, and the digital to analog converter (DAC) with buffer.
+Our design is essentially a direct digital synthesizer (DDS), specifically to perform minimum shift keying modulation. For more information, see this [Wikipedia](https://en.wikipedia.org/wiki/Direct_digital_synthesis) page.
+
+It consists of two parts: the modulator (NCO), which is implemented digitally with Verilog, and the digital to analog converter (DAC) with a buffer. 
 
 ## Digital Component (MSK Modulator)
-### Final System Block Diagram
+### Digital System Block Diagram
 ![block_diagram_revised.png](block_diagram_revised.png)
 Changes from proposal:
 - Two stage flip flop synchronizer has been added to inputs to protect against metastability
-- Output format has changed to 7 bit thermometer and 5 bit binary
+- Output format has changed to 7 bit thermometer and 5 bit binary to interface with the DAC
 - The option to output a ramp waveform was included for testing the DAC
 
 ### How it Works
-The modulator itself is essentially a numerically controlled oscillator, creating a waveform based on the input bits.
+The modulator itself is essentially a numerically controlled oscillator, where:
 
-In minimum shift keying, each input bit causes a phase shift of $\pm\frac{\pi}{2}$, depending on if it is a $0$ or $1$. Since our system takes 8 samples per second, each sample causes a phase shift of $\pm\frac{\pi}{16}$. 
+1. Bit stream decides whether we increment or decrement pi/2 in phase
+    1. This is the FTW or frequency tuning word. In MSK, each input bit causes a phase shift of $\pm\frac{\pi}{2}$, depending on if it is a $0$ or $1$. Since our system takes 8 samples per second, each sample causes a phase shift of $\pm\frac{\pi}{16}$. 
+2. Use an accumulator to add the change in phase to the current phase
+    1. This will overflow but it’s actually harmless since phase will wrap around every 2pi anyways
+3. Feed this phase into a look-up table (LUT) to determine the appropriate I, Q value for the sinusoid
+    1. In our design we omit the DAC
+    2. To reduce the LUT area, we can truncate the output from the accumulator since the bit width of the LUT address directly affects its size
 
-#### *Cosine Lookup Table*
-A cosine lookup table was implemented to translate the phases into a sinusoidal waveform.
-To convert phases to a value, we divided $2\pi$ by $2^{8}$, allowing for any 8 bit binary number to point to an angle between $0$ and $2\pi$.
-During the phase accumulation phase, this is extended to 16 bits, with the extra 8 bits reducing the effect of  cumulative rounding errors.
+See `msk_model_py/ModulationParams.py` for more details on how the mapping to integer codes was done, and bit widths of the signal between each sub-block.
 
-For the lookup table output, we took the cosines of the input value and translated it to binary by adding $1$ and dividing by $2$ to make the output range $[0, 1]$. We then multiplied this value by $255$ so that we could encode it as an 8 bit binary number.
+[talk about how Python model was used to decide the bit widths]
+[to add screenshot (with visible legend LOL, not sure how that disappeared) of graph comparing various bit width choices]
 
-#### *Intermediate Frequency Offset*
-We require the output to be at an intermediate frequency that can be used by other ICs. So at every phase shift, there is also an extra offset added on to transfer the output to the desired frequency, which is calculated using the ratio between the intermediate frequency and sampling frequency.
+#### *Intermediate Frequency*
+The output is mixed to some intermediate frequency (IF) instead of baseband. The two reasons for this are:
 
-Since angular frequency can be considered as the rate of change of phase, we can calculate the phase offset required to get to the intermediate frequency by multiplying the angular frequency with the sampling period ($2\pi\frac{f_{intermediate}}{f_{sample}}$), and then translating that to a 16 bit number to be used in the phase accumulator by multiplying by $\frac{2^{16}}{2\pi}$.
+* Baseband would require outputting I/Q data in order to properly demodulate the signal, which requires 2x the hardware for the DAC. If only the I-part is outputted, the two frequencies resulting from 0 and 1 would appear identical because they would be symmetric about f = 0, and thus the signal cannot be demodulated. Mixing to some higher frequencies allows output signal to have a faster and slower frequency corresponding to 1 and 0 bits. 
+*  We cannot directly mix to a very high frequency since the TinyTapeout clock is limited to 50 MHz and we need sufficient samples per symbol to properly construct the sinusoid, so the carrier frequency of the output needs to be much lower. Thus, we define our project scope to output at an intermediate frequency which can than be fed to external ICs for front-end RF amplification
 
-The design also includes the ability to select the intermediate frequency as a fraction of the sampling frequency, to give it a bit more flexibility.
+So for every phase shift, there is also an extra offset added on to mix the output to the desired IF, which is calculated using some selectable ratio (through `if_select`) between the intermediate frequency and sampling frequency. Thus, by adjusting the clock frequency, the desired output IF can be achieved.
+
+Since angular frequency is the rate of change of phase, we can calculate the phase offset required to get to the intermediate frequency by multiplying the angular frequency with the sampling period ($2\pi\frac{f_{if}}{f_{s}}$), and then translating that to a 16 bit number to be used in the phase accumulator by multiplying by $\frac{2^{16}}{2\pi}$. See the comments in `verilog/rtl/modulator.v` for more details.
 
 #### *Analog Integration and Testing*
-Since the DAC takes in a 7 bit thermometer + 5 bit binary code value, some combinational logic was required to do the conversion. This conversion is clocked to ensure all the output bits change at the same time to avoid issues with the DAC output.
+Since the DAC takes in a 7 bit thermometer + 5 bit binary code value, some combinational logic was required to do the conversion. This conversion is clocked with a register at the output to ensure all the output bits change at the same time.
 
 In order to test the DAC on its own, the digital component can also output a ramp waveform if the analog testing mode is selected.
 
@@ -50,11 +59,11 @@ See `harden_tools/README.md` for more details.
 | --- | --- |
 | **Clock/Sampling Frequency** | 50 MHz |
 | **Modulator Input** | Serial 1 bit binary |
-| **Modulator Output** | 7 bit thermometer code (unary) and 5 bit binary |
+| **Modulator Output** | 7 bit thermometer code and 5 bit binary |
 | **Sample rate** | 8 samples per symbol |
 | **Modulator Latency** | 4 clock cycles |
-| **Output Waveform Intermediate Frequencies** | 0.05, 0.1, 0.15, and 0.2 times clock speed <br> i.e. 2.5 MHz, 5 MHz, 7.5 MHz, 10 MHz |
-<!-- | **Symbol rate** | 6.25 Mbps? | -->
+| **Output Waveform Intermediate Frequencies** | 0.05, 0.1, 0.15, and 0.2 times clock speed <br> i.e., 2.5 MHz, 5 MHz, 7.5 MHz, 10 MHz |
+| **Max Symbol Rate** | 6.25 Mbps at 50 MHz clock freq |
 
 ## Analog Component (DAC)
 ### DAC
@@ -101,10 +110,17 @@ The DC voltage transfer characteristic was verified in `tb_buffer_dc.sch` and th
 
 #### Layout Considerations
 
-#### Use of AI
-Note that we initially planned for the buffer to be off-chip since we thought we would not have sufficient space on the chip. However, after figuring out layout and mixed simulation for the digital + DAC + switches, we still had a week left and plenty of space on the chip, so a last-minute decision was made to add the buffer. While we did set up the sweeps and test benches, Claude helped us size the transistors due to the time constraint and ECE 240 gave us the background knowledge to understand the theory.
+## Mixed
 
-### Sources:
+Simulation of the analog portion, and the mixed signal simulation, is in the `xschem/schematics/mixed/` directory. Since simulating the digital portion with parasitics sigificantly increases the simulation time, the digital portion is represented just compiled Verilog in `tb_mixed_rtl.sch` and by its no parasitics SPICE extraction (slightly more accurate than directly using RTL logic) in `tb_mixed_layout_parax.sch`. The analog portion has parasitics extracted (see `mag/mom_cap/README.md` for notes on the MOM capacitors parasitic extraction).
+
+See `validation/README.md` for how the mixed simulation results are demodulated using a Python model to verify accuracy.
+
+## References:
+[to convert to IEEE format later?]
+https://en.wikipedia.org/wiki/Direct_digital_synthesis 
+https://www.analog.com/en/resources/analog-dialogue/articles/fsk-psk-modulator-uses-multichannel-dds.html
+* Talks about using direct digital synthesizer (DDS) for zero-crossing FSK/PSK modulation which isn't directly relevant to us, but it describes how a DDS works which is essentially our digital design
 https://www.seas.ucla.edu/brweb/papers/Journals/BRWinter18DAC.pdf
 * This is for current-steering DACs which is different than what is used here, but it was helpful for understanding the benefits of thermometer encoding, and balancing the space-error tradeoff by having LSBs be binary encoded and MSBs be thermometer encoded. 
 https://iopscience.iop.org/article/10.1088/1742-6596/2810/1/012018/pdf
@@ -112,9 +128,13 @@ https://iopscience.iop.org/article/10.1088/1742-6596/2810/1/012018/pdf
 * Also talks about charge injection, but they used CMOS switch instead of inverter
 https://miscircuitos.com/charge-injection-cancellation/
 * Talks about charge injection
+https://ez.analog.com/ez-blogs/b/engineerzone-spotlight/posts/dual-injection-done-right-tian-s-loop-gain-method-in-ltspice-part-6-of-7
+* Describes use of Tian's method to characterize loop gain and phase margin of amplifier
 
-## Mixed
+### Use of AI
 
-Simulation of the analog portion, and the mixed signal simulation, is in the `xschem/schematics/mixed/` directory. Since simulating the digital portion with parasitics sigificantly increases the simulation time, the digital portion is represented just compiled Verilog in `tb_mixed_rtl.sch` and by its no parasitics SPICE extraction (slightly more accurate than directly using RTL logic) in `tb_mixed_layout_parax.sch`. The analog portion has parasitics extracted (see `mag/mom_cap/README.md` for notes on the MOM capacitors parasitic extraction).
+#### Buffer
+Note that we initially planned for the buffer to be off-chip since we thought we would not have sufficient space on the chip. However, after figuring out layout and mixed simulation for the digital + DAC + switches, we still had a week left and plenty of space on the chip, so a last-minute decision was made to add the buffer. While we did set up the sweeps and test benches, Claude helped us size the transistors due to the time constraint and ECE 240 gave us the background knowledge to understand the theory.
 
-See `validation/README.md` for how the mixed simulation results are demodulated using a Python model to verify accuracy.
+#### Scripts
+AI was used to help generate the

@@ -24,11 +24,11 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "Input Data Stream"
-  ui[1]: "Enable"
-  ui[2]: "Analog Test (enable ramp output)"
-  ui[3]: ""
-  ui[4]: ""
+  ui[0]: "data_in"
+  ui[1]: "enable"
+  ui[2]: "analog_test (enable ramp output)"
+  ui[3]: "if_select[0]"
+  ui[4]: "if_select[1]"
   ui[5]: ""
   ui[6]: ""
   ui[7]: ""

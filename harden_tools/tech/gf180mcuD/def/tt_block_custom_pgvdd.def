@@ -6,7 +6,7 @@ UNITS DISTANCE MICRONS 2000 ;
 DIEAREA ( 0 0 ) ( 420000 320000 ) ;
 COMPONENTS 0 ;
 END COMPONENTS
-PINS 18 ;
+PINS 20 ;
     - clk + NET clk + DIRECTION INPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
@@ -27,10 +27,18 @@ PINS 18 ;
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
         + PLACED ( 332900 319000 ) N ;
+    - if_select[0] + NET if_select[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 318200 319000 ) N ;
+    - if_select[1] + NET if_select[1] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
+        + PLACED ( 303500 319000 ) N ;
     - output_valid + NET output_valid + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal4 ( -300 -1000 ) ( 300 1000 )
-        + PLACED ( 244700 319000 ) N ;
+        + PLACED ( 215300 319000 ) N ;
     - B[1] + NET B[1] + DIRECTION OUTPUT + USE SIGNAL
       + PORT
         + LAYER Metal2 ( -300 -1000 ) ( 300 1000 )
@@ -84,12 +92,14 @@ SPECIALNETS 2 ;
     - VDD + USE POWER ;
     - VSS + USE GROUND ;
 END SPECIALNETS
-NETS 18 ;
+NETS 20 ;
     - clk ( PIN clk ) + USE SIGNAL ;
     - rst_n ( PIN rst_n ) + USE SIGNAL ;
     - data_in ( PIN data_in ) + USE SIGNAL ;
     - enable ( PIN enable ) + USE SIGNAL ;
     - analog_test ( PIN analog_test ) + USE SIGNAL ;
+    - if_select[0] ( PIN if_select[0] ) + USE SIGNAL ;
+    - if_select[1] ( PIN if_select[1] ) + USE SIGNAL ;
     - output_valid ( PIN output_valid ) + USE SIGNAL ;
     - B[1] ( PIN B[1] ) + USE SIGNAL ;
     - B[0] ( PIN B[0] ) + USE SIGNAL ;

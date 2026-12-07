@@ -55,6 +55,8 @@ PINS = {
         {"name": "data_in", "direction": "INPUT"},
         {"name": "enable",  "direction": "INPUT"},
         {"name": "analog_test", "direction": "INPUT"},
+        {"name": "if_select[0:1]", "direction": "INPUT"},
+
 
         # Five empty pin slots
         *[{"name": None} for _ in range(5)],
