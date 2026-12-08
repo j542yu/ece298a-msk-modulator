@@ -11,12 +11,13 @@ It consists of two parts: the modulator (NCO), which is implemented digitally wi
 - Two stage flip flop synchronizer has been added to inputs to protect against metastability
 - Output format has changed to 7 bit thermometer and 5 bit binary to interface with the DAC
 - The option to output a ramp waveform was included for testing the DAC
+- Can now output multiple different intermediate frequencies
 
 ### How it Works
 The modulator itself is a numerically controlled oscillator, where:
 
 1. Bit stream decides whether we increment or decrement pi/2 in phase
-    * This is the FTW or frequency tuning word. In MSK, each input bit causes a phase shift of $\pm\frac{\pi}{2}$, depending on if it is a $0$ or $1$. Since our system takes 8 samples per second, each sample causes a phase shift of $\pm\frac{\pi}{16}$. 
+    * This is the FTW or frequency tuning word. In MSK, each input bit causes a phase shift of $\pm\frac{\pi}{2}$, depending on if it is a $0$ or $1$. Since our system takes 16 samples per symbol, each sample causes a phase shift of $\pm\frac{\pi}{32}$. 
 2. Use an accumulator to add the change in phase to the current phase
     * Due to fixed bit width, this will eventually overflow, but it’s actually harmless since phase will wrap around every ${2\pi}$ anyways
 3. Feed this phase (in radians) into a look-up table (LUT) to determine the appropriate cosine value for that phase
@@ -24,6 +25,7 @@ The modulator itself is a numerically controlled oscillator, where:
 
 ### Determining Bit Widths
 See `msk_model_py/ModulationParams.py` for more details on how the mapping to integer codes was done, and naming convention of the bit widths of the signal between each sub-block.
+* For reference, `k` and `j` refer to bit widths. `k` is the width of the LUT address while `k+j` is the width of the phase vector
 
 * We chose `k=8` more or less through trial and error, by seeing how much area the hardened digital logic takes up. We initially tried with `k=16`, which resulted in a LUT larger than one tile. That's when we played around with `j` instead and realized `k` doesn't make nearly as big of a difference as `j`. Using `k=8` results in the LUT plus wiring taking up about 25% of one tile.
 
@@ -38,8 +40,9 @@ The output is mixed to some intermediate frequency (IF) instead of baseband. The
 * Baseband would require outputting I/Q data in order to properly demodulate the signal, which requires 2x the hardware for the DAC. If only the I-part is outputted, the two frequencies resulting from 0 and 1 would appear identical because they would be symmetric about f = 0, and thus the signal cannot be demodulated. Mixing to some higher frequency allows the output signal to have a slower and faster frequency corresponding to 0 and 1 bits. 
 *  We cannot directly mix to a very high frequency since the TinyTapeout clock is limited to 50 MHz and we need sufficient samples per symbol to properly construct the sinusoid, so the carrier frequency of the output needs to be much lower. Thus, we define our project scope to output at an intermediate frequency which can than be fed to external ICs for front-end RF amplification
 
-So for every phase shift, there is also an extra offset added on to mix the output to the desired IF, which is calculated using some selectable ratio (through `if_select`) between the intermediate frequency and sampling frequency. The selectable ratios are 0.05, 0.1, 0.15, and 0.2. The reason a ratio beyond 0.2 was not chosen is because the waveform becomes so fast that there are very few samples / waveform period (assuming `m=8`, or 8 samples / symbol). For example, with a ratio of 0.22, the waveform looks like:
+So for every phase shift, there is also an extra offset added on to mix the output to the desired IF, which is calculated using some selectable ratio (through `if_select`) between the intermediate frequency and sampling frequency. The selectable ratios are 0.05, 0.1, 0.15, and 0.2. The reason a ratio beyond 0.2 was not chosen is because the waveform becomes so fast that there are very few samples / waveform period (assuming `m=8`, or 8 samples / symbol, which was the initial sample rate we used). For example, with a ratio of 0.22, the waveform looks like:
 ![f_if_f_s = 0.22](f_if_f_s_0.22.png)
+This is also why we chose to increase the samples per symbol to 16.
 
 Since angular frequency is the rate of change of phase, we can calculate the phase offset required to get to the intermediate frequency by multiplying the angular frequency with the sampling period ($2\pi$*f_if/f_s), and then translating that to a 16 bit number to be used in the phase accumulator by multiplying by $\frac{2^{16}}{2\pi}$. See the comments in `verilog/rtl/modulator.v` for more details.
 
@@ -49,7 +52,9 @@ Since the DAC takes in a 7 bit thermometer + 5 bit binary code value, some combi
 In order to test the DAC on its own, the digital component can also output a ramp waveform if the analog testing mode is selected.
 
 ### Latency
-The final latency is 4 cycles. 2 cycles from the flip flop synchronizer, 1 cycle from the phase accumulator, and 1 cycle from the output conversion.
+The final latency is 4 cycles. 2 cycles from the flip flop synchronizer, 1 cycle from the phase accumulator, and 1 cycle from the output conversion. 
+
+When the IF is changed using `if_select`, this change will require 3 cycles to update due to an extra check for glitches. See the comments in `verilog/rtl/modulator.v` for more details.
 
 ### RTL and Gate Level Testing
 In order to test the outputs of the modulator, we developed a Python golden model that would simulate the intended behaviour and compare it with the outputs at each step using cocotb. This makes verifying much easier when any changes are made to our design (e.g., changing the IF offset added to each phase change). See `msk_model_py/rtl_golden_model` and `verilog/test/golden_model_test.py`.
@@ -105,7 +110,7 @@ How we determined we needed DAC switches and how they were sized is detailed in 
 See `xschem/simulation/results/mc_dac_all.md` for the Monte Carlo simulation results over 200 runs. This includes the resistive DAC and CMOS inverter switches, but not the buffer.
 
 ### Buffer
-The output resistance of the DAC alone is 5.1 kOhm (independent of code, see `dac_sim.md`). To reduce the impact of the load on the DAC due to this large output resistance and the input resistance of the load, a buffer is added in between.
+The output resistance of the DAC alone is 5.1 kOhm (independent of code, see `dac_sim.md`). To reduce the impact of a load on the DAC due to this large output resistance and the input resistance of the load, a buffer is added in between.
 
 The core of the buffer is a 2-stage CMOS op-amp with Miller compensation. The gm/id method was used to size the transistors (see `tb_gmid_sweep`).
 
@@ -146,6 +151,7 @@ Simulation of the analog portion, and the mixed signal simulation, is in the `xs
 The stimulus for the digital logic is obtained by converting the VCD waveforms of the tests into PWL. See `xschem/simulation/stimuli/`.
 
 Simulation screenshot from `tb_mixed_rtl.sch` for f_if/f_s = 5 MHz, with the ramp preceding modulated data: (Note `out` is the digital output so it can be overlayed with the analog waveform)
+
 ![tb_mixed_rtl sim screenshot](../xschem/simulation/results/tb_mixed_rtl.png)
 
 [to add sim data for other f_if/f_s configs]
@@ -196,4 +202,4 @@ There was some AI support in generating the Python golden model, in particular w
 
 [where did the corners scripts go how did they disappear after I cleaned up the files lol?? Need to get those back]
 
-AI was not used to write the Verilog RTL.
+AI was not used to write the Verilog RTL :)
