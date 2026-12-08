@@ -12,11 +12,6 @@ module tt_um_modulator (
   output wire [6:0] T,
 
   output wire output_valid
-
-  `ifdef DEBUG
-  ,
-  output reg [1:0] if_sel
-  `endif
 );
 
 wire [15:0] if_offset;
@@ -31,10 +26,7 @@ reg in_meta, in_sync;
 reg enable_meta, enable_sync;
 reg analog_meta, analog_sync;
 reg [1:0] if_meta, if_sync;
-
-`ifndef DEBUG
 reg [1:0] if_sel; // glitch-free copy of if_sync b/c two bits (see below)
-`endif
 
 always @(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
