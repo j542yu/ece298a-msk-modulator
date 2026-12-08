@@ -1,26 +1,26 @@
 ** sch_path: /home/j542yu/Documents/ece298a-msk-modulator/xschem/schematics/mixed/tb/tb_mixed_rtl.sch
-**.subckt tb_mixed_rtl b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6
-*.ipin b0
-*.ipin b1
-*.ipin b2
-*.ipin b3
-*.ipin b4
-*.ipin t0
-*.ipin t1
-*.ipin t2
-*.ipin t3
-*.ipin t4
-*.ipin t5
-*.ipin t6
-x2 b0 b1 b2 b3 b4 t0 t1 t2 t3 t4 t5 t6 parax_out VAPWR GND analog_top_parax
+**.subckt tb_mixed_rtl vb0 vb1 vb2 vb3 vb4 vt0 vt1 vt2 vt3 vt4 vt5 vt6
+*.ipin vb0
+*.ipin vb1
+*.ipin vb2
+*.ipin vb3
+*.ipin vb4
+*.ipin vt0
+*.ipin vt1
+*.ipin vt2
+*.ipin vt3
+*.ipin vt4
+*.ipin vt5
+*.ipin vt6
+x2 vb0 vb1 vb2 vb3 vb4 vt0 vt1 vt2 vt3 vt4 vt5 vt6 parax_out VAPWR GND analog_top_parax
 VAPWR VAPWR GND 3.3
 **** begin user architecture code
 
 
 * The digital portion of the circuit is specified in compiled Verilog.
 * list the inputs and outputs
-adut [ clk rst_n enable data_in if_select analog_test ] [ b4 b3 b2 b1 b0 t6 t5 t4 t3 t2 t1 t0
-+ output_valid ]  null dut
+adut [ clk rst_n enable data_in if_select1 if_select0 analog_test ] [ b4 b3 b2 b1 b0 t6 t5 t4 t3 t2
++ t1 t0 output_valid ]  null dut
 .model dut d_cosim simulation=./modulator.so
 
 * module tt_um_modulator (
@@ -66,18 +66,20 @@ Bideal dac_ideal 0 V = (32*(V(vt0)+V(vt1)+V(vt2)+V(vt3)+V(vt4)+V(vt5)+V(vt6)) +
 * .lib /usr/local/share/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_statistical
 
 
+.include ./stimuli/modulator_stimuli.spice
+
+
 .option wnflag=1
 
 .control
-  tran 10n 2u
+  tran 10n 15us
   meas tran iavg avg i(VAPWR) from=6u to=7u
   let p_avg = -iavg*3.3
   print p_avg
+  write tb_mixed_rtl_dec_7.raw v(parax_out) v(dac_ideal) v(VAPWR) v(rst_n) v(output_valid)
++ v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0)
++ v(if_select1)
 .endc
-
-
-
-.include ./stimuli/modulator_5_3_stimuli.spice
 
 **** end user architecture code
 **.ends
