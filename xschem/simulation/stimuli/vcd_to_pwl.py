@@ -151,8 +151,10 @@ def get_decoded_output_transitions(
 
     return transitions
 
+INPUT_DELAY = 2e-9
+DUT_INPUTS = {"rst_n", "data_in", "enable", "if_select0", "if_select1", "analog_test"}
 
-def write_pwl(f, spice_name, transitions, tick_seconds, vdd, max_value):
+def write_pwl(f, spice_name, transitions, tick_seconds, vdd, max_value, delay=0.0):
     """Write transitions as a voltage PWL source."""
 
     if not transitions:
@@ -161,11 +163,11 @@ def write_pwl(f, spice_name, transitions, tick_seconds, vdd, max_value):
     f.write(f"* Signal: {spice_name}\n")
     f.write(f"V{spice_name} {spice_name} 0 PWL(\n")
 
-    rise_fall_time = 1e-12
+    rise_fall_time = 50e-12
 
     for i, (timestamp, value) in enumerate(transitions):
+        t = float(timestamp) * tick_seconds + (delay if i > 0 else 0.0)
 
-        t = float(timestamp) * tick_seconds
         voltage = vdd * value / max_value
 
         if i > 0:
@@ -203,10 +205,8 @@ def vcd_to_spice(
 
             transitions = get_signal_transitions(vcd, signal)
 
-            write_pwl(
-                f, spice_name, transitions,
-                tick_seconds, vdd, 1
-            )
+            write_pwl(f, spice_name, transitions, tick_seconds, vdd, 1,
+                      delay=INPUT_DELAY if spice_name in DUT_INPUTS else 0.0)
 
         # Entire buses.
         for spice_name, (bus_name, width) in buses.items():

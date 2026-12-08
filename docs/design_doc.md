@@ -23,6 +23,8 @@ The modulator itself is a numerically controlled oscillator, where:
     * To reduce the LUT area, we truncate the output from the accumulator since the bit width of the LUT address directly affects its size
 
 ### Determining Bit Widths
+NEED TO UPDATE DOC TO REFLECT m = 16
+
 See `msk_model_py/ModulationParams.py` for more details on how the mapping to integer codes was done, and naming convention of the bit widths of the signal between each sub-block.
 
 * We chose `k=8` more or less through trial and error, by seeing how much area the hardened digital logic takes up. We initially tried with `k=16`, which resulted in a LUT larger than one tile. That's when we played around with `j` instead and realized `k` doesn't make nearly as big of a difference as `j`. Using `k=8` results in the LUT plus wiring taking up about 25% of one tile.
