@@ -40,7 +40,7 @@ The output is mixed to some intermediate frequency (IF) instead of baseband. The
 * Baseband would require outputting I/Q data in order to properly demodulate the signal, which requires 2x the hardware for the DAC. If only the I-part is outputted, the two frequencies resulting from 0 and 1 would appear identical because they would be symmetric about f = 0, and thus the signal cannot be demodulated. Mixing to some higher frequency allows the output signal to have a slower and faster frequency corresponding to 0 and 1 bits. 
 *  We cannot directly mix to a very high frequency since the TinyTapeout clock is limited to 50 MHz and we need sufficient samples per symbol to properly construct the sinusoid, so the carrier frequency of the output needs to be much lower. Thus, we define our project scope to output at an intermediate frequency which can than be fed to external ICs for front-end RF amplification
 
-So for every phase shift, there is also an extra offset added on to mix the output to the desired IF, which is calculated using some selectable ratio (through `if_select`) between the intermediate frequency and sampling frequency. The selectable ratios are 0.05, 0.1, 0.15, and 0.2. The reason a ratio beyond 0.2 was not chosen is because the waveform becomes so fast that there are very few samples / waveform period (assuming `m=8`, or 8 samples / symbol, which was the initial sample rate we used). For example, with a ratio of 0.22, the waveform looks like:
+So for every phase shift, there is also an extra offset added on to mix the output to the desired IF, which is calculated using some selectable ratio (through `if_select`) between the intermediate frequency and sampling frequency. The selectable ratios are 0.075, 0.1, 0.125, and 0.15. The reason a ratio beyond 0.2 was not chosen is because the waveform becomes so fast that there are very few samples / waveform period (assuming `m=8`, or 8 samples / symbol, which was the initial sample rate we used). For example, with a ratio of 0.22, the waveform looks like:
 ![f_if_f_s = 0.22](f_if_f_s_0.22.png)
 This is also why we chose to increase the samples per symbol to 16.
 
@@ -70,12 +70,18 @@ See `harden_tools/README.md` for more details.
 | **Spec** | |
 | --- | --- |
 | **Clock/Sampling Frequency** | 50 MHz |
-| **Sample rate** | 8 samples per symbol |
-| **Modulator Input** | Serial 1 bit binary at a frequency of `f_clk`/8 |
+| **Sample rate** | 16 samples per symbol |
+| **Modulator Input** | Serial 1 bit binary at a frequency of `f_clk`/16 |
 | **Digital Output** (interface w/ DAC) | 7 bit thermometer code and 5 bit binary |
 | **Modulator Latency** | 4 clock cycles |
-| **Output Waveform Intermediate Frequencies** | 0.05, 0.1, 0.15, and 0.2 times clock speed <br> i.e., 2.5 MHz, 5 MHz, 7.5 MHz, 10 MHz |
+| **Output Waveform Intermediate Frequencies** | 0.075, 0.1, 0.125, and 0.15 times clock speed <br> i.e., 3.75 MHz, 5 MHz, 6.25 MHz, 7.5 MHz |
 | **Max Symbol Rate** | 6.25 Mbps at 50 MHz clock freq |
+
+### Pinout:
+| **TT Pin** | |
+| --- | --- |
+| `ui_in[7:0]` | `ui_in[0]` - Data <br> `ui_in[1]` - Enable <br> `ui_in[2]` - Analog Test <br> `ui_in[4:3]` - IF Select <br> Remaining Unused |
+| `uo_out[7:0]` | `uo_out[0]` - Output Valid <br> Remaining Unused |
 
 ## Analog Design 
 ### DAC
