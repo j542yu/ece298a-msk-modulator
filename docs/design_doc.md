@@ -173,6 +173,8 @@ For the remaining transistors, common centroid and dummies were not used. Since 
 ### Additional Simulation Results
 See `xschem/simulation/results/` for corners and Monte Carlo (100 runs) simulation results for both the buffer on its own and the entire analog circuitry (DAC + switches + buffer). This includes extracted parasitics from layout.
 
+Note from Dec. 9: We realized that our previous MC run for the DAC (DAC + switch + buffer) was without parasitics so this is being re-run. At the time of writing, 32 runs (of this with parasitics sim) have been completed and is what's being put inside `xschem/simulation/results/`. Will add completed run soon.
+
 ## Mixed
 
 Simulation of the analog portion, and the mixed signal simulation, is in the `xschem/schematics/mixed/` directory. Since simulating the digital portion with parasitics sigificantly increases the simulation time, the digital portion is represented just compiled Verilog in `tb_mixed_rtl.sch` and by its no parasitics SPICE extraction (slightly more accurate than directly using RTL logic) in `tb_mixed_layout_parax.sch`. The analog portion for both of these sims has parasitics extracted (see `mag/mom_cap/README.md` for notes on the MOM capacitors parasitic extraction).
