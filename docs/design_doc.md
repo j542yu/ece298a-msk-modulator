@@ -6,7 +6,7 @@ It consists of two parts: the modulator (NCO), which is implemented digitally wi
 
 ## Digital Logic
 ### Digital System Block Diagram
-![block_diagram_revised.png](images\block_diagram_revised.png)
+![block_diagram_revised.png](images/block_diagram_revised.png)
 #### Changes from proposal:
 - Two stage flip flop synchronizer has been added to inputs to protect against metastability
 - Output format has changed to 7 bit thermometer and 5 bit binary to interface with the DAC
@@ -31,9 +31,9 @@ See `msk_model_py/ModulationParams.py` for more details on how the mapping to in
 
 * If `j=0` (meaning the phase accumulator is 8 bits like the LUT - purple line), the waveform deviates quickly from the ideal waveform due to accumulating errors over time; while the overflow is harmless since phase also wraps around, the erorr stems from rounding as we round the phase change to something between 0 to 2^(k+j) - 1, so the lower j is, the higher the rounding error. Similarly, using `j=4` (yellow line) also results in the waveform beginning to deviate, but it occurs later as it takes more time for the error to accumulate. Since increasing `j` only affects the register width for the phase accumulator which is relatively inexpensive, we chose `j=8` which means the phase accumulator is a total of `k + j = 16` bits.
 
-![comparing bit widths](images\comparing_bit_widths.png)
+![comparing bit widths](images/comparing_bit_widths.png)
 
-![LUT hardened](images\LUT_hardened.png)
+![LUT hardened](images/LUT_hardened.png)
 
 ### Intermediate Frequency
 The output is mixed to some intermediate frequency (IF) instead of baseband. The two reasons for this are:
@@ -43,7 +43,7 @@ The output is mixed to some intermediate frequency (IF) instead of baseband. The
 
 So for every phase shift, there is also an extra offset added on to mix the output to the desired IF, which is calculated using some selectable ratio (through `if_select`) between the intermediate frequency and sampling frequency. The selectable ratios are 0.075, 0.1, 0.125, and 0.15. The reason a ratio beyond 0.2 was not chosen is because the waveform becomes so fast that there are very few samples / waveform period (assuming `m=8`, or 8 samples / symbol, which was the initial sample rate we used). For example, with a ratio of 0.22, the waveform looks like:
 
-![f_if_f_s = 0.22](images\f_if_f_s_0.22.png)
+![f_if_f_s = 0.22](images/f_if_f_s_0.22.png)
 This is also why we chose to increase the samples per symbol to 16.
 
 Since angular frequency is the rate of change of phase, we can calculate the phase offset required to get to the intermediate frequency by multiplying the angular frequency with the sampling period ($2\pi$*f_if/f_s), and then translating that to a 16 bit number to be used in the phase accumulator by multiplying by $\frac{2^{16}}{2\pi}$. See the comments in `verilog/rtl/modulator.v` for more details.
@@ -101,7 +101,7 @@ Due to sufficient space available since the GF tiles are larger and analog tiles
 
 Matching between resistors is critical, since their relative ratios determine the DAC output. Common centroid layout is used where sub-blocks are placed to have a common centroid point, then chained together to form the complete DAC. Dummy resistors were placed at each edge since edge resistors experience different variations compared to non-edge resistors.
 
-![DAC layout brainstorm](<images\DAC_layout_brainstorm.png>)
+![DAC layout brainstorm](<images/DAC_layout_brainstorm.png>)
 
 Initially, we had attempted to have all resistors match a common centroid point in 2D by mimicking what this [student project](https://www.ee.columbia.edu/~kinget/EE6350_S23/Group07Website/ic_layout.html) from Columbia University did, but the wiring for this proved to be very difficult (you can see our failed attempts in this [draw.io](https://drive.google.com/file/d/14vSyg17Dmp3ZsAq45tOeHMutujoWjiB5/view?usp=sharing) diagram LOL). Since the simulation results of the current layout is satisfactory, it is what we have stuck with.
 
