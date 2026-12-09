@@ -1,6 +1,6 @@
 # Design Document
 
-Our design is essentially a direct digital synthesizer (DDS), specifically for performing minimum shift keying (MSK) modulation. For more information, see this [Wikipedia](https://en.wikipedia.org/wiki/Direct_digital_synthesis) page.
+Our design is essentially a direct digital synthesizer (DDS), specifically for performing minimum shift keying (MSK) modulation. For more information, see this [Wikipedia](https://en.wikipedia.org/wiki/Direct_digital_synthesis) page [1].
 
 It consists of two parts: the modulator (NCO), which is implemented digitally with Verilog, and the digital to analog converter (DAC) with a buffer. 
 
@@ -17,19 +17,19 @@ It consists of two parts: the modulator (NCO), which is implemented digitally wi
 The modulator itself is a numerically controlled oscillator, where:
 
 1. Bit stream decides whether we increment or decrement pi/2 in phase
-    * This is the FTW or frequency tuning word. In MSK, each input bit causes a phase shift of $\pm\frac{\pi}{2}$, depending on if it is a $0$ or $1$. Since our system takes 16 samples per symbol, each sample causes a phase shift of $\pm\frac{\pi}{32}$. 
+    * This is the frequency tuning word (FTW). In MSK, each input bit causes a phase shift of $\pm\frac{\pi}{2}$, depending on if it is a $0$ or $1$. Since our system takes 16 samples per symbol, each sample causes a phase shift of $\pm\frac{\pi}{32}$. 
 2. Use an accumulator to add the change in phase to the current phase
-    * Due to fixed bit width, this will eventually overflow, but it’s actually harmless since phase will wrap around every ${2\pi}$ anyways
+    * Due to fixed bit width, this will eventually overflow, which isn't a problem because phase wraps around every ${2\pi}$
 3. Feed this phase (in radians) into a look-up table (LUT) to determine the appropriate cosine value for that phase
     * To reduce the LUT area, we truncate the output from the accumulator since the bit width of the LUT address directly affects its size
 
 ### Determining Bit Widths
 See `msk_model_py/ModulationParams.py` for more details on how the mapping to integer codes was done, and naming convention of the bit widths of the signal between each sub-block.
-* For reference, `k` and `j` refer to bit widths. `k` is the width of the LUT address while `k+j` is the width of the phase vector
+* For reference, `k` and `j` refer to bit widths. `k` is the width of the LUT address while `k + j` is the width of the phase
 
-* We chose `k=8` more or less through trial and error, by seeing how much area the hardened digital logic takes up. We initially tried with `k=16`, which resulted in a LUT larger than one tile. That's when we played around with `j` instead and realized `k` doesn't make nearly as big of a difference as `j`. Using `k=8` results in the LUT plus wiring taking up about 25% of one tile.
+* We chose `k = 8` more or less through trial and error, by seeing how much area the hardened digital logic takes up. We initially tried with `k = 16`, which resulted in a LUT larger than one tile. That's when we played around with `j` instead and realized `k` doesn't make nearly as big of a difference as `j`. Using `k = 8` results in the LUT plus wiring taking up about 25% of one tile.
 
-* If `j=0` (meaning the phase accumulator is 8 bits like the LUT - purple line), the waveform deviates quickly from the ideal waveform due to accumulating errors over time; while the overflow is harmless since phase also wraps around, the erorr stems from rounding as we round the phase change to something between 0 to 2^(k+j) - 1, so the lower j is, the higher the rounding error. Similarly, using `j=4` (yellow line) also results in the waveform beginning to deviate, but it occurs later as it takes more time for the error to accumulate. Since increasing `j` only affects the register width for the phase accumulator which is relatively inexpensive, we chose `j=8` which means the phase accumulator is a total of `k + j = 16` bits.
+* If `j = 0` (meaning the phase accumulator is 8 bits like the LUT - blue line), the waveform deviates quickly from the ideal waveform due to the rapidly accumulating errors over time; while the overflow is harmless since phase also wraps around, the erorr stems from rounding as we round the phase change to something between $0$ to $2^{k+j} - 1$, so the lower `j` is, the higher the rounding error. Similarly, using `j = 4` (yellow line) also results in the waveform beginning to deviate, but it occurs later as it takes more time for the error to accumulate. Since increasing `j` only affects the register width for the phase accumulator, it is relatively inexpensive. As a result we chose `j = 8`, making the phase accumulator is a total of `k + j = 16` bits.
 
 ![comparing bit widths](images/comparing_bit_widths.png)
 
@@ -77,7 +77,7 @@ See `harden_tools/README.md` for more details.
 | **Digital Output** (interface w/ DAC) | 7 bit thermometer code and 5 bit binary |
 | **Modulator Latency** | 4 clock cycles |
 | **Output Waveform Intermediate Frequencies** | 0.075, 0.1, 0.125, and 0.15 times clock speed <br> i.e., 3.75 MHz, 5 MHz, 6.25 MHz, 7.5 MHz |
-| **Max Symbol Rate** | 6.25 Mbps at 50 MHz clock freq |
+| **Max Symbol Rate** | 3.125 Mbps at 50 MHz clock freq |
 
 ### Pinout:
 | **TT Pin** | |
@@ -87,7 +87,7 @@ See `harden_tools/README.md` for more details.
 
 ## Analog Design 
 ### DAC
-The DAC is a resistive segmented DAC: the 5 least significant bits use binary encoding (R-2R), and the upper 3 bits use thermometer encoding (2^3 - 1 = 7 bits) where the number of set bits determine the value (e.g., 000011 corresponds to 2, 1111111 corresponds to 7, etc.). When many bits change at once, there is a larger transient spike in the DAC response due to transient currents from individual switching elements adding together. By using thermometer encoding for the more significant bits, this transient can be reduced since only 1 bit changes at once in those bits.
+The DAC is a resistive segmented DAC: the 5 least significant bits use binary encoding (R-2R), and the upper 3 bits use thermometer/unary encoding (2^3 - 1 = 7 bits) where the number of set bits determine the value (e.g., 000011 corresponds to 2, 1111111 corresponds to 7, etc.). When many bits change at once, there is a larger transient spike in the DAC response due to transient currents from individual switching elements adding together. By using thermometer encoding for the more significant bits, this transient can be reduced since only 1 bit changes at once in those bits.
 
 Other DAC architectures, such as full R-2R DAC and current-steering DAC, were considered but not chosen. The R-2R offers poorer transient spikes due to more bits changing at once for certain code transitions. The current-steering DAC is beneficial for high frequency applications, but since we are limited to 50 MHz anyways by the TinyTapeout clock, its added complexity was not worth the high frequency gain.
 
@@ -95,7 +95,7 @@ A comparison was initially done to see the difference between using full R-2R vs
 
 <!-- [to add images? frankly we should have kept record of sims better but instead they are stored in the form of screenshots in our Discord messages and I need to hunt it down or recover that sim file from an old commit and re-run it...] -->
 
-Due to sufficient space available since the GF tiles are larger and analog tiles are 1x2, the 6-3 implementation was chosen.
+Due to sufficient space available since the GF tiles are larger and analog tiles are 1x2, the 5-3 implementation was chosen.
 
 #### Layout
 
@@ -112,7 +112,7 @@ For simplicity, CMOS inverters were used as switches. This was chosen for ease o
 
 #### The long story
 
-How we determined we needed DAC switches and how they were sized is detailed in `xschem/simulation/dac_sim.md`. Lesson is simulate before you believe something to be true :( We had blindly believed Matt Venn's R2R DAC's README that R > 10 kOhm would be sufficiently large compared to the MOSFET Ron, and thus we could directly drive the DAC with digital logic, but this was not true.
+How we determined we needed DAC switches and how they were sized is detailed in `xschem/simulation/dac_sim.md`. Lesson is simulate before you believe something to be true :( We had blindly believed [Matt Venn's R2R DAC](https://github.com/mattvenn/gf-r2r-dac)'s README that $R > 10 k\Omega$ would be sufficiently large compared to the MOSFET $R_{on}$, and thus we could directly drive the DAC with digital logic, but this was not true.
 
 #### Sim Results
 See `xschem/simulation/results/mc_dac_all.md` for the Monte Carlo simulation results over 200 runs. This includes the resistive DAC and CMOS inverter switches, but not the buffer.
@@ -127,25 +127,33 @@ Since the DAC output swings from 0 to 3.3V but that would result in incorrect op
 The DC voltage transfer characteristic was verified in `tb_buffer_dc.sch` and the AC loop delay was measured in `tb_buffer_ac.sch`. Tian's method was used in the latter to maintain the correct DC bias while cutting the loop for AC to measure how the signal magnitude and phase changes as it travels through the feedback loop.
 
 To provide the bias for the buffer, a voltage divider was chosen for simplicity. A bias of 3.3/2 = 1.65V is required since no negative rail is available on TinyTapeout. To balance simplicity and power dissipation, the resistor value is 50 kOhm. 
-The static power (idle) is  4.53 mW. [to add info on power dissipation with full scale sinusoid injected.]
+The static power (idle) is  4.53 mW. **[to add info on power dissipation with full scale sinusoid injected.]**
 
-[to talk about analog pin usage]
+**[to talk about analog pin usage]**
 
 #### Requirements
-The main requirement is that the IF waveform does not get distorted. At the highest frequency of 50 MHz with a f_if/f_s ratio of 0.2, the highest sinusoidal frequency is 0.2*50 + 6.25/4 = 11.5625 MHz. Consequently, the hard requirements are
+**[These numbers need to be updated for the new IF options and 16 samples, specifically slew rate bc idk how you got that number]**
+
+The main requirement is that the IF waveform does not get distorted. At the highest frequency of 50 MHz with a f_if/f_s ratio of 0.15, the highest sinusoidal frequency is 0.15*50 + 3.125/4 = 8.28125. Consequently, the hard requirements are
 * Slew rate: Since the buffer output range is 0.55 - 2.75 V (so Vpp = 2.2 V), a full scale 11.5625 MHz requires a slew rate >= 80 V/us
 * Phase margin: To ensure stability, margin, a general good target is > 60 deg typical, and > 45 deg at every corner and Monte Carlo run
 * No output clipping in VTC: achieved (see above explanation)
-* Delay difference between tones: <= 5 deg phase error = 5 deg / (360 * 6.25/2) = 4.44 ns time delay
+* Delay difference between tones: <= 5 deg phase error = 5 deg / (360 * 3.125/2) = 8.88 ns time delay
 * Gain difference between tones: The two tones should have roughly the same energy so that at the demodulator side, the Eb/N0 for both 0 and 1 bits are roughly equal. Aiming for <1 dB gain difference
 
-[add info on GBW obtained from crossover frequency, significance of phase margin]
+**[add info on GBW obtained from crossover frequency, significance of phase margin]**
 
 #### Sim Results
 See `xschem/simulation/results/mc_buffer_all.md`
 
 Summary:
-[to add summary table with requirements and what sim + parax specs are]
+| Requirement | Simulated | Parax |
+| --- | --- | --- |
+| Slew rate | | |
+| Phase margin | | |
+| Delay difference | | |
+| Gain difference | | |
+**[to add summary table with requirements and what sim + parax specs are]**
 
 #### Layout Considerations
 
@@ -162,7 +170,7 @@ Simulation screenshot from `tb_mixed_rtl.sch` for f_if/f_s = 5 MHz, with the ram
 
 ![tb_mixed_rtl sim screenshot](../xschem/simulation/results/tb_mixed_rtl.png)
 
-[to add sim data for other f_if/f_s configs]
+**[to add sim data for other f_if/f_s configs]**
 
 See `validation/README.md` for how the mixed simulation results are demodulated using a Python model to verify accuracy.
 
@@ -171,33 +179,32 @@ Wide power planes (with slotting according to GF180mcuD rules) were used to ensu
 Analog and digital receive separate powers (VAPWR and VDPWR) to reduce digital noise injecting into the analog circuitry. These two are tied together to 3.3V somewhere off-chip (as determined by TinyTapeout).
 
 ## References:
-[to convert to IEEE format later?]
 
-https://en.wikipedia.org/wiki/Direct_digital_synthesis 
+[1] “Direct Digital Synthesis,” *Wikipedia*, Sept. 28, 2020. https://en.wikipedia.org/wiki/Direct_digital_synthesis (accessed Dec. 08, 2026).
 
-https://www.analog.com/en/resources/analog-dialogue/articles/fsk-psk-modulator-uses-multichannel-dds.html
-* Talks about using direct digital synthesizer (DDS) for zero-crossing FSK/PSK modulation which isn't directly relevant to us, but it describes how a DDS works which is essentially our digital design
+[2] D. Brandon and J. Keip, “Efficient FSK/PSK Modulator Uses Multichannel DDS to Switch at Zero Crossings,” *Analog Devices*, Jan. 2012. https://www.analog.com/en/resources/analog-dialogue/articles/fsk-psk-modulator-uses-multichannel-dds.html (accessed Dec. 08, 2026). 
+<br>Talks about using direct digital synthesizer (DDS) for zero-crossing FSK/PSK modulation which isn't directly relevant to us, but it describes how a DDS works which is essentially our digital design
 
-https://www.seas.ucla.edu/brweb/papers/Journals/BRWinter18DAC.pdf
-* This is for current-steering DACs which is different than what is used here, but it was helpful for understanding the benefits of thermometer encoding, and balancing the space-error tradeoff by having LSBs be binary encoded and MSBs be thermometer encoded. 
+[3] B. Razavi, “The Current-Steering DAC [a Circuit for All Seasons],” *IEEE Solid-State Circuits Magazine*, vol. 10, no. 1, pp. 11–15, 2018, doi: 10.1109/mssc.2017.2771102. 
+<br>This is for current-steering DACs which is different than what is used here, but it was helpful for understanding the benefits of thermometer encoding, and balancing the space-error tradeoff by having LSBs be binary encoded and MSBs be thermometer encoded. 
 
-https://epub.jku.at/download/pdf/12621760.pdf
-* Again, this focuses on current-steering DAC, but section 1.2.2 was a helpful overview of different DAC architectures
+[4] I. Shala and Univ.-Prof. Dr. Harald Pretl, “Design of a Differential High-Speed Current-Steering DAC in IHP’s 130Nm BiCMOS Using Open-Source Tools,” Master’s Thesis, Johannes Kepler University Linz, Linz, Österreich, 2025. Accessed: Dec. 08, 2026. [Online]. Available: https://epub.jku.at/download/pdf/12621760.pdf
+<br>Again, this focuses on current-steering DAC, but section 1.2.2 was a helpful overview of different DAC architectures
 
-https://iopscience.iop.org/article/10.1088/1742-6596/2810/1/012018/pdf
-* This has an example of a R-2R segmented DAC which was copied in our design
+[5] X. Liu, S. Wei, J. Zhang, and J. Yan, “Design of a R-2R Type Digital to Analog Converter With Low Noise and Low Power Consumption,” *Journal of Physics: Conference Series*, vol. 2810, no. 1, p. 012018, July 2024, doi: 10.1088/1742-6596/2810/1/012018.
+<br> This has an example of a R-2R segmented DAC which was copied in our design
 
-https://ez.analog.com/adiacademy/video-annex/m/videos/3559
-* This talks about the concept of loop gain and how to interpret the Bode plot for it to determine stability. This series in general was very helpful :)
+[6] M. Duff [Analog Devices, Inc.], “Stability 101: Bode Plots and Operational Amplifiers,” *Analog Devices*. Sep. 21, 2012. Accessed: Dec. 08, 2026. [Online]. Available: https://ez.analog.com/adiacademy/video-annex/m/videos/3559
+<br>This talks about the concept of loop gain and how to interpret the Bode plot for it to determine stability. This series in general was very helpful :)
 
-https://ez.analog.com/ez-blogs/b/engineerzone-spotlight/posts/dual-injection-done-right-tian-s-loop-gain-method-in-ltspice-part-6-of-7
-* Describes use of Tian's method to characterize loop gain and phase margin of amplifier
+[7] A. M, “Dual-Injection Done Right: Tian’s Loop Gain Method in LTspice: Part 6 of 7,” *EZ Spotlight*, Nov. 17, 2026. https://ez.analog.com/ez-blogs/b/engineerzone-spotlight/posts/dual-injection-done-right-tian-s-loop-gain-method-in-ltspice-part-6-of-7 (accessed Dec. 08, 2026).
+<br>Describes use of Tian's method to characterize loop gain and phase margin of amplifier
 
-https://www.rfwireless-world.com/tutorials/gsm-measurements-mobile-stations-ue-3gpp-conformance-tests
-* Talks about GSM transmitter specs which is relevant since GSM uses GMSK - in particular, the 5 deg RMS phase error limit is also applied to our buffer specs
+[8] RF Wireless World Expert Team, “GSM Measurements of Mobile Stations (UE): 3GPP Conformance Tests,” *Rfwireless-world.com*, Aug. 2026. https://www.rfwireless-world.com/tutorials/gsm-measurements-mobile-stations-ue-3gpp-conformance-tests (accessed Dec. 08, 2026).
+<br>Talks about GSM transmitter specs which is relevant since GSM uses GMSK - in particular, the 5 deg RMS phase error limit is also applied to our buffer specs
 
-https://sengpielaudio.com/calculator-timedelayphase.htm
-* Provides formulas for relating phase to time shift and frequency
+[9] E. Sengpiel, “Phase angle calculation time delay frequency calculate phase lag time shift between voltage difference time of arrival ITD oscilloscope measure two signals formula angle current voltage phi phase shift time difference - sengpielaudio Sengpiel Berlin,” *sengpielaudio*. https://sengpielaudio.com/calculator-timedelayphase.htm (accessed Dec. 08, 2026).
+<br>Provides formulas for relating phase to time shift and frequency
 
 ### Use of AI
 
@@ -208,6 +215,6 @@ We initially planned for the buffer to be off-chip since we thought we would not
 AI was used to generate the scripts for the corners + Monte Carlo simulations, and corresponding plots. Additionally, AI was used to generate the MSK demodulation script that validates the mixed signal behaviour can be correctly demodulated.
 There was some AI support in generating the Python golden model, in particular with generating the ideal MSK waveform and overlaying different waveforms to compare the effect of changing bit widths, but the specs and design decisions were determined by us.
 
-[where did the corners scripts go how did they disappear after I cleaned up the files lol?? Need to get those back]
+**[where did the corners scripts go how did they disappear after I cleaned up the files lol?? Need to get those back]**
 
 AI was not used to write the Verilog RTL :)
