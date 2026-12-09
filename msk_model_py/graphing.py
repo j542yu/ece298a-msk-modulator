@@ -120,8 +120,9 @@ def plot_msk_if_sweep(
         )
 
         label = (
-            f"m={params.m}, "
-            f"f_if/f_s={params.f_if_f_s}"
+            f"n={params.n}, "
+            f"k={params.k}, "
+            f"j={params.j}, "
         )
 
         # --------------------------------------------------
@@ -247,7 +248,7 @@ def plot_msk_if_sweep(
     ])
 
     ax2.set_yticklabels([
-        f"m={c['m']}, IF/Fs={c['f_if_f_s']}"
+        f"k={c['k']}, j={c['j']}"
         for c in configurations
     ])
 

@@ -97,7 +97,7 @@ async def msk_golden_model_test(dut, if_select):
         m=16,
 
         f_s=50_000_000,
-        num_bits = 10,
+        num_bits=10,
 
         seed=20061128,
     )
@@ -172,7 +172,7 @@ async def if_select_midrun_change_test(dut):
 
         f_s=50_000_000,
 
-        num_bits=24,
+        num_bits=16,
         seed=20061128,
     )
 

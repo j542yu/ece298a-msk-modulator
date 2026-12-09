@@ -4,9 +4,9 @@ from modulate_if import rad_to_address
 
 import math
 
-# params = ModulationParams()
+params = ModulationParams()
 
-# configurations = [
+configurations = [
 #     # {"n": 8, "k": 8, "j": 0},
 #     # {"n": 8, "k": 8, "j": 4},
 #     # {"n": 8, "k": 6, "j": 8},
@@ -22,15 +22,17 @@ import math
 #     # {"n": 8, "k": 8, "j": 8, "m": 8, "f_if_f_s": 0.07},
 #     # {"n": 8, "k": 8, "j": 8, "m": 8, "f_if_f_s": 0.05},
 #     # {"n": 8, "k": 8, "j": 8, "m": 8, "f_if_f_s": 0.06},
-#     {"n": 8, "k": 8, "j": 8, "m": 16, "f_if_f_s": 0.05},
+    {"n": 8, "k": 8, "j": 0, "m": 16, "f_if_f_s": 0.1},
+    {"n": 8, "k": 8, "j": 4, "m": 16, "f_if_f_s": 0.1},
+    {"n": 8, "k": 4, "j": 8, "m": 16, "f_if_f_s": 0.1},
+    {"n": 8, "k": 8, "j": 8, "m": 16, "f_if_f_s": 0.1},
+]
 
-# ]
-
-# plot_msk_if_sweep(
-#     base_params=params,
-#     configurations=configurations,
-#     num_symbols_to_plot=20,
-# )
+plot_msk_if_sweep(
+    base_params=params,
+    configurations=configurations,
+    num_symbols_to_plot=20,
+)
 
 # To determine phase addition from IF:
 params = ModulationParams(

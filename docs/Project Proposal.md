@@ -11,14 +11,14 @@ Modulation and demodulation are the processes of varying properties of periodic 
 
 ## System Diagram
 
-![block_diagram.png](block_diagram.png)
+![block_diagram.png](./images/block_diagram.png)
 
 The block diagram also shows attached synchronization marker detection which is copied from what the LongJiang satellite used for frequency and timing estimation in the receiver. Depending on area availability, we may or may not incorporate that in our design.
 ### Why it works (or rather, should work…)
 
 Via black magic.
 
-Will add more refined explanation, rough explanation in: https://app.notion.com/p/ECE298A-Digital-MSK-Modem-3ddc4d17240b8034a26df282e3ecc70a -->
+Will add more refined explanation, rough explanation in: https://app.notion.com/p/ECE298A-Digital-MSK-Modem-3ddc4d17240b8034a26df282e3ecc70a
 
 ### References
 Receive:
@@ -66,7 +66,7 @@ Transmit:
 | Parasitic extraction, back annotation, design verification with Open Road | Nov 23 | Nov 26 | Both |
 | Refine documentation | Nov 27 | Dec 3 | Both |
 
-![ece298a_course_schedule.png](ece298a_course_schedule.png)
+![ece298a_course_schedule.png](./images/ece298a_course_schedule.png)
 
 Stage 1: Determine feasibility (not necessarily functional but get idea of area usage) - total 1 weeks, buffered to 1.5 weeks
 
