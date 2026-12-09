@@ -13,23 +13,27 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=5.06022e-06
-x2=6.70979e-06
+x1=-2.2374e-08
+x2=1.0954e-06
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
-node="data_in
+node="in_sync_dig
 parax_out
 enable
 output_valid
-out"
-color="3 10 13 4 7"
+out_dig"
+color="3 10 13 4 8"
 dataset=-1
 unitx=1
 logx=0
 logy=0
+<<<<<<< HEAD
 hilight_wave=1}
+=======
+hilight_wave=0}
+>>>>>>> validation
 N 550 -710 660 -710 {
 lab=GND}
 N 550 -730 740 -730 {
@@ -77,7 +81,11 @@ C {ipin.sym} 250 -670 0 0 {name=p11 lab=if_select1}
 C {code.sym} 1020 -530 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
+<<<<<<< HEAD
   tran 10n 15us
+=======
+  tran 10n 25us
+>>>>>>> validation
   meas tran iavg avg i(VAPWR) from=6u to=7u
   let p_avg = -iavg*3.3
   print p_avg

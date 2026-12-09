@@ -13,16 +13,28 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
+<<<<<<< HEAD
 x1=7.89694e-06
 x2=1.25882e-05
+=======
+x1=5.0714e-06
+x2=7.81661e-06
+>>>>>>> validation
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
 node="if_sel_dig
+<<<<<<< HEAD
 out_dig
 parax_out"
 color="4 11 12"
+=======
+dac_ideal
+out_dig
+parax_out"
+color="4 11 10 7"
+>>>>>>> validation
 dataset=-1
 unitx=1
 logx=0
@@ -101,11 +113,19 @@ C {code_shown.sym} 60 -880 0 0 {name=STIMULI only_toplevel=false value=".include
 C {code.sym} 200 -630 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
+<<<<<<< HEAD
   tran 10n 15us
   meas tran iavg avg i(VAPWR) from=6u to=7u
   let p_avg = -iavg*3.3
   print p_avg
   write tb_mixed_rtl_dec_7.raw v(parax_out) v(dac_ideal) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
+=======
+  tran 10n 85us
+  meas tran iavg avg i(VAPWR) from=6u to=7u
+  let p_avg = -iavg*3.3
+  print p_avg
+  write tb_mixed_rtl.raw v(parax_out) v(dac_ideal) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
+>>>>>>> validation
 .endc"
 
 spice_ignore=false}

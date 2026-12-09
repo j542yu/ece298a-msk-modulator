@@ -95,8 +95,8 @@ C {code_shown.sym} 90 -330 0 0 {name=SIM only_toplevel=false value=".option wnfl
   set wr_vecnames
   tran 1n 5.2u
   let veq = 3.3 - (1.5*(1.65 - v(parax_out)) + 1.65)
-  wrdata tb_analog_top.txt v(veq) v(parax_out)
-  write tb_analog_top.raw v(parax_out) v(dac_sch_out) v(veq)
+  wrdata tb_analog_top_parax.txt v(veq) v(parax_out)
+  write tb_analog_top_parax.raw v(parax_out) v(dac_sch_out) v(veq)
 .endc
 "}
 C {code.sym} 660 -530 0 0 {name=STIMULUS only_toplevel=false value="* ---- DC linearity stimulus: code -> bits ----

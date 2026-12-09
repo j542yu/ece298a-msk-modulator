@@ -81,14 +81,13 @@ T {Tian's method} 330 -1150 0 0 0.4 0.4 {}
 T {fu                  =  8.206754e+07
 phu                 =  -1.058149e+02
 (180 + phu) = 7.418510e+01
-t5m                 =  2.311865e+01
-t11m                =  1.646942e+01} 1450 -750 0 0 0.3 0.3 { layer=6}
+t8m                 =  1.902106e+01} 1450 -750 0 0 0.3 0.3 { layer=6}
 T {DAC has output resistance of 5.1 kOhm
 See tb_dac_rout.sch} 90 -1240 0 0 0.3 0.3 {}
 T {g_dc = -3.47360e+00
 f3db = 1.386489e+07
-flat10_db = 9.266840e-01
-dgd10_ns = 1.588763e+00
+flat75_db = 4.103660e-01
+dgd75_ns = 8.415700e-01
 flat5_db = 6.218160e-01
 dgd5_ns = 1.482790e+00} 2310 -770 0 0 0.3 0.3 { layer=6}
 T {This gives loop gain and phase margin measurements} 1290 -800 0 0 0.3 0.3 {}
@@ -187,13 +186,10 @@ meas ac fu  when Tdb=0
 meas ac phu find Tph at=fu
 print (180 + phu)
 
-* measuring loop gain at 5 MHz
+* measuring loop gain at 8.28 MHz
 * because TT clock max 50 MHz
-* and with F_if/F_s = 0.1 in the digital
-* logic, IF = 5 MHz
-meas ac T5M find Tdb at=5e6
-* F_if/F_s = 0.2 gives IF = 11.5625 MHz
-meas ac T11M find Tdb at=11.5625e6
+* F_if/F_s = 0.175 gives tone at 8.28 MHz
+meas ac T8M find Tdb at=8.28e6
 
 * closed loop gain + phase to find how buffer 
 * affects the two tones differently
@@ -212,13 +208,13 @@ meas ac g_dc   find gdb at=100e3
 let t3 = g_dc - 3
 meas ac f3db   when gdb=$&t3 fall=1
 
-* 10 MHz center: tones 8.4375 / 11.5625 MHz
-meas ac g10_lo  find gdb at=8.4375e6
-meas ac g10_hi  find gdb at=11.5625e6
-meas ac p10_lo  find gph at=8.4375e6
-meas ac p10_hi  find gph at=11.5625e6
-meas ac gd10_lo find gd  at=8.4375e6
-meas ac gd10_hi find gd  at=11.5625e6
+* 7.5 MHz center: tones 6.72 / 8.28 MHz
+meas ac g75_lo  find gdb at=6.72e6
+meas ac g75_hi  find gdb at=8.28e6
+meas ac p75_lo  find gph at=6.72e6
+meas ac p75_hi  find gph at=8.28e6
+meas ac gd75_lo find gd  at=6.72e6
+meas ac gd75_hi find gd  at=8.28e6
 
 * 5 MHz center: tones 3.4375 / 6.5625 MHz
 meas ac g5_lo   find gdb at=3.4375e6
@@ -228,11 +224,11 @@ meas ac p5_hi   find gph at=6.5625e6
 meas ac gd5_lo  find gd  at=3.4375e6
 meas ac gd5_hi  find gd  at=6.5625e6
 
-let flat10_dB  = g10_lo - g10_hi
-let dgd10_ns   = (gd10_lo - gd10_hi)*1e9
+let flat75_dB  = g75_lo - g75_hi
+let dgd75_ns   = (gd75_lo - gd75_hi)*1e9
 let flat5_dB   = g5_lo - g5_hi
 let dgd5_ns    = (gd5_lo - gd5_hi)*1e9
-print g_dc f3db flat10_dB dgd10_ns flat5_dB dgd5_ns
+print g_dc f3db flat75_dB dgd75_ns flat5_dB dgd5_ns
 
 let t_out = ac2.T
 write tb_buffer_ac.raw db(t_out) t_out db(ac1.tv) db(g) g gd
