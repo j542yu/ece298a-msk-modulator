@@ -4,7 +4,7 @@ DC sweep of all 256 codes through the DAC, switches and buffer (tb_analog_top_pa
 
 ## Results
 
-| Corner | max |DNL| (LSB) | at step | max |INL| bf (LSB) | max |INL| ep (LSB) | Monotonic | LSB (mV) | Gain err (%) | Offset (LSB) | Out @ code 0 (V) | Out @ code 255 (V) | Result |
+| Corner | max \|DNL\| (LSB) | at step | max \|INL\| bf (LSB) | max \|INL\| ep (LSB) | Monotonic | LSB (mV) | Gain err (%) | Offset (LSB) | Out @ code 0 (V) | Out @ code 255 (V) | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | tt_T27_V3.3 | 0.915 | 63→64 | 0.857 | 0.874 | yes | 8.615 | 0.25 | 1.42 | 0.561 | 2.758 | pass |
 | ss_T27_V3.3 | 1.226 | 63→64 | 1.145 | 1.169 | NO | 8.610 | 0.18 | 1.31 | 0.560 | 2.756 | FAIL: DNL, INL, monotonic |
