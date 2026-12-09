@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# buffer_deck.sh: shared by corners_buffer.sh and monte_carlo_buffer.sh
+# buffer_deck.sh: shared by corners_buffer.sh and monte_carlo_buffer.sh (source it, don't run it).
 #
 # buffer_deck NET DECK OUTDIR TAG VDD TEMP MOSLIB RESLIB [DESIGN]
 #   Copies the xschem netlist NET (tb_buffer_ac_parax.spice or tb_buffer_ac.spice) to DECK with
@@ -16,6 +16,33 @@
 #   Vp b a / Ip GND b  Tian probe       a = op-amp output, VOUT = pad node after the 500 ohm
 # MOM caps are plain metal, so no capacitor model section is swapped.
 
+# Channel plans: f_s, samples per bit m, and the f_IF/f_s ratios selectable by if_select.
+# Tones sit at f_IF +/- R_b/4 with R_b = f_s/m. Keep in step with PLANS in buffer_results.py.
+BUF_FS=${BUF_FS:-50e6}
+BUF_M=${BUF_M:-16}
+BUF_RATIOS=${BUF_RATIOS:-"0.075 0.1 0.125 0.15"}
+
+# plan_meas: ngspice lines measuring loop gain (TDB) or closed-loop gain / delay (G) at every tone
+plan_meas() {
+  local kind=$1 r key lo hi
+  for r in $BUF_RATIOS; do
+    key=p$(awk "BEGIN{printf \"%03d\", $r*1000}")
+    lo=$(awk "BEGIN{printf \"%.6e\", $r*$BUF_FS - $BUF_FS/$BUF_M/4}")
+    hi=$(awk "BEGIN{printf \"%.6e\", $r*$BUF_FS + $BUF_FS/$BUF_M/4}")
+    if [ "$kind" = T ]; then
+      echo "  meas ac r_t_${key} find tdb at=$hi"
+    else
+      echo "  meas ac r_g_${key}_lo  find gdb at=$lo"
+      echo "  meas ac r_g_${key}_hi  find gdb at=$hi"
+      echo "  meas ac r_gd_${key}_lo find gd  at=$lo"
+      echo "  meas ac r_gd_${key}_hi find gd  at=$hi"
+      echo "  let r_flat_${key}_db = abs(r_g_${key}_lo - r_g_${key}_hi)"
+      echo "  let r_dgd_${key}_ns  = abs(r_gd_${key}_lo - r_gd_${key}_hi)*1e9"
+      echo "  print r_flat_${key}_db r_dgd_${key}_ns"
+    fi
+  done
+}
+
 buffer_deck() {
   local NET=$1 DECK=$2 OUT=$3 TAG=$4 V=$5 T=$6 MOS=$7 RES=$8 DESIGN=${9:-}
   local half vlo vhi
@@ -28,7 +55,7 @@ buffer_deck() {
       -e "s/sm141064.ngspice typical\s*$/sm141064.ngspice $MOS/" \
       -e "s/sm141064.ngspice res_typical\s*$/sm141064.ngspice $RES/" \
       -e "s/^VDD VDD GND .*/VDD VDD GND $V/" \
-      -e "s/^VIN VIN GND .*/VIN VIN GND DC $half AC 0 PULSE($vlo $vhi 20n 1n 1n 200n 400n)/" \
+      -e "s/^VIN VIN GND .*/VIN VIN GND DC $half AC 0 PULSE($half $half 20n 1n 1n 200n 400n)/" \
       -e '/^\.control/,/^\.endc/d' -e '/^\.end\s*$/d' \
       "$NET" > "$DECK"
   grep -q "^VIN VIN GND DC" "$DECK" || echo "WARNING: no 'VIN VIN GND ...' line found in $NET" >&2
@@ -51,14 +78,7 @@ buffer_deck() {
   dc VIN 0 $V 0.005
   wrdata $OUT/${TAG}_vtc v(vout)
 
-  * 3. large-signal step ($vlo <-> $vhi V in, 1 ns edges) into the pad load: slew rate
-  tran 0.05n 420n
-  let dvdt = deriv(v(vout))/1e6
-  meas tran r_sr_fall min dvdt from=15n to=215n
-  meas tran r_sr_rise max dvdt from=215n to=420n
-  wrdata $OUT/${TAG}_step v(vout)
-
-  * 4. loop gain, Tian / Middlebrook (plots ac1, ac2)
+  * 3. loop gain, Tian / Middlebrook (plots ac1, ac2)
   ac dec 50 1k 2G
   let tv = -v(a)/v(b)
   alter @Vp[acmag] = 0
@@ -70,13 +90,12 @@ buffer_deck() {
   let tph = real(180/pi*cph(T))
   meas ac r_fu    when tdb=0
   meas ac r_phu   find tph at=r_fu
-  meas ac r_t5m   find tdb at=5e6
-  meas ac r_t11m  find tdb at=11.5625e6
+$(plan_meas T)
   let r_pm = 180 + r_phu
   print r_pm
   wrdata $OUT/${TAG}_T tdb tph
 
-  * 5. closed-loop gain vout/vin with the probe off (plot ac3)
+  * 4. closed-loop gain vout/vin with the probe off (plot ac3)
   alter @Ip[acmag] = 0
   alter @VIN[acmag] = 1
   ac dec 50 1k 2G
@@ -87,20 +106,17 @@ buffer_deck() {
   meas ac r_gdc     find gdb at=100e3
   let t3 = r_gdc - 3
   meas ac r_f3db    when gdb=\$&t3 fall=1
-  meas ac r_g10_lo  find gdb at=8.4375e6
-  meas ac r_g10_hi  find gdb at=11.5625e6
-  meas ac r_gd10_lo find gd  at=8.4375e6
-  meas ac r_gd10_hi find gd  at=11.5625e6
-  meas ac r_g5_lo   find gdb at=3.4375e6
-  meas ac r_g5_hi   find gdb at=6.5625e6
-  meas ac r_gd5_lo  find gd  at=3.4375e6
-  meas ac r_gd5_hi  find gd  at=6.5625e6
-  let r_flat10_db = abs(r_g10_lo - r_g10_hi)
-  let r_flat5_db  = abs(r_g5_lo - r_g5_hi)
-  let r_dgd10_ns  = abs(r_gd10_lo - r_gd10_hi)*1e9
-  let r_dgd5_ns   = abs(r_gd5_lo - r_gd5_hi)*1e9
-  print r_flat10_db r_flat5_db r_dgd10_ns r_dgd5_ns
+$(plan_meas G)
   wrdata $OUT/${TAG}_G gdb gph gd
+
+  * 5. large-signal step ($vlo <-> $vhi V in, 1 ns edges) into the pad load: slew rate
+  * VIN's PULSE sits at VDD/2 for op/dc/ac; switch it to the full-scale step only now
+  alter @VIN[pulse] = [ $vlo $vhi 20n 1n 1n 200n 400n ]
+  tran 0.05n 420n
+  let dvdt = deriv(v(vout))/1e6
+  meas tran r_sr_fall min dvdt from=15n to=215n
+  meas tran r_sr_rise max dvdt from=215n to=420n
+  wrdata $OUT/${TAG}_step v(vout)
 .endc
 .end
 EOT

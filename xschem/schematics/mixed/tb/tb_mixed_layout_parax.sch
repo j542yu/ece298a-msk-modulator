@@ -13,35 +13,35 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=5.06022e-06
-x2=6.70979e-06
+x1=-2.2374e-08
+x2=1.0954e-06
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
-node="data_in
+node="in_sync_dig
 parax_out
 enable
 output_valid
-out"
-color="3 10 13 4 7"
+out_dig"
+color="3 10 13 4 8"
 dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=1}
-N 550 -690 660 -690 {
+hilight_wave=0}
+N 550 -710 660 -710 {
 lab=GND}
-N 550 -710 740 -710 {
+N 550 -730 740 -730 {
 lab=#net1}
-N 800 -710 840 -710 {
+N 800 -730 840 -730 {
 lab=parax_out}
 C {launcher.sym} 740 -70 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_layout_parax.raw tran"
 }
 C {code_shown.sym} 890 -140 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_stimuli.spice"}
-C {devices/code_shown.sym} 880 -530 0 0 {name=MODELS only_toplevel=true
+C {devices/code.sym} 880 -530 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="
 .include $::180MCU_MODELS/design.ngspice
@@ -58,26 +58,30 @@ C {ipin.sym} 250 -730 0 0 {name=p1 lab=data_in}
 C {ipin.sym} 250 -650 0 0 {name=p2 lab=enable}
 C {ipin.sym} 250 -630 0 0 {name=p3 lab=clk}
 C {ipin.sym} 250 -610 0 0 {name=p4 lab=rst_n}
-C {code_shown.sym} 880 -330 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
-
-.control
-    tran 10n 12us
-    write tb_mixed_layout_parax.raw v(parax_out) v(output_valid) v(data_in) v(analog_test) v(enable) v(clk) v(out)
-.endc
-"}
-C {lab_pin.sym} 840 -710 0 1 {name=p5 sig_type=std_logic lab=parax_out}
+C {lab_pin.sym} 840 -730 0 1 {name=p5 sig_type=std_logic lab=parax_out}
 C {top_parax.sym} 400 -670 0 0 {name=x1}
 C {ipin.sym} 250 -710 0 0 {name=p6 lab=analog_test}
-C {lab_pin.sym} 550 -650 0 1 {name=p7 sig_type=std_logic lab=VAPWR}
-C {gnd.sym} 660 -690 0 0 {name=l2 lab=GND}
+C {lab_pin.sym} 550 -670 0 1 {name=p7 sig_type=std_logic lab=VAPWR}
+C {gnd.sym} 660 -710 0 0 {name=l2 lab=GND}
 C {lab_pin.sym} 740 -640 0 1 {name=p8 sig_type=std_logic lab=VAPWR}
-C {lab_pin.sym} 550 -670 0 1 {name=p9 sig_type=std_logic lab=output_valid}
-C {res.sym} 770 -710 1 0 {name=R1
+C {lab_pin.sym} 550 -690 0 1 {name=p9 sig_type=std_logic lab=output_valid}
+C {res.sym} 770 -730 1 0 {name=R1
 value=500
 footprint=1206
 device=resistor
 m=1}
-C {parax_cap.sym} 710 -700 0 0 {name=C1 gnd=0 value=2.5p m=1}
-C {parax_cap.sym} 820 -700 0 0 {name=C2 gnd=0 value=2.5p m=1}
-C {ipin.sym} 250 -690 0 0 {name=p10 lab=if_test[0]}
-C {ipin.sym} 250 -670 0 0 {name=p11 lab=if_test[1]}
+C {parax_cap.sym} 710 -720 0 0 {name=C1 gnd=0 value=2.5p m=1}
+C {parax_cap.sym} 820 -720 0 0 {name=C2 gnd=0 value=2.5p m=1}
+C {ipin.sym} 250 -690 0 0 {name=p10 lab=if_select0}
+C {ipin.sym} 250 -670 0 0 {name=p11 lab=if_select1}
+C {code.sym} 1020 -530 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
+
+.control
+  tran 10n 25us
+  meas tran iavg avg i(VAPWR) from=6u to=7u
+  let p_avg = -iavg*3.3
+  print p_avg
+  write tb_mixed_layout_parax.raw v(parax_out) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
+.endc"
+
+spice_ignore=false}

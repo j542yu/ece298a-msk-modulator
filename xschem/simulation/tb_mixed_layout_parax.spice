@@ -29,7 +29,7 @@ C2 parax_out 0 2.5p m=1
 .option wnflag=1
 
 .control
-  tran 10n 15us
+  tran 10n 25us
   meas tran iavg avg i(VAPWR) from=6u to=7u
   let p_avg = -iavg*3.3
   print p_avg

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Summarise the buffer Monte Carlo runs (from monte_carlo_buffer.sh) against the buffer requirements.
+"""Summarise the buffer Monte Carlo runs (from mc_buffer.sh) against the buffer requirements.
 
-Usage (from any directory):
+Usage:
   python3 mc_summary_buffer.py                          # reads mc_buffer_all/
   python3 mc_summary_buffer.py --mode mm --md --csv
   python3 mc_summary_buffer.py mc_buffer_glob --md
@@ -42,9 +42,9 @@ def make_hist(runs, stem, mode):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     keys = [r for r in REQS if r[5]] + [r for r in REQS if r[0] in ("offset_mV", "SR_rise", "SR_fall", "P_mW")]
-    nc = 3
+    nc = 4
     nr = int(np.ceil(len(keys) / nc))
-    fig, axs = plt.subplots(nr, nc, figsize=(12, 3 * nr))
+    fig, axs = plt.subplots(nr, nc, figsize=(15, 3 * nr))
     for ax, (k, label, unit, _, sense, hard) in zip(axs.flat, keys):
         v = np.array([r[k] for r in runs if np.isfinite(r[k])])
         if len(v):
@@ -58,6 +58,7 @@ def make_hist(runs, stem, mode):
                     ax.axvline(L, color="r", ls="--", lw=1)
             ax.set_title(f"{label}\nmean {mu:.3g}, σ {sd:.3g}", fontsize=8)
         ax.set_xlabel(unit, fontsize=8); ax.tick_params(labelsize=7); ax.grid(alpha=0.3)
+        ax.ticklabel_format(axis="x", useOffset=False)
     for ax in list(axs.flat)[len(keys):]:
         ax.axis("off")
     fig.suptitle(f"Buffer Monte Carlo ({mode}), {len(runs)} runs (black dotted: mean ± 3σ, red dashed: limit)")

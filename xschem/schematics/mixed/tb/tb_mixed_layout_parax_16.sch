@@ -13,24 +13,21 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=8.84684e-07
-x2=1.69353e-06
+x1=1.09374e-05
+x2=1.29519e-05
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
 node="in_sync_dig
 parax_out
-enable
-output_valid
-out_dig
-if_sel_dig"
-color="3 10 13 4 8 7"
+out_dig"
+color="3 10 12"
 dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=-1}
+hilight_wave=1}
 N 550 -710 660 -710 {
 lab=GND}
 N 550 -730 740 -730 {
@@ -41,7 +38,15 @@ C {launcher.sym} 740 -70 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_layout_parax_m_16.raw tran"
 }
-C {code_shown.sym} 890 -140 0 0 {name=STIMULI only_toplevel=false value=".include ./stimuli/modulator_stimuli.spice"}
+C {code_shown.sym} 890 -260 0 0 {name=STIMULI only_toplevel=false value=".option wnflag=1
+
+.control
+  tran 10n 85us
+  meas tran iavg avg i(VAPWR) from=6u to=7u
+  let p_avg = -iavg*3.3
+  print p_avg
+  write tb_mixed_layout_parax_delay.raw v(parax_out) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
+.endc"}
 C {devices/code.sym} 880 -530 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="
@@ -78,11 +83,11 @@ C {ipin.sym} 250 -670 0 0 {name=p11 lab=if_select1}
 C {code.sym} 1020 -530 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
-  tran 10n 15us
+  tran 10n 85us
   meas tran iavg avg i(VAPWR) from=6u to=7u
   let p_avg = -iavg*3.3
   print p_avg
-  write tb_mixed_layout_parax_m_16.raw v(parax_out) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
+  write tb_mixed_layout_parax.raw v(parax_out) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
 .endc"
 
 spice_ignore=false}

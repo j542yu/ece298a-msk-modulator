@@ -8,14 +8,18 @@
 # then summarise:
 #   python3 scripts/corners_summary_buffer.py --md --csv
 #
-# 5 MOS corners x 3 temperatures x 3 supplies = 45 runs. Resistors follow the MOS corner for ss/ff,
-# typical for the skewed sf/fs corners. VIN's DC level and the step levels scale with VDD, as the
-# on-chip Vref divider does. Results: corners_buffer/<corner>_T<temp>_V<vdd>{.log,_T,_G,_vtc,_step}
+# 5 MOS corners at 27 C and VDD = 3.3 V by default (5 runs). Resistors follow the MOS corner for ss/ff,
+# typical for the skewed sf/fs corners. To add temperatures or supplies, set TEMPS / VDDS, e.g.
+#   TEMPS="-40 27 125" VDDS="3.0 3.3 3.6" bash scripts/corners_buffer.sh
+# VIN's DC level and the step levels scale with VDD, as the on-chip Vref divider does.
+# Results: corners_buffer/<corner>_T<temp>_V<vdd>{.log,_T,_G,_vtc,_step}
 set -e
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 source "$HERE/buffer_deck.sh"
 NET=${1:-tb_buffer_ac_parax.spice}
 JOBS=${JOBS:-4}
+TEMPS=${TEMPS:-27}
+VDDS=${VDDS:-3.3}
 OUT=corners_buffer
 [ -f "$NET" ] || { echo "netlist $NET not found (run from xschem/simulation)"; exit 1; }
 mkdir -p $OUT
@@ -31,13 +35,13 @@ for c in tt ss ff sf fs; do
     sf) mos=sf;      res=res_typical ;;
     fs) mos=fs;      res=res_typical ;;
   esac
-  for t in -40 27 125; do
-    for v in 3.0 3.3 3.6; do
+  for t in $TEMPS; do
+    for v in $VDDS; do
       tag=${c}_T${t}_V${v}
       buffer_deck "$NET" $OUT/$tag.spice $OUT $tag $v $t $mos $res
       throttle $JOBS
       run_deck $OUT/$tag.spice $OUT/$tag.log &
-      n=$((n + 1)); [ $((n % 15)) -eq 0 ] && echo "  started $n / 45"
+      n=$((n + 1)); echo "  started $tag ($n)"
     done
   done
 done
