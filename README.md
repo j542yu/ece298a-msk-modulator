@@ -3,4 +3,4 @@
 # Minimum Shift Modulator
 
 This is a mixed signal design that performs minimum shift modulation on an input bit stream. The digital output is fed through a DAC and a buffer. For details, see `docs/design_doc.md` :)
-![layout](docs/layout.png)
+![layout](docs/images/layout.png)
