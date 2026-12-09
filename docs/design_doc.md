@@ -29,7 +29,7 @@ See `msk_model_py/ModulationParams.py` for more details on how the mapping to in
 
 * We chose `k=8` more or less through trial and error, by seeing how much area the hardened digital logic takes up. We initially tried with `k=16`, which resulted in a LUT larger than one tile. That's when we played around with `j` instead and realized `k` doesn't make nearly as big of a difference as `j`. Using `k=8` results in the LUT plus wiring taking up about 25% of one tile.
 
-* If `j=0` (meaning the phase accumulator is 8 bits like the LUT - purple line), the waveform deviates quickly from the ideal waveform due to accumulating errors over time; while the overflow is harmless since phase also wraps around, the erorr stems from rounding as we round the phase change to something between 0 to 2^(k+j) - 1, so the lower j is, the higher the rounding error. Similarly, using `j=4` (yellow line) also results in the waveform beginning to deviate, but it occurs later as it takes more time for the error to accumulate. Since increasing `j` only affects the register width for the phase accumulator which is relatively inexpensive, we chose `j=8` which means the phase accumulator is a total of `k + j = 16` bits.
+* If `j=0` (meaning the phase accumulator is 8 bits like the LUT - blue line), the waveform deviates quickly from the ideal waveform due to accumulating errors over time; while the overflow is harmless since phase also wraps around, the erorr stems from rounding as we round the phase change to something between 0 to 2^(k+j) - 1, so the lower j is, the higher the rounding error. Similarly, using `j=4` (yellow line) also results in the waveform beginning to deviate, but it occurs later as it takes more time for the error to accumulate. Since increasing `j` only affects the register width for the phase accumulator which is relatively inexpensive, we chose `j=8` which means the phase accumulator is a total of `k + j = 16` bits.
 
 ![comparing bit widths](./images/comparing_bit_widths.png)
 ![LUT hardened](./images/LUT_hardened.png)
@@ -185,38 +185,37 @@ Analog and digital receive separate powers (VAPWR and VDPWR) to reduce digital n
 
 ## References and Resources Used:
 Not exhaustive list, just what came to mind when writing this documentation.
-[to convert to IEEE format later?]
 
-https://en.wikipedia.org/wiki/Direct_digital_synthesis 
-
-https://www.analog.com/en/resources/analog-dialogue/articles/fsk-psk-modulator-uses-multichannel-dds.html
+[1]     D. Brandon and J. Keip, “Efficient FSK/PSK Modulator Uses Multichannel DDS to Switch at Zero Crossings,” Analog.com. Accessed: Dec. 08, 2026. [Online]. Available: https://www.analog.com/en/resources/analog-dialogue/articles/fsk-psk-modulator-uses-multichannel-dds.html
 * Talks about using direct digital synthesizer (DDS) for zero-crossing FSK/PSK modulation which isn't directly relevant to us, but it describes how a DDS works which is essentially our digital design
 
-https://www.seas.ucla.edu/brweb/papers/Journals/BRWinter18DAC.pdf
+[2]     Wikipedia, “Direct Digital Synthesis,” Wikipedia. Accessed: Dec. 08, 2026. [Online]. Available: https://en.wikipedia.org/wiki/Direct_digital_synthesis
+
+[3]     B. Razavi, “The Current-Steering DAC [a Circuit for All Seasons],” IEEE Solid-State Circuits Magazine, vol. 10, no. 1, pp. 11–15, 2018, doi: 10.1109/mssc.2017.2771102.
 * This is for current-steering DACs which is different than what is used here, but it was helpful for understanding the benefits of thermometer encoding, and balancing the space-error tradeoff by having LSBs be binary encoded and MSBs be thermometer encoded. 
 
-https://epub.jku.at/download/pdf/12621760.pdf
-* Again, this focuses on current-steering DAC, but section 1.2.2 was a helpful overview of different DAC architectures
+[4]     I. Shala and Univ.-Prof. Dr. Harald Pretl, “Design of a Differential High-Speed Current-Steering DAC in IHP’s 130Nm BiCMOS Using Open-Source Tools,” Master’s Thesis, Linz, Österreich, 2025. Accessed: Dec. 08, 2026. [Online]. Available: https://epub.jku.at/download/pdf/12621760.pdf
+* This focuses on current-steering DAC, but section 1.2.2 was a helpful overview of different DAC architectures
 
-https://iopscience.iop.org/article/10.1088/1742-6596/2810/1/012018/pdf
+[5]     X. Liu, S. Wei, J. Zhang, and J. Yan, “Design of a R-2R Type Digital to Analog Converter With Low Noise and Low Power Consumption,” Journal of Physics: Conference Series, vol. 2810, no. 1, p. 012018, Jul. 2024, doi: 10.1088/1742-6596/2810/1/012018.
 * This has an example of a R-2R segmented DAC which was copied in our design
 
-https://ez.analog.com/adiacademy/video-annex/m/videos/3559
+[6]     M. Duff, “Stability 101 Part 02: Bode Plots and Operational Amplifiers,” Analog.com. Accessed: Dec. 08, 2026. [Online]. Available: https://ez.analog.com/adiacademy/video-annex/m/videos/3559
 * This talks about the concept of loop gain and how to interpret the Bode plot for it to determine stability. This series in general was very helpful :)
 
-https://ez.analog.com/ez-blogs/b/engineerzone-spotlight/posts/dual-injection-done-right-tian-s-loop-gain-method-in-ltspice-part-6-of-7
+[7]     AnneM, “Dual-Injection Done Right: Tian’s Loop Gain Method in LTspice: Part 6 Of 7,” Analog.com. Accessed: Dec. 08, 2026. [Online]. Available: https://ez.analog.com/ez-blogs/b/engineerzone-spotlight/posts/dual-injection-done-right-tian-s-loop-gain-method-in-ltspice-part-6-of-7
 * Describes use of Tian's method to characterize loop gain and phase margin of amplifier
 
-https://www.rfwireless-world.com/tutorials/gsm-measurements-mobile-stations-ue-3gpp-conformance-tests
+[8]     RF Wireless, “GSM Measurements of Mobile Stations (UE): 3GPP Conformance Tests,” Rfwireless-world.com. Accessed: Dec. 08, 2026. [Online]. Available: https://www.rfwireless-world.com/tutorials/gsm-measurements-mobile-stations-ue-3gpp-conformance-tests
 * Talks about GSM transmitter specs which is relevant since GSM uses GMSK - in particular, the 5 deg RMS phase error limit is also applied to our buffer specs
 
-https://sengpielaudio.com/calculator-timedelayphase.htm
+[9]     A. Sengpiel, “Phase Angle Calculation Time Delay Frequency Calculate Phase Lag Time Shift Between Voltage Difference Time of Arrival ITD Oscilloscope Measure Two Signals Formula Angle Current Voltage Phi Phase Shift Time Difference - Sengpielaudio Sengpiel Berlin,” sengpielaudio.com. Accessed: Dec. 08, 2026. [Online]. Available: https://sengpielaudio.com/calculator-timedelayphase.htm
 * Provides formulas for relating phase to time shift and frequency
 
-https://www.youtube.com/watch?v=gthnxp9P6uU&t=1058s
+[10]    Analog Layout & Design (Youtube Channel), MULTIPLIER & FINGER, (Jan. 03, 2020). Accessed: Dec. 08, 2026. [Video]. Available: https://www.youtube.com/watch?v=gthnxp9P6uU&t=1058s
 * Video on understanding fingers and multipliers for transistor layout! This was a little confusing at first and we thought we could run away from transistor layout by not having DAC switches but clearly that was not the case afterwards :P
 
-The Art of Analog Layout (Alan Hastings) - no link here (we may have used a pirated copy...)
+[11]    A. Hastings, The Art of Analog Layout. Pearson, 2024, pp. 387–400.
 * Pages 387-400 were useful for understanding matching techniques and guidelines for resistor layouts. We actually had a version of the DAC layout in that 2D common centroid mentioned that routed wires over the resistors themselves, which was a mildly painful experience since we realized after from this book that you're not supposed to route metal over resistors! Additionally, the GF180 PDK doesn't even simulate parasitics for metal over the ppolyf resistors so that was another reason we switched to the daisy-chained 1D common centroid layout instead.
 
 ## Use of AI

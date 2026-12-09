@@ -1,8 +1,4 @@
 # Project Proposal
-
-## Note on accuracy
-This, along with the `ECE 298A Proposal Presentation.pdf`, is the original project proposal that was submitted (since this project is completed as part of our ECE298A course). Some sections are no longer relevant (e.g., we removed the receiver section entirely, the timeline changed drastically due to adding in the analog portion).
-
 ## Statement of Purpose
 
 We will be creating an MSK modulator with digital to analog conversion, with the ability to change the output frequency to be some fraction of the clock rate.
@@ -13,21 +9,20 @@ Modulation and demodulation are the processes of varying properties of periodic 
 
 ![block_diagram.png](./images/block_diagram.png)
 
-The block diagram also shows attached synchronization marker detection which is copied from what the LongJiang satellite used for frequency and timing estimation in the receiver. Depending on area availability, we may or may not incorporate that in our design.
+<!-- The block diagram also shows attached synchronization marker detection which is copied from what the LongJiang satellite used for frequency and timing estimation in the receiver. Depending on area availability, we may or may not incorporate that in our design.
 ### Why it works (or rather, should work…)
 
 Via black magic.
 
-Will add more refined explanation, rough explanation in: https://app.notion.com/p/ECE298A-Digital-MSK-Modem-3ddc4d17240b8034a26df282e3ecc70a
+Will add more refined explanation, rough explanation in: https://app.notion.com/p/ECE298A-Digital-MSK-Modem-3ddc4d17240b8034a26df282e3ecc70a -->
 
 ### References
-Receive:
+<!-- Receive:
 
 - M. K. Simon and C. C. Wang, "Differential detection of Gaussian MSK in a mobile radio environment," in IEEE Transactions on Vehicular Technology, vol. 33, no. 4, pp. 307-320, Nov. 1984, doi: 10.1109/T-VT.1984.24023.
-- M. Wei *et al.*, “Design and flight results of the VHF/UHF communication system of Longjiang lunar microsatellites,” *Nature communications*, vol. 11, no. 1. England, p. 3425, July 09, 2020. doi: 10.1038/s41467-020-17272-8.
+- M. Wei *et al.*, “Design and flight results of the VHF/UHF communication system of Longjiang lunar microsatellites,” *Nature communications*, vol. 11, no. 1. England, p. 3425, July 09, 2020. doi: 10.1038/s41467-020-17272-8. -->
 
-Transmit:
-
+<!-- Transmit: -->
 - D. Brandon and J. Keip, “Efficient FSK/PSK Modulator Uses Multichannel DDS to Switch at Zero Crossings,” *ADI Analog Dialogue*, Nov. 2010. https://www.analog.com/en/resources/analog-dialogue/articles/fsk-psk-modulator-uses-multichannel-dds.html
 
 ## I/O Pin Assignment
@@ -57,8 +52,8 @@ Transmit:
 | --- | --- | --- | --- |
 | Modulator Verilog | Oct 5 | Oct 11 | Gracia |
 | DAC Research | Oct 5 | Oct 11 | Judy |
-| Modulator Python golden model | Oct 12 | Oct 16 | Gracia |
-| DAC Schematic | Oct 12 | Oct 16 | Judy |
+| Modulator Python golden model | Oct 12 | Oct 16 | Gracia + Judy |
+| DAC Schematic + Simulation| Oct 12 | Oct 16 | Judy |
 | Cocotb Modulator TB | Oct 17 | Oct 23 | Gracia |
 | DAC Layout in Magic | Oct 17 | Oct 23 | Judy |
 | Debug + Characterize Modulator RTL with TB results | Oct 24 | Nov 22 | Gracia |
