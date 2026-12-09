@@ -1,6 +1,6 @@
 # Design Document
 
-Our design is essentially a direct digital synthesizer (DDS), specifically for performing minimum shift keying (MSK) modulation. For more information, see this [Wikipedia](https://en.wikipedia.org/wiki/Direct_digital_synthesis) page [1].
+Our design is essentially a direct digital synthesizer (DDS), specifically for performing minimum shift keying (MSK) modulation. For more information, see this [Wikipedia](https://en.wikipedia.org/wiki/Direct_digital_synthesis) page [2].
 
 It consists of two parts: the modulator (NCO), which is implemented digitally with Verilog, and the digital to analog converter (DAC) with a buffer. 
 
