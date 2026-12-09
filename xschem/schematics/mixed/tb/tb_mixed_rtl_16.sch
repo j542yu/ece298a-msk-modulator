@@ -13,13 +13,13 @@ ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=7.89694e-06
-x2=1.25882e-05
+x1=6.47015e-06
+x2=6.5762e-06
 divx=5
 subdivx=1
 xlabmag=1.0
 ylabmag=1.0
-node="if_sel_dig
+node="if_select0
 out_dig
 parax_out"
 color="4 11 12"
@@ -27,7 +27,7 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=2}
+hilight_wave=0}
 C {launcher.sym} 660 -30 0 0 {name=h5
 descr="load waves" 
 tclcommand="xschem raw_read $netlist_dir/tb_mixed_rtl_m_16.raw tran"
@@ -101,11 +101,11 @@ C {code_shown.sym} 60 -880 0 0 {name=STIMULI only_toplevel=false value=".include
 C {code.sym} 200 -630 0 0 {name=SIM only_toplevel=false value=".option wnflag=1
 
 .control
-  tran 10n 15us
+  tran 10n 85us
   meas tran iavg avg i(VAPWR) from=6u to=7u
   let p_avg = -iavg*3.3
   print p_avg
-  write tb_mixed_rtl_m_16.raw v(parax_out) v(dac_ideal) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
+  write tb_mixed_rtl.raw v(parax_out) v(VAPWR) v(rst_n) v(output_valid) v(output_valid_dig) v(analog_test) v(data_in) v(in_sync_dig) v(clk) v(enable) v(out_dig) v(if_sel_dig) v(if_select0) v(if_select1)
 .endc"
 
 spice_ignore=false}

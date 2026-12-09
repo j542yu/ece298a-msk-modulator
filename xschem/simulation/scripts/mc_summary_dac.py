@@ -4,7 +4,7 @@
 Usage (from any directory):
   python3 mc_summary_dac.py                            # reads mc_dac_all/mc_*
   python3 mc_summary_dac.py --mode mm --plot --md --csv
-  python3 mc_summary_dac.py mc_dac_glob --vref 3.3 --dnl-spec 0.5 --inl-spec 1.0 --plot --md
+  python3 mc_summary_dac.py mc_dac_glob --vdd 3.3 --dnl-spec 0.5 --inl-spec 1.0 --plot --md
 
 The input is a folder (or a glob such as 'mc_dac_mm/mc_*'), looked up in the current
 directory, then in scripts/, simulation/ and results/. The mode (all, mm, glob) comes
@@ -14,7 +14,7 @@ Output, all in xschem/simulation/results/ and named after the mode:
   mc_dac_<mode>.md, mc_dac_<mode>.csv, mc_dac_<mode>_dnl_inl.png, mc_dac_<mode>_hist.png
 --md / --csv take an optional file name to override this. --md also makes the PNGs and embeds them.
 
-Reuses load() and linearity() from dnl_inl.py (or dac_linearity.py) in this folder,
+Reuses load() and linearity() from dnl_inl.py in this folder,
 so every run is analysed exactly like a single-file run.
 """
 import argparse, csv, glob, os, re, sys
@@ -22,10 +22,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from simpaths import find_input, mode_of, out_path, MODES
-try:
-    from dnl_inl import load, linearity
-except ImportError:
-    from dac_linearity import load, linearity
+from dnl_inl import load, linearity
 
 METRICS = [("dnl_max", "max abs DNL", "dnl"), ("inl_bf_max", "max abs INL best-fit", "inl"),
            ("inl_ep_max", "max abs INL endpoint", "inl")]
@@ -69,7 +66,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pattern", nargs="?", help="folder or glob (default mc_dac_<mode>/mc_*)")
     ap.add_argument("--mode", choices=MODES, help="all, mm or glob (default: from the folder name, else all)")
-    ap.add_argument("--vref", type=float, default=3.3)
+    ap.add_argument("--vdd", "--vref", dest="vdd", type=float, default=3.3)
     ap.add_argument("--dnl-spec", type=float, default=0.5)
     ap.add_argument("--inl-spec", type=float, default=1.0)
     ap.add_argument("--csv", nargs="?", const="", help="write one row per run (default name mc_dac_<mode>.csv)")
@@ -91,7 +88,7 @@ def main():
     runs, skipped = [], []
     for f in files:
         try:
-            runs.append((f, linearity(load(f), a.vref)))
+            runs.append((f, linearity(load(f), a.vdd)))
         except (SystemExit, Exception) as e:      # failed or truncated run
             skipped.append(f"{f}: {e}")
     if not runs:
@@ -121,7 +118,10 @@ def main():
     osd = off.std(ddof=1) if n > 1 else 0.0
     notes = [f"Monotonic in {mono:.1f} % of runs.",
              f"Gain error: mean {gain.mean():.3f} %, sigma {gsd:.3f} %.",
-             f"Offset: mean {off.mean():.3f} LSB, sigma {osd:.3f} LSB."]
+             f"Offset: mean {off.mean():.3f} LSB, sigma {osd:.3f} LSB.",
+             "Output at code 0 / 255: mean {:.3f} V / {:.3f} V (output {} with code).".format(
+                 np.mean([r["v_code0"] for _, r in runs]), np.mean([r["v_code255"] for _, r in runs]),
+                 runs[0][1]["direction"])]
     print("\n" + "\n".join(notes))
 
     dnl = np.array([r["dnl"] for _, r in runs])            # runs x 255
@@ -161,7 +161,9 @@ def main():
         with open(mp, "w") as fh:
             fh.write(f"# DAC Monte Carlo ({mode})\n\n")
             fh.write(STAT_NOTE)
-            fh.write(f"## Results\n\nN = {n} runs, mode {mode}, Vref = {a.vref} V.\n\n")
+            fh.write(f"## Results\n\nN = {n} runs, mode {mode}, VDD = {a.vdd} V, DAC + switches + buffer, measured at the "
+                     "pad side of the 500 Ω pad model. LSB is the endpoint LSB of each run; gain error and offset "
+                     "are relative to an ideal output LSB of (2/3)·VDD/256 and to VDD/2 at mid-scale.\n\n")
             fh.write("| " + " | ".join(hdr) + " |\n|" + "---|" * len(hdr) + "\n")
             for r in rows:
                 fh.write("| " + " | ".join(r) + " |\n")
